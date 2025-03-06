@@ -1,0 +1,14 @@
+<RCC>
+    <qresource prefix="/">
+        <file>IconBase/Aisa_map.png</file>
+        <file>IconBase/archeologist.png</file>
+        <file>IconBase/capitalcity.png</file>
+        <file>IconBase/commoncity.png</file>
+        <file>IconBase/enlagecity.png</file>
+        <file>IconBase/imp4.png</file>
+        <file>IconBase/modernworld.png</file>
+        <file>IconBase/vil1.png</file>
+        <file>IconBase/menuGameTitle.png</file>
+        <file>IconBase/provinces_map.jpg</file>
+    </qresource>
+</RCC>

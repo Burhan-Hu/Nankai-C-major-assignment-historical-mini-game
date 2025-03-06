@@ -1,0 +1,9 @@
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/game1.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/edit_cache.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/rebuild_cache.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/list_install_components.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/install.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/install/local.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/install/strip.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/game1_autogen_timestamp_deps.dir
+F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/CMakeFiles/game1_autogen.dir

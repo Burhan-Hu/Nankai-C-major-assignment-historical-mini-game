@@ -1,0 +1,79 @@
+{
+	"configurations" : 
+	[
+		{
+			"directories" : 
+			[
+				{
+					"build" : ".",
+					"hasInstallRule" : true,
+					"jsonFile" : "directory-.-Debug-498266520b5b6bd1c085.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "3.16"
+					},
+					"projectIndex" : 0,
+					"source" : ".",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"name" : "Debug",
+			"projects" : 
+			[
+				{
+					"directoryIndexes" : 
+					[
+						0
+					],
+					"name" : "game1",
+					"targetIndexes" : 
+					[
+						0,
+						1,
+						2
+					]
+				}
+			],
+			"targets" : 
+			[
+				{
+					"directoryIndex" : 0,
+					"id" : "game1::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-game1-Debug-82ad46d75aa3dee9dfca.json",
+					"name" : "game1",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "game1_autogen::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-game1_autogen-Debug-f380ddf1b78ce06fe911.json",
+					"name" : "game1_autogen",
+					"projectIndex" : 0
+				},
+				{
+					"directoryIndex" : 0,
+					"id" : "game1_autogen_timestamp_deps::@6890427a1f51a3e7e1df",
+					"jsonFile" : "target-game1_autogen_timestamp_deps-Debug-8a74490b2d369b44e55e.json",
+					"name" : "game1_autogen_timestamp_deps",
+					"projectIndex" : 0
+				}
+			]
+		}
+	],
+	"kind" : "codemodel",
+	"paths" : 
+	{
+		"build" : "F:/cpp/qt/game1/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug",
+		"source" : "F:/cpp/qt/game1"
+	},
+	"version" : 
+	{
+		"major" : 2,
+		"minor" : 7
+	}
+}
