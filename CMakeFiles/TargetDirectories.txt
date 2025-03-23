@@ -1,0 +1,9 @@
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/game1.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/edit_cache.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/rebuild_cache.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/list_install_components.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/install.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/install/local.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/install/strip.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/game1_autogen_timestamp_deps.dir
+C:/Users/lenovo/nku-cppproject-age-of-history-game/CMakeFiles/game1_autogen.dir

@@ -1015,6 +1015,7 @@ chooseCountry::chooseCountry(QWidget *parent)
         QPointF(408.515,238.47),
         QPointF(407.933,231.482)
     });
+
     QPolygonF  A_hami= QPolygonF({
         QPointF(285.962,185.537),
         QPointF(267.444,175.922),
@@ -1440,6 +1441,30 @@ chooseCountry::chooseCountry(QWidget *parent)
         QPointF(264.356,403.067),
         QPointF(262.805,423.7),
         QPointF(269.125,441.343),
+    });
+    QPolygonF  A_zangnan= QPolygonF({
+        QPointF(251.193,459.343),
+        QPointF(253.47,460.71),
+        QPointF(260.985,459.343),
+        QPointF(262.352,461.165),
+        QPointF(261.213,462.304),
+        QPointF(262.124,464.126),
+        QPointF(268.273,462.987),
+        QPointF(273.966,459.343),
+        QPointF(285.809,450.234),
+        QPointF(298.562,450.006),
+        QPointF(307.899,453.195),
+        QPointF(311.543,445.907),
+        QPointF(304.938,442.719),
+        QPointF(297.651,432.243),
+        QPointF(289.225,437.481),
+        QPointF(280.343,434.52),
+        QPointF(275.788,436.342),
+        QPointF(276.471,441.808),
+        QPointF(269.639,441.352),
+        QPointF(260.074,450.234),
+        QPointF(255.52,450.234),
+        QPointF(253.47,455.927)
     });
     QPolygonF  A_changdu= QPolygonF({
         QPointF(322.357,381.603),
@@ -2645,164 +2670,318 @@ chooseCountry::chooseCountry(QWidget *parent)
 
 
 
-    Region *R_heihe = new Region( A_heihe,1230000,711);
-    Region *R_qiqihaer = new Region( A_qiqihaer, 3800000,1353);
-    Region *R_haerbin = new Region( A_haerbin, 9800000,6000);
-    Region *R_shuangyashan = new Region( A_shuangyashan,1160000,657);
-    Region *R_midanjiang = new Region( A_mudanjiang,2220000,1050);
-    Region *R_yanbian = new Region( A_yanbian,1000000,1200);
-    Region *R_liaoyuan = new Region( A_liaoyuan,2000000,1000);
-    Region *R_jilin = new Region( A_jilin, 9060000,7600);
-    Region *R_dandong = new Region( A_dandong, 2000000,3000);
-    Region *R_dalian = new Region( A_dalian,8100000,9500);
-    Region *R_shenyang= new Region( A_shenyang, 9200000,9000);
-    Region *R_jinzhou= new Region( A_jinzhou,2800000,1500);
-    Region *R_huludao= new Region( A_huludao,2500000,1000);
-    Region *R_tianjin= new Region( A_tianjin,14000000,17400);
-    Region *R_beijing= new Region( A_beijing,25000000,48000);
-    Region *R_tangshan= new Region( A_tangshan,8500000,10000);
-    Region *R_chengde= new Region( A_chengde, 3500000,2000);
-    Region *R_zhangjiakou= new Region( A_zhangjiakou,4000000,1800);
-    Region *R_cangzhou= new Region( A_cangzhou,9000000,4500);
-    Region *R_shijazhuang= new Region( A_shijazhuang,12000000,7800);
-    Region *R_handan= new Region( A_handan,10000000,4500);
-    Region *R_binzhou= new Region( A_binzhou, 4000000,3500);
-    Region *R_dezhou= new Region( A_dezhou,5500000,4100);
-    Region *R_jinan= new Region( A_jinan,10000000,13500);
-    Region *R_heze= new Region( A_heze, 8700000,5000);
-    Region *R_rizhao= new Region( A_rizhao,3000000,2500);
-    Region *R_yantai= new Region( A_yantai,7300000,10700);
-    Region *R_qindao= new Region( A_qindao,9000000,16500);
-    Region *R_datong= new Region( A_datong,3100000,1800);
-    Region *R_taiyuan= new Region( A_taiyuan, 5500000,5500);
-    Region *R_changye= new Region( A_changye,3500000,2700);
-    Region *R_yuncheng= new Region( A_yuncheng,4700000,2300);
-    Region *R_yulin= new Region( A_yulin,3700000,7100);
-    Region *R_yanan= new Region( A_yanan,2300000,2300);
-    Region *R_xian =new Region( A_xian, 13000000,12000);
-    Region *R_baoji =new Region( A_baoji,3260000,2600);
-    Region *R_hanzhong =new Region( A_hanzhong,3800000,2000);
-    Region *R_yingchuan =new Region( A_yingchuan,3000000,3000);
-    Region *R_guyuan =new Region( A_guyuan, 1500000,1000);
-    Region *R_qingyang =new Region( A_qingyang,2000000,1200);
-    Region *R_tianshui =new Region( A_tianshui,3000000,1000);
-    Region *R_maqu =new Region( A_maqu, 700000,600);
-    Region *R_lanzhou =new Region( A_lanzhou,4450000,3700);
-    Region *R_jiuquan =new Region( A_jiuquan, 1150000,1200);
-    Region *R_dunhuang =new Region( A_dunhuang,1000000,1000);
-    Region *R_yumen =new Region( A_yumen, 1000000,1000);
-    Region *R_hulunbeier =new Region( A_hulunbeier,2100000,1700);
-    Region *R_arongqi =new Region( A_arongqi,1000000,1000);
-    Region *R_xinganmeng =new Region( A_xinganmeng,1380000,800);
-    Region *R_wulanhaote =new Region( A_wulanhaote, 1600000,1200);
-    Region *R_chifeng =new Region( A_chifeng,4000000,3000);
-    Region *R_tongliao =new Region( A_tongliao,2800000,2000);
-    Region *R_duolun =new Region( A_duolun,1000000,1200);
-    Region *R_xilinguole =new Region( A_xilinguole,1100000,1200);
-    Region *R_huhehaote =new Region( A_huhehaote,3600000,4500);
-    Region *R_wuhai =new Region( A_wuhai,2500000,6500);
-    Region *R_alashan=new Region( A_alashan,600000,500);
-    Region *R_hami=new Region( A_hami, 620000,1000);
-    Region *R_tulufan=new Region( A_tulufan, 700000,600);
-    Region *R_kumutage=new Region( A_kumutage, 600000,600);
-    Region *R_aletai=new Region( A_aletai, 700000,500);
-    Region *R_wulumuqi=new Region( A_wulumuqi,3800000,4200);
-    Region *R_hetian=new Region( A_hetian,2700000,600);
-    Region *R_kelamayi=new Region( A_kelamayi,450000,1300);
-    Region *R_akesu=new Region( A_akesu,3000000,2000);
-    Region *R_kashi=new Region( A_kashi,5000000,1500);
-    Region *R_xining=new Region( A_xining,2500000,2000);
-    Region *R_dulan=new Region( A_dulan,400000,1000);
-    Region *R_guoluo=new Region( A_guoluo,210000,70);
-    Region *R_yushu=new Region( A_yushu,500000,100);
-    Region *R_duomula=new Region( A_duomula,200000,60);
-    Region *R_dila=new Region( A_dila,200000,60);
-    Region *R_ali=new Region( A_ali,150000,60);
-    Region *R_renduo=new Region( A_renduo,250000,100);
-    Region *R_bange=new Region( A_bange,250000,100);
-    Region *R_rikaze=new Region( A_rikaze,800000,800);
-    Region *R_naqu=new Region( A_naqu,500000,600);
-    Region *R_lasa=new Region( A_lasa, 900000,1500);
-    Region *R_linzhi=new Region( A_linzhi,300000,200);
-    Region *R_changdu=new Region( A_changdu,750000,1000);
-    Region *R_aba=new Region( A_aba, 1000000,600);
-    Region *R_kangding=new Region( A_kangding, 1000000,600);
-    Region *R_guangyuan=new Region( A_guangyuan,3000000,1500);
-    Region *R_dazhou=new Region( A_dazhou, 7000000,2000);
-    Region *R_chengdu=new Region( A_chengdu,25000000,25000);
-    Region *R_panzhihua=new Region( A_panzhihua,3000000,1600);
-    Region *R_luzhou=new Region( A_luzhou, 5000000,3000);
-    Region *R_anyang=new Region( A_anyang,10000000,4000);
-    Region *R_luoyang=new Region( A_luoyang,800,6000);
-    Region *R_nanyang=new Region( A_nanyang,10000000,5000);
-    Region *R_zhengzhou=new Region( A_zhengzhou,14000000,15000);
-    Region *R_zhoukou=new Region( A_zhoukou,8500000,4000);
-    Region *R_xinyang=new Region( A_xinyang,6100000,3100);
-    Region *R_fuyang=new Region( A_fuyang,10000000,6000);
-    Region *R_hefei=new Region( A_hefei, 11000000,14000);
-    Region *R_anqing=new Region( A_anqing, 6000000,5000);
-    Region *R_xuancheng=new Region( A_xuancheng,4000000,3000);
-    Region *R_xuzhou=new Region( A_xuzhou,9000000,9500);
-    Region *R_lianyungang=new Region( A_lianyungang,5000000,5000);
-    Region *R_yangzhou=new Region( A_yangzhou,10000000,15000);
-    Region *R_nanjing=new Region( A_nanjing,10000000,18000);
-    Region *R_nantong=new Region( A_nantong,8000000,13000);
-    Region *R_suzhou=new Region( A_suzhou,20000000,30000);
-    Region *R_shanghai=new Region( A_shanghai,25000000,50000);
-    Region *R_shennongjia=new Region( A_shennongjia,500000,100);
-    Region *R_xiangyang=new Region( A_xiangyang,5500000,6100);
-    Region *R_wuhan=new Region( A_wuhan, 18000000,25000);
-    Region *R_jingzhou=new Region( A_jingzhou,5200000,4000);
-    Region *R_yichang=new Region( A_yichang,4000000,6100);
-    Region *R_hangzhou=new Region( A_hangzhou,20000000,25000);
-    Region *R_ningbo=new Region( A_ningbo, 10000000,18000);
-    Region *R_jinghua=new Region( A_jinghua,8000000,7000);
-    Region *R_wenzhou=new Region( A_wenzhou, 10000000,12000);
-    Region *R_wanzhou=new Region( A_wanzhou,6000000,5000);
-    Region *R_chongqing=new Region( A_chongqing, 25000000,30000);
-    Region *R_taibei=new Region( A_taibei,15000000,23000);
-    Region *R_taizhong=new Region( A_taizhong,4000000,10000);
-    Region *R_gaoxiong=new Region( A_gaoxiong,5000000,10000);
-    Region *R_hualina=new Region( A_hualian, 600000,5000);
-    Region *R_haikou=new Region( A_haikou,4000000,5000);
-    Region *R_sanya=new Region( A_sanya,1100000,2000);
-    Region *R_nanchang=new Region( A_nanchang,11000000,13000);
-    Region *R_jiujiang=new Region( A_jiujiang,4500000,4000);
-    Region *R_jian=new Region( A_jian, 4500000,3000);
-    Region *R_ganzhou=new Region( A_ganzhou,10000000,5500);
-    Region *R_nanping=new Region( A_nanping,4000000,3000);
-    Region *R_longyan=new Region( A_longyan,4000000,4000);
-    Region *R_fuzhou=new Region( A_fuzhou, 10000000,15000);
-    Region *R_xaimen=new Region( A_xaimen, 12000000,17000);
-    Region *R_yueyang=new Region( A_yueyang,6000000,6000);
-    Region *R_changsha=new Region( A_changsha,12000000,17000);
-    Region *R_zhangjiajie=new Region( A_zhangjiajie,1600000,1500);
-    Region *R_hengyang=new Region( A_hengyang,10000000,6000);
-    Region *R_shantou=new Region( A_shantou,8000000,5000);
-    Region *R_shaoguan=new Region( A_shaoguan,6000000,4000);
-    Region *R_shenzhen=new Region( A_shenzhen,25000000,40000);
-    Region *R_guangzhou=new Region( A_guangzhou,25000000,38000);
-    Region *R_maoming=new Region( A_maoming,7000000,8000);
-    Region *R_zhanjiang=new Region( A_zhanjiang,8000000,5000);
-    Region *R_xianggang=new Region( A_xianggang,7500000,29000);
-    Region *R_aomen=new Region( A_aomen,700000,4000);
-    Region *R_zunyi=new Region( A_zunyi,8000000,6000);
-    Region *R_bijie=new Region( A_bijie,7000000,4000);
-    Region *R_guiyang=new Region( A_guiyang,9000000,7000);
-    Region *R_guilin=new Region( A_guilin,5500000,3000);
-    Region *R_qinzhou=new Region( A_qinzhou,6000000,5000);
-    Region *R_nanning=new Region( A_nanning,9000000,7000);
-    Region *R_chongzuo=new Region( A_chongzuo,2000000,1000);
-    Region *R_baise=new Region( A_baise,4000000,4000);
-    Region *R_zhaotong=new Region( A_zhaotong,5500000,4000);
-    Region *R_kunming=new Region( A_kunming,9000000,8500);
-    Region *R_lijiang=new Region( A_lijiang,1500000,750);
-    Region *R_dali=new Region( A_dali,4000000,4000);
-    Region *R_puer=new Region( A_puer,2600000,1200);
-    Region *R_honghe=new Region( A_honghe,4800000,3300);
+    Region *R_heihe = new Region( A_heihe,1230000,711,"黑河");
+    Region *R_qiqihaer = new Region( A_qiqihaer, 6500000,4353,"齐齐哈尔");
+    Region *R_haerbin = new Region( A_haerbin, 14000000,7200,"哈尔滨");
+    Region *R_shuangyashan = new Region( A_shuangyashan,5000000,1500,"双鸭山");
+    Region *R_midanjiang = new Region( A_mudanjiang,3000000,1350,"牡丹江");
+    Region *R_yanbian = new Region( A_yanbian,3500000,1400,"延边");
+    Region *R_liaoyuan = new Region( A_liaoyuan,7000000,2800,"辽源");
+    Region *R_jilin = new Region( A_jilin, 12500000,8500,"长春");
+    Region *R_dandong = new Region( A_dandong, 4000000,4000,"丹东");
+    Region *R_dalian = new Region( A_dalian,8500000,11000,"大连");
+    Region *R_shenyang= new Region( A_shenyang, 14000000,13500,"沈阳");
+    Region *R_jinzhou= new Region( A_jinzhou,4500000,2000,"锦州");
+    Region *R_huludao= new Region( A_huludao,5000000,2000,"葫芦岛");
+    Region *R_tianjin= new Region( A_tianjin,14000000,17400,"天津");
+    Region *R_beijing= new Region( A_beijing,22500000,48500,"北京");
+    Region *R_tangshan= new Region( A_tangshan,10000000,11000,"唐山");
+    Region *R_chengde= new Region( A_chengde, 3500000,2000,"承德");
+    Region *R_zhangjiakou= new Region( A_zhangjiakou,4000000,1850,"张家口");
+    Region *R_cangzhou= new Region( A_cangzhou,9500000,7000,"沧州");
+    Region *R_shijazhuang= new Region( A_shijazhuang,19000000,14000,"石家庄");
+    Region *R_handan= new Region( A_handan,12000000,4500,"邯郸");
+    Region *R_binzhou= new Region( A_binzhou, 6500000,7000,"滨州");
+    Region *R_dezhou= new Region( A_dezhou,12500000,6500,"德州");
+    Region *R_jinan= new Region( A_jinan,17000000,14500,"济南");
+    Region *R_heze= new Region( A_heze, 15000000,9500,"菏泽");
+    Region *R_rizhao= new Region( A_rizhao,14000000,12000,"日照");
+    Region *R_yantai= new Region( A_yantai,16000000,17000,"烟台");
+    Region *R_qindao= new Region( A_qindao,16500000,18000,"青岛");
+    Region *R_datong= new Region( A_datong,7000000,4300,"大同");
+    Region *R_taiyuan= new Region( A_taiyuan, 12000000,11000,"太原");
+    Region *R_changye= new Region( A_changye,5500000,5100,"长冶");
+    Region *R_yuncheng= new Region( A_yuncheng,8500000,4700,"运城");
+    Region *R_yulin= new Region( A_yulin,4000000,7500,"榆林");
+    Region *R_yanan= new Region( A_yanan,3200000,3000,"延安");
+    Region *R_xian =new Region( A_xian, 19000000,18000,"西安");
+    Region *R_baoji =new Region( A_baoji,3800000,3000,"宝鸡");
+    Region *R_hanzhong =new Region( A_hanzhong,6000000,3000,"汉中");
+    Region *R_yingchuan =new Region( A_yingchuan,4000000,4000,"银川");
+    Region *R_guyuan =new Region( A_guyuan, 2000000,1200,"固原");
+    Region *R_qingyang =new Region( A_qingyang,4000000,2000,"庆阳");
+    Region *R_tianshui =new Region( A_tianshui,4000000,2000,"天水");
+    Region *R_maqu =new Region( A_maqu, 2500000,650,"甘南州");
+    Region *R_lanzhou =new Region( A_lanzhou,7500000,5300,"兰州");
+    Region *R_jiuquan =new Region( A_jiuquan, 5000000,2000,"酒泉");
+    Region *R_dunhuang =new Region( A_dunhuang,500000,700,"敦煌");
+    Region *R_yumen =new Region( A_yumen, 500000,700,"玉门");
+    Region *R_hulunbeier =new Region( A_hulunbeier,1300000,1400,"呼伦贝尔");
+    Region *R_arongqi =new Region( A_arongqi,700000,500,"阿荣旗");
+    Region *R_xinganmeng =new Region( A_xinganmeng,1000000,600,"兴安盟");
+    Region *R_wulanhaote =new Region( A_wulanhaote, 500000,700,"乌兰浩特");
+    Region *R_chifeng =new Region( A_chifeng,4000000,3500,"赤峰");
+    Region *R_tongliao =new Region( A_tongliao,2800000,2000,"通辽");
+    Region *R_duolun =new Region( A_duolun,120000,400,"多伦");
+    Region *R_xilinguole =new Region( A_xilinguole,1000000,1200,"锡林郭勒");
+    Region *R_huhehaote =new Region( A_huhehaote,8800000,12000,"呼和浩特");
+    Region *R_wuhai =new Region( A_wuhai,3000000,7500,"鄂尔多斯");
+    Region *R_alashan=new Region( A_alashan,500000,500,"阿拉善");
+    Region *R_hami=new Region( A_hami, 800000,1000,"哈密");
+    Region *R_tulufan=new Region( A_tulufan, 1000000,800,"吐鲁番");
+    Region *R_kumutage=new Region( A_kumutage, 600000,600,"库木塔格");
+    Region *R_aletai=new Region( A_aletai, 800000,500,"阿勒泰");
+    Region *R_wulumuqi=new Region( A_wulumuqi,8000000,7000,"乌鲁木齐");
+    Region *R_hetian=new Region( A_hetian,3500000,600,"和田");
+    Region *R_kelamayi=new Region( A_kelamayi,600000,2300,"克拉玛依");
+    Region *R_akesu=new Region( A_akesu,4000000,2000,"阿克苏");
+    Region *R_kashi=new Region( A_kashi,5500000,1800,"喀什");
+    Region *R_xining=new Region( A_xining,4300000,3100,"西宁");
+    Region *R_dulan=new Region( A_dulan,500000,1000,"都兰");
+    Region *R_guoluo=new Region( A_guoluo,210000,70,"果洛");
+    Region *R_yushu=new Region( A_yushu,500000,100,"玉树");
+    Region *R_duomula=new Region( A_duomula,200000,60,"改则");
+    Region *R_dila=new Region( A_dila,200000,60,"日土");
+    Region *R_ali=new Region( A_ali,150000,60,"阿里");
+    Region *R_renduo=new Region( A_renduo,250000,100,"仁多");
+    Region *R_bange=new Region( A_bange,250000,100,"班戈");
+    Region *R_rikaze=new Region( A_rikaze,800000,800,"日喀则");
+    Region *R_naqu=new Region( A_naqu,500000,600,"那曲");
+    Region *R_lasa=new Region( A_lasa, 900000,1500,"拉萨");
+    Region *R_linzhi=new Region( A_linzhi,300000,200,"林芝");
+    Region *R_zangnan=new Region( A_zangnan,80000,60,"墨脱");
+    Region *R_changdu=new Region( A_changdu,750000,1000,"昌都");
+    Region *R_aba=new Region( A_aba,1000000,600,"阿坝");
+    Region *R_kangding=new Region( A_kangding, 2000000,1500,"康定");
+    Region *R_guangyuan=new Region( A_guangyuan,8500000,8000,"广元");
+    Region *R_dazhou=new Region( A_dazhou, 13000000,8700,"达州");
+    Region *R_chengdu=new Region( A_chengdu,26500000,28000,"成都");
+    Region *R_panzhihua=new Region( A_panzhihua,4500000,4000,"攀枝花");
+    Region *R_luzhou=new Region( A_luzhou, 11000000,9000,"泸州");
+    Region *R_anyang=new Region( A_anyang,19000000,12000,"安阳");
+    Region *R_luoyang=new Region( A_luoyang,10000000,7000,"洛阳");
+    Region *R_nanyang=new Region( A_nanyang,10000000,5000,"南阳");
+    Region *R_zhengzhou=new Region( A_zhengzhou,24000000,24000,"郑州");
+    Region *R_zhoukou=new Region( A_zhoukou,18000000,9500,"周口");
+    Region *R_xinyang=new Region( A_xinyang,12000000,6000,"信阳");
+    Region *R_fuyang=new Region( A_fuyang,13000000,8000,"阜阳");
+    Region *R_hefei=new Region( A_hefei, 19000000,19500,"合肥");
+    Region *R_anqing=new Region( A_anqing, 9000000,5000,"安庆");
+    Region *R_xuancheng=new Region( A_xuancheng,10000000,12000,"宣城");
+    Region *R_xuzhou=new Region( A_xuzhou,14500000,12000,"徐州");
+    Region *R_lianyungang=new Region( A_lianyungang,5000000,4500,"连云港");
+    Region *R_yangzhou=new Region( A_yangzhou,15000000,17000,"扬州");
+    Region *R_nanjing=new Region( A_nanjing,21000000,21000,"南京");
+    Region *R_nantong=new Region( A_nantong,14000000,15000,"南通");
+    Region *R_suzhou=new Region( A_suzhou,22000000,35000,"苏州");
+    Region *R_shanghai=new Region( A_shanghai,25000000,50500,"上海");
+    Region *R_shennongjia=new Region( A_shennongjia,500000,2500,"神农架");
+    Region *R_xiangyang=new Region( A_xiangyang,6500000,7500,"襄阳");
+    Region *R_wuhan=new Region( A_wuhan, 28000000,27500,"武汉");
+    Region *R_jingzhou=new Region( A_jingzhou,6000000,6000,"荆州");
+    Region *R_yichang=new Region( A_yichang,4500000,7100,"宜昌");
+    Region *R_hangzhou=new Region( A_hangzhou,21000000,35000,"杭州");
+    Region *R_ningbo=new Region( A_ningbo, 12000000,22000,"宁波");
+    Region *R_jinghua=new Region( A_jinghua,10500000,9500,"金华");
+    Region *R_wenzhou=new Region( A_wenzhou, 14000000,15000,"温州");
+    Region *R_wanzhou=new Region( A_wanzhou,6000000,4000,"万州");
+    Region *R_chongqing=new Region( A_chongqing, 26000000,28000,"重庆");
+    Region *R_taibei=new Region( A_taibei,15000000,23000,"台北");
+    Region *R_taizhong=new Region( A_taizhong,4000000,10000,"台中");
+    Region *R_gaoxiong=new Region( A_gaoxiong,5000000,10000,"高雄");
+    Region *R_hualina=new Region( A_hualian, 600000,5000,"花莲");
+    Region *R_haikou=new Region( A_haikou,6500000,5500,"海口");
+    Region *R_sanya=new Region( A_sanya,2100000,2200,"三亚");
+    Region *R_nanchang=new Region( A_nanchang,16000000,13500,"南昌");
+    Region *R_jiujiang=new Region( A_jiujiang,10000000,8500,"九江");
+    Region *R_jian=new Region( A_jian, 8000000,6000,"吉安");
+    Region *R_ganzhou=new Region( A_ganzhou,10000000,5000,"赣州");
+    Region *R_nanping=new Region( A_nanping,4000000,3000,"南平");
+    Region *R_longyan=new Region( A_longyan,4000000,4000,"龙岩");
+    Region *R_fuzhou=new Region( A_fuzhou, 15000000,19500,"福州");
+    Region *R_xaimen=new Region( A_xaimen, 17000000,24000,"厦门");
+    Region *R_yueyang=new Region( A_yueyang,11000000,13000,"岳阳");
+    Region *R_changsha=new Region( A_changsha,16500000,18000,"长沙");
+    Region *R_zhangjiajie=new Region( A_zhangjiajie,8500000,3500,"张家界");
+    Region *R_hengyang=new Region( A_hengyang,16000000,9500,"衡阳");
+    Region *R_shantou=new Region( A_shantou,20000000,10000,"汕头");
+    Region *R_shaoguan=new Region( A_shaoguan,8000000,4000,"韶关");
+    Region *R_shenzhen=new Region( A_shenzhen,32000000,48500,"深圳");
+    Region *R_guangzhou=new Region( A_guangzhou,33000000,50000,"广州");
+    Region *R_maoming=new Region( A_maoming,10000000,8000,"茂名");
+    Region *R_zhanjiang=new Region( A_zhanjiang,7500000,6000,"湛江");
+    Region *R_xianggang=new Region( A_xianggang,7500000,29000,"香港");
+    Region *R_aomen=new Region( A_aomen,700000,4000,"澳门");
+    Region *R_zunyi=new Region( A_zunyi,10000000,6000,"遵义");
+    Region *R_bijie=new Region( A_bijie,12000000,5500,"毕节");
+    Region *R_guiyang=new Region( A_guiyang,13000000,8000,"贵阳");
+    Region *R_guilin=new Region( A_guilin,9000000,5500,"桂林");
+    Region *R_qinzhou=new Region( A_qinzhou,12000000,7000,"钦州");
+    Region *R_nanning=new Region( A_nanning,13000000,7200,"南宁");
+    Region *R_chongzuo=new Region( A_chongzuo,3500000,2000,"崇左");
+    Region *R_baise=new Region( A_baise,7000000,4000,"百色");
+    Region *R_zhaotong=new Region( A_zhaotong,7000000,4000,"昭通");
+    Region *R_kunming=new Region( A_kunming,13500000,12000,"昆明");
+    Region *R_lijiang=new Region( A_lijiang,3000000,1200,"丽江");
+    Region *R_dali=new Region( A_dali,9000000,4500,"大理");
+    Region *R_puer=new Region( A_puer,4000000,1700,"普洱");
+    Region *R_honghe=new Region( A_honghe,7500000,4000,"红河");
 
+    R_heihe ->adjacentRegions<<R_qiqihaer<<R_arongqi<<R_hulunbeier;
+    R_qiqihaer ->adjacentRegions<<R_heihe<<R_haerbin<<R_arongqi<<R_xinganmeng;
+    R_haerbin ->adjacentRegions<<R_jilin<<R_shuangyashan<<R_midanjiang<<R_wulanhaote;
+    R_shuangyashan ->adjacentRegions<<R_haerbin<<R_midanjiang;
+    R_midanjiang ->adjacentRegions<<R_haerbin<<R_shuangyashan<<R_liaoyuan<<R_yanbian;
+    R_yanbian ->adjacentRegions<<R_midanjiang<<R_liaoyuan<<R_dandong;
+    R_liaoyuan ->adjacentRegions<<R_midanjiang<<R_shenyang<<R_dandong<<R_jilin<<R_yanbian;
+    R_jilin ->adjacentRegions<<R_liaoyuan<<R_haerbin<<R_shenyang<<R_tongliao<<R_wulanhaote;
+    R_dandong ->adjacentRegions<<R_shenyang<<R_dandong<<R_dalian<<R_liaoyuan;
+    R_dalian ->adjacentRegions<<R_shenyang<<R_dandong<<R_yantai;
+    R_shenyang->adjacentRegions<<R_dandong<<R_dalian<<R_jinzhou<<R_liaoyuan<<R_jilin<<R_tongliao;
+    R_jinzhou->adjacentRegions<<R_shenyang<<R_huludao<<R_tongliao<<R_chifeng;
+    R_huludao->adjacentRegions<<R_jinzhou<<R_chifeng<<R_chengde<<R_tangshan;
+    R_tianjin->adjacentRegions<<R_beijing<<R_tangshan<<R_cangzhou;
+    R_beijing->adjacentRegions<<R_tianjin<<R_tangshan<<R_chengde<<R_zhangjiakou<<R_shijazhuang;
+    R_tangshan->adjacentRegions<<R_chengde<<R_huludao<<R_tianjin<<R_beijing;
+    R_chengde->adjacentRegions<<R_beijing<<R_tangshan<<R_huludao<<R_chifeng<<R_zhangjiakou;
+    R_zhangjiakou->adjacentRegions<<R_huhehaote<<R_duolun<<R_chengde<<R_shijazhuang<<R_beijing;
+    R_cangzhou->adjacentRegions<<R_tianjin<<R_beijing<<R_shijazhuang<<R_handan<<R_dezhou<<R_binzhou;
+    R_shijazhuang->adjacentRegions<<R_beijing<<R_zhangjiakou<<R_handan<<R_cangzhou<<R_datong<<R_taiyuan;
+    R_handan->adjacentRegions<<R_shijazhuang<<R_taiyuan<<R_changye<<R_anyang<<R_dezhou<<R_cangzhou;
+    R_binzhou->adjacentRegions<<R_cangzhou<<R_dezhou<<R_jinan;
+    R_dezhou->adjacentRegions<<R_cangzhou<<R_handan<<R_anyang<<R_jinan<<R_binzhou;
+    R_jinan->adjacentRegions<<R_binzhou<<R_dezhou<<R_heze<<R_rizhao<<R_qindao<<R_yantai;
+    R_heze->adjacentRegions<<R_anyang<<R_zhengzhou<<R_zhoukou<<R_hefei<<R_xuzhou<<R_rizhao<<R_jinan;
+    R_rizhao->adjacentRegions<<R_qindao<<R_jinan<<R_heze<<R_lianyungang<<R_xuzhou;
+    R_yantai->adjacentRegions<<R_jinan<<R_qindao<<R_dalian;
+    R_qindao->adjacentRegions<<R_yantai<<R_rizhao<<R_jinan;
+    R_datong->adjacentRegions<<R_taiyuan<<R_yulin<<R_shijazhuang<<R_huhehaote<<R_wuhai;
+    R_taiyuan->adjacentRegions<<R_datong<<R_shijazhuang<<R_handan<<R_changye<<R_yuncheng<<R_yulin;
+    R_changye->adjacentRegions<<R_taiyuan<<R_yuncheng<<R_shijazhuang<<R_handan<<R_anyang<<R_luoyang;
+    R_yuncheng->adjacentRegions<<R_taiyuan<<R_changye<<R_yanan<<R_luoyang;
+    R_yulin->adjacentRegions<<R_wuhai<<R_datong<<R_taiyuan<<R_yanan<<R_yingchuan<<R_qingyang;
+    R_yanan->adjacentRegions<<R_yulin<<R_qingyang<<R_xian<<R_yuncheng<<R_baoji;
+    R_xian ->adjacentRegions<<R_yanan<<R_baoji<<R_hanzhong<<R_luoyang<<R_anyang;
+    R_baoji ->adjacentRegions<<R_yanan<<R_xian<<R_hanzhong<<R_tianshui<<R_qingyang;
+    R_hanzhong->adjacentRegions<<R_tianshui<<R_dazhou<<R_xian<<R_baoji<<R_wanzhou<<R_shennongjia;
+    R_yingchuan->adjacentRegions<<R_wuhai<<R_alashan<<R_lanzhou<<R_guyuan<<R_qingyang<<R_yulin;
+    R_guyuan ->adjacentRegions<<R_yingchuan<<R_tianshui<<R_qingyang<<R_lanzhou;
+    R_qingyang ->adjacentRegions<<R_yulin<<R_yingchuan<<R_guyuan<<R_tianshui<<R_baoji<<R_yanan;
+    R_tianshui ->adjacentRegions<<R_hanzhong<<R_baoji<<R_qingyang<<R_guyuan<<R_lanzhou<<R_maqu<<R_aba<<R_guangyuan<<R_dazhou;
+    R_maqu ->adjacentRegions<<R_tianshui<<R_lanzhou<<R_aba<<R_xining<<R_guoluo;
+    R_lanzhou ->adjacentRegions<<R_tianshui<<R_maqu<<R_xining<<R_jiuquan<<R_alashan<<R_yingchuan<<R_guyuan;
+    R_jiuquan ->adjacentRegions<<R_lanzhou<<R_xining<<R_dunhuang<<R_yumen<<R_alashan;
+    R_dunhuang ->adjacentRegions<<R_xining<<R_dulan<<R_kumutage<<R_yumen<<R_jiuquan;
+    R_yumen ->adjacentRegions<<R_hami<<R_dunhuang<<R_jiuquan<<R_alashan;
+    R_hulunbeier ->adjacentRegions<<R_heihe<<R_arongqi<<R_xinganmeng;
+    R_arongqi ->adjacentRegions<<R_hulunbeier<<R_heihe<<R_qiqihaer<<R_xinganmeng;
+    R_xinganmeng->adjacentRegions<<R_hulunbeier<<R_arongqi<<R_qiqihaer<<R_wulanhaote;
+    R_wulanhaote ->adjacentRegions<<R_xinganmeng<<R_xilinguole<<R_tongliao<<R_chifeng<<R_jilin<<R_haerbin;
+    R_chifeng ->adjacentRegions<<R_wulanhaote<<R_xilinguole<<R_tongliao<<R_duolun<<R_chengde<<R_huludao;
+    R_tongliao ->adjacentRegions<<R_chifeng<<R_wulanhaote<<R_jilin<<R_shenyang<<R_jinzhou;
+    R_duolun->adjacentRegions<<R_chifeng<<R_xilinguole<<R_zhangjiakou<<R_huhehaote;
+    R_xilinguole->adjacentRegions<<R_duolun<<R_huhehaote<<R_chifeng<<R_wulanhaote;;
+    R_huhehaote ->adjacentRegions<<R_xilinguole<<R_wuhai<<R_datong<<R_zhangjiakou<<R_alashan<<R_duolun;
+    R_wuhai ->adjacentRegions<<R_huhehaote<<R_alashan<<R_datong<<R_yingchuan<<R_yulin;
+    R_alashan->adjacentRegions<<R_yumen<<R_jiuquan<<R_lanzhou<<R_yingchuan<<R_wuhai<<R_huhehaote;
+    R_hami->adjacentRegions<<R_tulufan<<R_kumutage<<R_yumen;
+    R_tulufan->adjacentRegions<<R_hami<<R_kumutage<<R_wulumuqi<<R_aletai;
+    R_kumutage->adjacentRegions<<R_dunhuang<<R_hami<<R_tulufan<<R_wulumuqi<<R_hetian<<R_dulan<<R_yushu<<R_duomula;
+    R_aletai->adjacentRegions<<R_hami<<R_kelamayi<<R_wulumuqi;
+    R_wulumuqi->adjacentRegions<<R_tulufan<<R_kumutage<<R_hetian<<R_kelamayi<<R_akesu<<R_aletai;
+    R_hetian->adjacentRegions<<R_kumutage<<R_wulumuqi<<R_akesu<<R_kashi<<R_duomula<<R_dila;
+    R_kelamayi->adjacentRegions<<R_aletai<<R_wulumuqi<<R_akesu;
+    R_akesu->adjacentRegions<<R_kashi<<R_hetian<<R_wulumuqi<<R_kelamayi;
+    R_kashi->adjacentRegions<<R_akesu<<R_hetian<<R_dila;
+    R_xining->adjacentRegions<<R_dunhuang<<R_jiuquan<<R_lanzhou<<R_maqu<<R_guoluo<<R_dulan;
+    R_guoluo->adjacentRegions<<R_xining<<R_yushu<<R_dulan<<R_aba<<R_maqu;
+    R_yushu->adjacentRegions<<R_kumutage<<R_dulan<<R_guoluo<<R_aba<<R_naqu<<R_changdu<<R_duomula;
+    R_duomula->adjacentRegions<<R_kumutage<<R_hetian<<R_dila<<R_ali<<R_bange<<R_yushu;
+    R_dila->adjacentRegions<<R_kashi<<R_hetian<<R_duomula<<R_ali;
+    R_ali->adjacentRegions<<R_dila<<R_duomula<<R_bange<<R_renduo;
+    R_renduo->adjacentRegions<<R_bange<<R_ali<<R_rikaze;
+    R_bange->adjacentRegions<<R_duomula<<R_naqu<<R_ali<<R_renduo<<R_rikaze<<R_yushu;
+    R_rikaze->adjacentRegions<<R_renduo<<R_bange<<R_lasa<<R_zangnan;
+    R_naqu->adjacentRegions<<R_yushu<<R_bange<<R_lasa<<R_linzhi;
+    R_lasa->adjacentRegions<<R_naqu<<R_rikaze<<R_zangnan<<R_linzhi;
+    R_linzhi->adjacentRegions<<R_lasa<<R_zangnan<<R_changdu<<R_naqu;
+    R_zangnan->adjacentRegions<<R_lasa<<R_rikaze<<R_linzhi;
+    R_changdu->adjacentRegions<<R_yushu<<R_linzhi<<R_zangnan<<R_lijiang<<R_panzhihua<<R_kangding<<R_aba;
+    R_aba->adjacentRegions<<R_guoluo<<R_yushu<<R_changdu<<R_chengdu<<R_kangding<<R_guangyuan<<R_tianshui<<R_maqu;
+    R_kangding->adjacentRegions<<R_aba<<R_changdu<<R_panzhihua<<R_chengdu;
+    R_guangyuan->adjacentRegions<<R_tianshui<<R_aba<<R_dazhou<<R_chengdu;
+    R_dazhou->adjacentRegions<<R_hanzhong<<R_guangyuan<<R_chengdu<<R_chongqing<<R_wanzhou<<R_tianshui;
+    R_chengdu->adjacentRegions<<R_dazhou<<R_guangyuan<<R_kangding<<R_aba<<R_panzhihua<<R_chongqing<<R_luzhou;
+    R_panzhihua->adjacentRegions<<R_chengdu<<R_kangding<<R_changdu<<R_lijiang<<R_kunming<<R_zhaotong<<R_luzhou;
+    R_luzhou->adjacentRegions<<R_chengdu<<R_chongqing<<R_panzhihua<<R_zhaotong<<R_bijie<<R_zunyi;
+    R_anyang->adjacentRegions<<R_handan<<R_changye<<R_luoyang<<R_zhengzhou<<R_heze<<R_dezhou;
+    R_luoyang->adjacentRegions<<R_changye<<R_yuncheng<<R_xian<<R_anyang<<R_zhengzhou<<R_nanyang;
+    R_nanyang->adjacentRegions<<R_luoyang<<R_xian<<R_shennongjia<<R_xiangyang<<R_xinyang<<R_zhengzhou;
+    R_zhengzhou->adjacentRegions<<R_anyang<<R_luoyang<<R_nanyang<<R_xinyang<<R_zhoukou<<R_heze;
+    R_zhoukou->adjacentRegions<<R_heze<<R_zhengzhou<<R_xinyang<<R_fuyang<<R_hefei;
+    R_xinyang->adjacentRegions<<R_nanyang<<R_zhengzhou<<R_zhoukou<<R_fuyang<<R_wuhan<<R_xiangyang<<R_anqing;
+    R_fuyang->adjacentRegions<<R_zhoukou<<R_xinyang<<R_anqing<<R_hefei;
+    R_hefei->adjacentRegions<<R_fuyang<<R_anqing<<R_xuancheng<<R_nanjing<<R_yangzhou<<R_xuzhou<<R_heze;
+    R_anqing->adjacentRegions<<R_fuyang<<R_hefei<<R_xuancheng<<R_wuhan<<R_nanchang<<R_jiujiang;
+    R_xuancheng->adjacentRegions<<R_nanjing<<R_suzhou<<R_hangzhou<<R_anqing<<R_hefei<<R_nanchang;
+    R_xuzhou->adjacentRegions<<R_heze<<R_rizhao<<R_lianyungang<<R_yangzhou<<R_hefei;
+    R_lianyungang->adjacentRegions<<R_rizhao<<R_xuzhou<<R_nantong<<R_yangzhou;
+    R_yangzhou->adjacentRegions<<R_xuzhou<<R_lianyungang<<R_nantong<<R_suzhou<<R_nanjing<<R_hefei;
+    R_nanjing->adjacentRegions<<R_yangzhou<<R_suzhou<<R_xuancheng<<R_hefei;
+    R_nantong->adjacentRegions<<R_lianyungang<<R_yangzhou<<R_suzhou<<R_shanghai;
+    R_suzhou->adjacentRegions<<R_xuancheng<<R_hangzhou<<R_shanghai<<R_nantong<<R_yangzhou<<R_nanjing;
+    R_shanghai->adjacentRegions<<R_nantong<<R_suzhou<<R_hangzhou;
+    R_shennongjia->adjacentRegions<<R_nanyang<<R_xian<<R_wanzhou<<R_wanzhou<<R_xiangyang<<R_yichang;
+    R_xiangyang->adjacentRegions<<R_nanyang<<R_xinyang<<R_wuhan<<R_jinzhou<<R_shennongjia;
+    R_wuhan->adjacentRegions<<R_xinyang<<R_xiangyang<<R_jinzhou<<R_jiujiang<<R_anqing<<R_yueyang<<R_changsha;
+    R_jingzhou->adjacentRegions<<R_yueyang<<R_wuhan<<R_xiangyang<<R_yichang;
+    R_yichang->adjacentRegions<<R_wanzhou<<R_chongqing<<R_yueyang<<R_jinzhou<<R_shennongjia;
+    R_hangzhou->adjacentRegions<<R_shanghai<<R_suzhou<<R_xuancheng<<R_ningbo<<R_jinghua;
+    R_ningbo->adjacentRegions<<R_hangzhou<<R_wenzhou;
+    R_jinghua->adjacentRegions<<R_hangzhou<<R_wenzhou<<R_nanping<<R_nanchang<<R_fuzhou;
+    R_wanzhou->adjacentRegions<<R_chongqing<<R_dazhou<<R_hanzhong<<R_shennongjia<<R_yichang;
+    R_chongqing->adjacentRegions<<R_chengdu<<R_dazhou<<R_wanzhou<<R_yichang<<R_zunyi<<R_luzhou<<R_zhangjiajie;
+    R_taibei->adjacentRegions<<R_fuzhou<<R_hualina<<R_taizhong;
+    R_taizhong->adjacentRegions<<R_taibei<<R_hualina<<R_gaoxiong;
+    R_gaoxiong->adjacentRegions<<R_taizhong<<R_xaimen<<R_hualina;
+    R_hualina->adjacentRegions<<R_taibei<<R_taizhong<<R_gaoxiong;
+    R_haikou->adjacentRegions<<R_sanya<<R_zhanjiang;
+    R_sanya->adjacentRegions<<R_haikou;
+    R_nanchang->adjacentRegions<<R_anqing<<R_xuancheng<<R_jinghua<<R_nanping<<R_jiujiang<<R_jian;
+    R_jiujiang->adjacentRegions<<R_wuhan<<R_nanchang<<R_jian<<R_changsha<<R_anqing;
+    R_jian->adjacentRegions<<R_jiujiang<<R_nanchang<<R_nanping<<R_changsha<<R_hengyang<<R_ganzhou;
+    R_ganzhou->adjacentRegions<<R_hengyang<<R_jian<<R_longyan<<R_shaoguan<<R_shenzhen<<R_shantou;
+    R_nanping->adjacentRegions<<R_jinghua<<R_nanchang<<R_jian<<R_longyan<<R_fuzhou;
+    R_longyan->adjacentRegions<<R_ganzhou<<R_shantou<<R_xaimen<<R_fuzhou<<R_nanping;
+    R_fuzhou->adjacentRegions<<R_jinghua<<R_wenzhou<<R_nanping<<R_longyan<<R_xaimen<<R_taibei;
+    R_xaimen->adjacentRegions<<R_gaoxiong<<R_shantou<<R_longyan<<R_fuzhou;
+    R_yueyang->adjacentRegions<<R_wuhan<<R_jinzhou<<R_yichang<<R_zhangjiajie<<R_changsha;
+    R_changsha->adjacentRegions<<R_wuhan<<R_jiujiang<<R_jian<<R_hengyang<<R_zhangjiajie<<R_yueyang;
+    R_zhangjiajie->adjacentRegions<<R_yueyang<<R_changsha<<R_hengyang<<R_chongqing<<R_zunyi<<R_guiyang<<R_guilin;
+    R_hengyang->adjacentRegions<<R_zhangjiajie<<R_changsha<<R_shaoguan<<R_guilin<<R_jian<<R_ganzhou;
+    R_shantou->adjacentRegions<<R_xaimen<<R_ganzhou<<R_nanping<<R_shenzhen;
+    R_shaoguan->adjacentRegions<<R_hengyang<<R_shenzhen<<R_guangzhou<<R_ganzhou<<R_guilin<<R_maoming;
+    R_shenzhen->adjacentRegions<<R_ganzhou<<R_guangzhou<<R_shaoguan<<R_shantou<<R_xianggang;
+    R_guangzhou->adjacentRegions<<R_shenzhen<<R_shaoguan<<R_maoming<<R_aomen;
+    R_zhanjiang->adjacentRegions<<R_maoming<<R_haikou<<R_qinzhou;
+    R_xianggang->adjacentRegions<<R_shenzhen;
+    R_aomen->adjacentRegions<<R_guangzhou;
+    R_zunyi->adjacentRegions<<R_bijie<<R_guiyang<<R_chongqing<<R_luzhou<<R_zhangjiajie;
+    R_bijie->adjacentRegions<<R_luzhou<<R_zhaotong<<R_kunming<<R_baise<<R_guiyang<<R_zunyi;
+    R_guiyang->adjacentRegions<<R_zunyi<<R_bijie<<R_baise<<R_guilin<<R_zhangjiajie;
+    R_guilin->adjacentRegions<<R_guiyang<<R_baise<<R_nanning<<R_qinzhou<<R_maoming<<R_shaoguan<<R_zhangjiajie<<R_hengyang;
+    R_qinzhou->adjacentRegions<<R_guilin<<R_nanning<<R_zhanjiang<<R_maoming<<R_chongzuo;
+    R_nanning->adjacentRegions<<R_baise<<R_guilin<<R_qinzhou<<R_chongzuo;
+    R_chongzuo->adjacentRegions<<R_honghe<<R_baise<<R_nanning<<R_qinzhou;
+    R_baise->adjacentRegions<<R_bijie<<R_guiyang<<R_guilin<<R_nanning<<R_chongzuo<<R_honghe<<R_kunming;
+    R_zhaotong->adjacentRegions<<R_bijie<<R_kunming<<R_luzhou<<R_panzhihua;
+    R_kunming->adjacentRegions<<R_zhaotong<<R_panzhihua<<R_dali<<R_lijiang<<R_honghe<<R_bijie<<R_baise;
+    R_lijiang->adjacentRegions<<R_changdu<<R_panzhihua<<R_kunming<<R_dali;
+    R_dali->adjacentRegions<<R_lijiang<<R_kunming<<R_puer;
+    R_puer->adjacentRegions<<R_honghe<<R_dali;
+    R_honghe->adjacentRegions<<R_puer<<R_kunming<<R_baise;
 
-    countries[0]->addRegion(R_heihe);countries[0]->addRegion(R_heihe);countries[0]->addRegion(R_qiqihaer);countries[0]->addRegion(R_haerbin);countries[0]->addRegion(R_shuangyashan);countries[0]->addRegion(R_midanjiang);
+    countries[0]->addRegion(R_heihe);countries[0]->addRegion(R_qiqihaer);countries[0]->addRegion(R_haerbin);countries[0]->addRegion(R_shuangyashan);countries[0]->addRegion(R_midanjiang);
     countries[1]->addRegion(R_yanbian);countries[1]->addRegion(R_liaoyuan);countries[1]->addRegion(R_jilin);
     countries[2]->addRegion(R_dandong);countries[2]->addRegion(R_dalian);countries[2]->addRegion(R_shenyang);countries[2]->addRegion(R_jinzhou);countries[2]->addRegion(R_huludao);
     countries[3]->addRegion(R_tianjin);
@@ -2816,7 +2995,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     countries[11]->addRegion(R_hulunbeier);countries[11]->addRegion(R_arongqi);countries[11]->addRegion(R_xinganmeng);countries[11]->addRegion(R_wulanhaote);countries[11]->addRegion(R_chifeng);countries[11]->addRegion(R_tongliao);countries[11]->addRegion(R_duolun);countries[11]->addRegion(R_xilinguole);countries[11]->addRegion(R_huhehaote);countries[11]->addRegion(R_wuhai);countries[11]->addRegion(R_alashan);
     countries[12]->addRegion(R_hami);countries[12]->addRegion(R_tulufan);countries[12]->addRegion(R_kumutage);countries[12]->addRegion(R_aletai);countries[12]->addRegion(R_wulumuqi);countries[12]->addRegion(R_hetian);countries[12]->addRegion(R_kelamayi);countries[12]->addRegion(R_akesu);countries[12]->addRegion(R_kashi);
     countries[13]->addRegion(R_xining);countries[13]->addRegion(R_dulan);countries[13]->addRegion(R_guoluo);countries[13]->addRegion(R_yushu);
-    countries[14]->addRegion(R_duomula);countries[14]->addRegion(R_dila);countries[14]->addRegion(R_ali);countries[14]->addRegion(R_renduo);countries[14]->addRegion(R_bange);countries[14]->addRegion(R_rikaze);countries[14]->addRegion(R_naqu);countries[14]->addRegion(R_lasa);countries[14]->addRegion(R_linzhi);countries[14]->addRegion(R_changdu);
+    countries[14]->addRegion(R_duomula);countries[14]->addRegion(R_dila);countries[14]->addRegion(R_ali);countries[14]->addRegion(R_renduo);countries[14]->addRegion(R_bange);countries[14]->addRegion(R_rikaze);countries[14]->addRegion(R_naqu);countries[14]->addRegion(R_lasa);countries[14]->addRegion(R_linzhi);countries[14]->addRegion(R_changdu);countries[14]->addRegion(R_zangnan);
     countries[15]->addRegion(R_aba);countries[15]->addRegion(R_kangding);countries[15]->addRegion(R_guangyuan);countries[15]->addRegion(R_dazhou);countries[15]->addRegion(R_chengdu);countries[15]->addRegion(R_panzhihua);countries[15]->addRegion(R_luzhou);
     countries[16]->addRegion(R_anyang);countries[16]->addRegion(R_luoyang);countries[16]->addRegion(R_nanyang);countries[16]->addRegion(R_zhengzhou);countries[16]->addRegion(R_zhoukou);countries[16]->addRegion(R_xinyang);
     countries[17]->addRegion(R_hefei);countries[17]->addRegion(R_fuyang);countries[17]->addRegion(R_anqing);countries[17]->addRegion(R_xuancheng);
@@ -2874,12 +3053,17 @@ chooseCountry::chooseCountry(QWidget *parent)
     connect(ui->chooseTai,&QPushButton::clicked,[=](){countries[23]->chooseToPlay(R_taibei);});
 
 
-    player=new playerwidget(this,scene);player->hide();
+
     for (Country* country : countries) {
         country->addRegionsToScene(scene);
     }
-    for (Country* country : countries) {
-        QObject::connect(country, &Country::hideChooseCountryWindow,[=](){ player->show();this->hide();});
+    for (auto country : countries) {
+        QObject::connect(country, &Country::hideChooseCountryWindow,[=](Country* selected){
+            player=new playerwidget(this,scene,country);
+            player->hide();
+            player->show();this->hide();
+            });
+
     }
 
 }

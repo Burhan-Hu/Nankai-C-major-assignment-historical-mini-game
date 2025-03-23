@@ -9,40 +9,40 @@
 QList<Country*> countries;  // 全局变量
 
 void initializeCountries() {
-    countries.append(new Country("黑龙江", QColor(110, 0, 0)));
-    countries.append(new Country("吉林", QColor(160, 0, 0)));
-    countries.append(new Country("辽宁", QColor(0, 187, 204)));
-    countries.append( new Country("天津", QColor(0, 221, 170)));
-    countries.append( new Country("北京", QColor(255,27, 255)));
-    countries.append( new Country("河北", Qt::red));
-    countries.append( new Country("山东",QColor(255, 205, 0)));
-    countries.append( new Country("山西", QColor(22,176,203)));
-    countries.append( new Country("陕西", QColor(225, 208, 120)));
-    countries.append( new Country("宁夏", QColor(167,234,255)));
-    countries.append( new Country("甘肃",QColor(51, 0,212)));
-    countries.append( new Country("内蒙古", QColor(169, 53, 255)));
-    countries.append( new Country("新疆", QColor(0,193,175)));
-    countries.append( new Country("青海", QColor(222, 215, 155)));
-    countries.append( new Country("西藏", QColor(229, 229, 229)));
-    countries.append( new Country("四川", QColor(38, 147, 3)));
-    countries.append( new Country("河南",QColor(199, 90, 0)));
-    countries.append( new Country("安徽", QColor(208,175,225)));
-    countries.append(new Country("江苏",QColor(68,129,171)));
-    countries.append(new Country("上海", QColor(180,64,255)));
-    countries.append(new Country("湖北", QColor(106,89, 214)));
-    countries.append(new Country("浙江", QColor(200, 0, 0)));
-    countries.append(new Country("重庆", QColor(194,140,24)));
-    countries.append(new Country("台湾", QColor(92,115,149)));
-    countries.append(new Country("海南", QColor(141, 177,193)));
-    countries.append(new Country("江西", QColor(49,187,176)));
-    countries.append(new Country("福建", QColor(255, 0,232)));
-    countries.append(new Country("湖南", QColor(49,67,181)));
-    countries.append(new Country("广东",QColor(232, 148,11)));
-    countries.append(new Country("香港",QColor(255,134,77)));
-    countries.append(new Country("澳门", QColor(28,135, 1)));
-    countries.append(new Country("贵州",QColor(211,162,100)));
-    countries.append(new Country("广西",QColor(255,127,147)));
-    countries.append(new Country("云南", QColor(255, 193, 0)));
+    countries.append(new Country("黑龙江", QColor(110, 0, 0),12));
+    countries.append(new Country("吉林", QColor(160, 0, 0),12));
+    countries.append(new Country("辽宁", QColor(0, 187, 204),15));
+    countries.append( new Country("天津", QColor(0, 221, 170),25));
+    countries.append( new Country("北京", QColor(255,27, 255),30));
+    countries.append( new Country("河北", Qt::red,20));
+    countries.append( new Country("山东",QColor(255, 205, 0),25));
+    countries.append( new Country("山西", QColor(22,176,203),10));
+    countries.append( new Country("陕西", QColor(225, 208, 120),15));
+    countries.append( new Country("宁夏", QColor(167,234,255),10));
+    countries.append( new Country("甘肃",QColor(51, 0,212),12));
+    countries.append( new Country("内蒙古", QColor(169, 53, 255),10));
+    countries.append( new Country("新疆", QColor(0,193,175),10));
+    countries.append( new Country("青海", QColor(222, 215, 155),10));
+    countries.append( new Country("西藏", QColor(229, 229, 229),10));
+    countries.append( new Country("四川", QColor(38, 147, 3),20));
+    countries.append( new Country("河南",QColor(199, 90, 0),20));
+    countries.append( new Country("安徽", QColor(208,175,225),20));
+    countries.append(new Country("江苏",QColor(68,129,171),30));
+    countries.append(new Country("上海", QColor(180,64,255),30));
+    countries.append(new Country("湖北", QColor(106,89, 214),20));
+    countries.append(new Country("浙江", QColor(200, 0, 0),30));
+    countries.append(new Country("重庆", QColor(194,140,24),25));
+    countries.append(new Country("台湾", QColor(92,115,149),25));
+    countries.append(new Country("海南", QColor(141, 177,193),12));
+    countries.append(new Country("江西", QColor(49,187,176),12));
+    countries.append(new Country("福建", QColor(255, 0,232),25));
+    countries.append(new Country("湖南", QColor(49,67,181),20));
+    countries.append(new Country("广东",QColor(232, 148,11),30));
+    countries.append(new Country("香港",QColor(255,134,77),30));
+    countries.append(new Country("澳门", QColor(28,135, 1),25));
+    countries.append(new Country("贵州",QColor(211,162,100),10));
+    countries.append(new Country("广西",QColor(255,127,147),12));
+    countries.append(new Country("云南", QColor(255, 193, 0),10));
 
 }
 int main(int argc, char *argv[])
