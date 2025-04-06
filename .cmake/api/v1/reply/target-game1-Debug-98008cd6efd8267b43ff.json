@@ -459,11 +459,11 @@
 	"dependencies" : 
 	[
 		{
-			"backtrace" : 0,
-			"id" : "game1_autogen::@6890427a1f51a3e7e1df"
+			"id" : "game1_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
 		},
 		{
-			"id" : "game1_autogen_timestamp_deps::@6890427a1f51a3e7e1df"
+			"backtrace" : 0,
+			"id" : "game1_autogen::@6890427a1f51a3e7e1df"
 		}
 	],
 	"id" : "game1::@6890427a1f51a3e7e1df",

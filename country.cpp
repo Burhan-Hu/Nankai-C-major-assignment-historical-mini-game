@@ -6,10 +6,18 @@
 #include <QGraphicsScene>
 #include"global.h"
 #include <QApplication>
+#include <QRandomGenerator>
 
 Country::Country(QString name, const QColor &color,int techpoint)
     : QObject(nullptr),name(name), color(color),tech(techpoint)
 {
+    dipRelation.resize(34); // 调整列表大小为 33
+    dipRelation.fill(10);
+    dipState.resize(34); // 调整列表大小为 33
+    dipState.fill("和平对等");
+    techDistribution.resize(5);
+    recorderNum.resize(34);
+    recorderNum.fill(1);
 
 }
 
@@ -18,6 +26,13 @@ void Country::addRegion(Region *region) {
     region->setColor(color);
     regionNum++;
     connect(region, &Region::leftClicked, this, &Country::chooseToPlay);
+}
+void Country::addNewRegion(Region *region) {
+    regions.append(region);
+    region->setColor(color);
+    region->occupied=false;
+    region->setStripeVisibility(false);
+    regionNum++;
 }
 
 void Country::removeRegion(Region *region) {
@@ -74,14 +89,12 @@ void Country::chooseToPlay(Region *region)
 void Country::addRegionsToScene(QGraphicsScene* scene) {
     for (Region* region : regions) {
         if (!scene) {
-            qDebug() << "scene为空";
             return;
         }
     }
 
     for (Region* region : regions) {
             if (!region) {
-                qDebug() << "region为空";
                 continue;
             }
         scene->addItem(region);
@@ -91,13 +104,31 @@ void Country::addRegionsToScene(QGraphicsScene* scene) {
 
 void Country::updateAllIncome()
 {
+    allincome=0;
     for(Region *region:regions)
     {
-        allincome=0;
         allincome+=region->revenue;
         allincome-=region->regioncost;
+        if(region->occupied==false)allincome-=region->army;
+    }
+    for(Region *region:occupiedRegion)
+    {
+        if(region->cattlenum!=0)
+        {
+            allincome-=armycost*(1-0.05*region->cattlenum)*region->army;
+        }
+        else allincome-=armycost*region->army;
+    }
+    for(int i=0;i<dipState.size();i++)
+    {
+        if(dipState[i]=="附庸")
+        {
+            allincome+=countries[i]->allincome/10;
+            countries[i]->money-=countries[i]->allincome/10;
+        }
 
     }
+
 }
 double Country::techPercent()
 {
@@ -116,20 +147,27 @@ void Country::updateTech()
     {
         tech_process -=1;
         tech++;
+        unusedTech++;
     }
 }
-int Country::allpopulation()
+void Country::updateAdm()
 {
-    int allpopulation=0;
+    if(adm>=500)return;
+    adm+=add_adm;
+}
+
+long long Country::allpopulation()
+{
+    long long allpopulation=0;
     for(Region *region:regions)
     {
         allpopulation+=region->population;
     }
     return allpopulation;
 }
-int Country::alleconomy()
+long long Country::alleconomy()
 {
-    int alleconomy=0;
+    long long alleconomy=0;
     for(Region *region:regions)
     {
         alleconomy+=region->economy;
@@ -173,7 +211,6 @@ double Country::comprehension()
 }
 void Country::populationSliderValueChanged(double value)
 {
-    qDebug() << "Received slider value:" << value;
     for(Region *region:regions)
     {
         region->population_percent=0.001+value;
@@ -182,7 +219,6 @@ void Country::populationSliderValueChanged(double value)
 }
 void Country::economySliderValueChanged(double value)
 {
-    qDebug() << "Received slider value:" << value;
     for(Region *region:regions)
     {
         region->economy_percent=0.004+value;
@@ -191,7 +227,6 @@ void Country::economySliderValueChanged(double value)
 }
 void Country::techSliderValueChanged(double value)
 {
-    qDebug() << "Received slider value:" << value;
     tech_percent=0.02+value;
 }
 QList<Region *> Country::giveRegions()
@@ -209,27 +244,428 @@ void Country::updateRegions() {
 }
 
 
-void Country::AIplayer()
+void Country::AIplayer(int turnNum,Country * playcountry)
 {
-    populationSliderValueChanged(double(allincome/5 *0.01 / (alleconomy()/20)));
-    economySliderValueChanged(double(allincome/5 *0.01 / (allpopulation()/20)));
+    if(regions.isEmpty())return;
+    //科技点分配机制
+    if(this->unusedTech>0)
+    {
+        auto minIt = std::min_element(techDistribution.begin(), techDistribution.end());
+        int minTech = *minIt;
+        int minIndex = std::distance(techDistribution.begin(), minIt);
+        this->techDistribution[minIndex]++;
+        for(Region*region:this->giveRegions())
+        {
+            region->population_percent=0.001+techDistribution[0]*0.0001;
+            region->economy_percent=0.004+techDistribution[1]*0.0001;
+        }
+        this->add_adm=50+techDistribution[2];
+        this->armycost=2-techDistribution[3]*0.05;
+        this->tech_percent=0.02+techDistribution[4]*0.002;
+    }
+    int dipIndex = countries.indexOf(this); // 使用 indexOf 查找索引
+
+
+    populationSliderValueChanged(double(allincome/5 *0.01 / (allpopulation()/10000)));
+    economySliderValueChanged(double(allincome/5 *0.01 / (alleconomy()/20)));
     techSliderValueChanged(double(allincome/5 *0.01 / (techPercent()*alleconomy())));
-    money-=(allincome/5*3);
+    money-=(3*allincome/5);
+    QList<Region *> attackRegionList;
+    QList<int> attackList;
+
+    int random = QRandomGenerator::global()->bounded(0,6);
+    int random2 = QRandomGenerator::global()->bounded(0,70);
+    //随机添加建筑机制
+    for(int i=0;i< regions.size();i++)
+    {
+        if(random2==i)
+        {
+            if(random==0&&money>=7000 *(1 + 0.4 * regions[i]->schoolnum))
+            {
+                money-=7000 *(1 + 0.4 * regions[i]->schoolnum);
+                regions[i]->schoolnum++;
+                qDebug()<<regions[i]->regionname<<"sch";
+
+            }
+            if(random==1&&money>=7000 *(1 + 0.4 * regions[i]->citynum))
+            {
+                money-=7000 *(1 + 0.4 * regions[i]->citynum);
+                regions[i]->citynum++;
+                qDebug()<<regions[i]->regionname<<"cit";
+
+            }
+            if(random==2&&money>=7000 *(1 + 0.4 * regions[i]->factorynum))
+            {
+                money-=7000 *(1 + 0.4 * regions[i]->factorynum);
+                regions[i]->factorynum++;
+                qDebug()<<regions[i]->regionname<<"fac";
+
+            }
+            if(random==3&&money>=7000 *(1 + 0.4 * regions[i]->cattlenum))
+            {
+                money-=7000 *(1 + 0.4 * regions[i]->cattlenum);
+                regions[i]->cattlenum++;
+                qDebug()<<regions[i]->regionname<<"cat";
+
+            }
+            break;
+        }
+    }
+    //随机宣战机制
+    if(random2==random&&random==0&&inWar.isEmpty()&&turnNum<500||random2==random&&inWar.isEmpty()&&turnNum>=500)
+    {
+        int randomIndex = QRandomGenerator::global()->bounded(giveRegions().size());
+        for(Region *adjacentregion:regions[randomIndex]->adjacentRegions)
+        {
+            if(!regions.contains(adjacentregion))
+            {
+                for (Country* warcountry : countries)
+                {
+                    int dipIndex2 = countries.indexOf(warcountry); // 使用 indexOf 查找索引
+
+                    if(warcountry->regions.isEmpty())continue;
+                    else if(this!=warcountry&&warcountry->regions.contains(adjacentregion)&&warcountry->inWar.isEmpty()&&warcountry!=playcountry&&recorderNum[dipIndex2]<=turnNum)
+                    {
+                        this->inWar.append(warcountry);
+                        warcountry->inWar.append(this);
+                        qDebug()<<this->name<<"宣战"<<warcountry->name<<inWar.size()<<warcountry->inWar.size();
+                        tempdipIndex=dipIndex2;
+                        recorderNum[tempdipIndex]=turnNum+10;
+                        break;
+                    }
+                }
+                break;
+            }
+        }
+
+    }
+
+
+    //自动停战机制
+    if(turnNum==recorderNum[tempdipIndex]&&turnNum!=1)
+    {
+        recorderNum[tempdipIndex]=turnNum+10;
+        if(this->inWar.contains(playcountry))
+        {
+            for (int i=0;i< this->inWar.size();i++)
+            {
+                if(inWar[i]!=playcountry)
+                {
+                    for (int j=0;j< this->occupiedRegion.size();j++)
+                    {
+                        if(inWar[i]->regions.contains(occupiedRegion[j]))
+                        {
+                            this->addNewRegion(playcountry->occupiedRegion[j]);
+                            inWar[i]->removeRegion(occupiedRegion[j]);
+                            inWar[i]->regionNum--;
+                            this->occupiedRegion.removeAll(occupiedRegion[j]);
+                            // 替换目标元素为最后一个元素
+                            Region *temp=this->occupiedRegion[j];
+                            this->occupiedRegion[j]=this->occupiedRegion.back();
+                            this->occupiedRegion.back()=temp;
+                            // 缩小数组大小
+                            this->occupiedRegion.pop_back();
+                            j--;
+                        }
+                    }
+                    this->inWar.removeAll(inWar[i]);
+
+                    for (Region *region : inWar[i]->occupiedRegion)
+                    {
+                        inWar[i]->addNewRegion(region);
+
+                        this->removeRegion(region);
+                        this->regionNum--;
+                    }
+                    inWar[i]->occupiedRegion.clear();
+                    inWar[i]->inWar.clear();
+                    this->inWar.removeAll(inWar[i]);
+                }
+                else
+                {
+                    recorderNum[tempdipIndex]++;
+                }
+
+            }
+        }
+        else
+        {
+            for (Country *country : inWar)
+            {
+                for (Region *region : country->occupiedRegion)
+                {
+                    country->addNewRegion(region);
+
+
+                    this->removeRegion(region);
+                    this->regionNum--;
+
+                }
+                country->occupiedRegion.clear();
+                country->inWar.clear();
+                for (Region *region : this->occupiedRegion)
+                {
+                    this->addNewRegion(region);
+
+                    country->removeRegion(region);
+                    country->regionNum--;
+                }
+                this->occupiedRegion.clear();
+                this->inWar.clear();
+            }
+        }
+
+    }
+    //战后解散军队机制
+    if(inWar.isEmpty())
+    {
+        for(Region *region:regions)
+        {
+            region->population+=region->army;
+            region->army=0;
+        }
+    }
+    //从已占领地区出发的作战机制
+    if (!this->inWar.isEmpty())
+    {
+        for (Country *country : inWar)
+        {
+
+            for (Region *region : this->occupiedRegion)
+            {
+                int attack=-1;
+                Region *attackRegion=region;
+                for (Region *adjacentregion : region->adjacentRegions)
+                {
+                    if(country->occupiedRegion.contains(adjacentregion))
+                    {
+                        attackRegion=adjacentregion;
+                        attack=adjacentregion->army;
+                        break;
+
+                    }
+                    else if(country->giveRegions().contains(adjacentregion)&&adjacentregion->occupied==false)
+                    {
+                        if(attack==-1)
+                        {
+                            attack=adjacentregion->army;
+                            attackRegion=adjacentregion;
+                        }
+                        else if(adjacentregion->army<attack)
+                        {
+                            attackRegion=adjacentregion;
+                            attack=adjacentregion->army;
+                        }
+                    }
+
+                }
+                attackRegionList.append(attackRegion);
+                attackList.append(attack);
+            }
+
+            for(int i = 0; i < attackRegionList.size(); ++i)
+            {
+                this->war(occupiedRegion[i],attackRegionList[i],occupiedRegion[i]->army);
+                if(attackList[i]!=-1)occupiedRegion[i]->army-=occupiedRegion[i]->army;
+            }
+            attackRegionList.clear();
+            attackList.clear();
+        }
+
+        //从自己拥有的地区出发的作战机制
+
+        for (Country *country : inWar) {
+            QList<int>index;
+            for (Region *region : this->regions)
+            {
+                if(region->occupied==false)
+                {
+                    index.append(regions.indexOf(region));
+                    int attack=-1;
+                    Region *attackRegion=region;
+                    for (Region *adjacentregion : region->adjacentRegions)
+                    {
+                        if(country->occupiedRegion.contains(adjacentregion)&&region->occupied==false)
+                        {
+                            qDebug()<<"111"<<region->regionname;
+
+                            attackRegion=adjacentregion;
+                            attack=adjacentregion->army;
+                            break;
+
+                        }
+                        else if(country->regions.contains(adjacentregion)&&adjacentregion->occupied==false&&region->occupied==false)
+                        {
+                            qDebug()<<"333"<<region->regionname;
+
+                            if(attack==-1)
+                            {
+                                attack=adjacentregion->army;
+                                attackRegion=adjacentregion;
+                            }
+                            else if(adjacentregion->army<attack)
+                            {
+                                attackRegion=adjacentregion;
+                                attack=adjacentregion->army;
+
+                            }
+                        }
+                        else if(this->occupiedRegion.contains(adjacentregion)&&region->occupied==false)
+                        {
+                            qDebug()<<"333"<<region->regionname;
+
+                            attack=-1;
+                            attackRegion=adjacentregion;
+                            break;
+                        }
+                    }
+
+                    attackRegionList.append(attackRegion);
+                    attackList.append(attack);
+                }
+
+            }
+
+            for(int i = 0; i < attackRegionList.size(); ++i)
+            {
+
+                war(regions[index[i]],attackRegionList[i],regions[index[i]]->army);
+                if(attackList[i]!=-1)regions[index[i]]->army-=regions[index[i]]->army;
+            }
+            attackRegionList.clear();
+            attackList.clear();
+        }
+        //征兵机制
+        for (Country *country : inWar) {
+            for (Region *region : this->regions) {
+                if(region->occupied==false)
+                {
+                    for (Region *adjacentregion : region->adjacentRegions) {
+                        if(country->giveRegions().contains(adjacentregion)||country->occupiedRegion.contains(adjacentregion))
+                        {
+                            if(money>=region->population*0.0002*2)
+                            {
+                                money-=region->population*0.0002*2;
+                                region->army+=region->population*0.0002;
+                                region->population-=region->population*0.0005;
+                                region->economy-=region->economy*0.01;
+                            }
+                            else
+                            {
+                                if(money>0)
+                                {
+                                    region->army+=money/2;
+                                    region->population-=(money/2);
+                                    region->economy-=(money/(2*region->population*0.0002))*region->economy*0.01;
+                                    money=0;
+                                }
+
+                            }
+
+                            region->armyLabel->setDefaultTextColor(Qt::red);
+                            region->showArmy();
+                            break;
+                        }
+                    }
+                }
+
+            }
+        }
+    }
 
 }
 void Country::war(Region*currentRegion,Region*region,int num)
 {
-    if(region->army<num)
+    if(this->regions.contains(region)&&region->occupied==true)
     {
-        occupiedRegion.append(region);
-        region->army=num-region->army;
-        currentRegion->army=currentRegion->army-num;
-        qDebug() << "currentRegion:" << currentRegion->army;
-        qDebug() << "region:" <<region->army;
+        if(region->army*pow(1+0.05,region->cattlenum)<num)
+        {
+            region->setStripeVisibility(false);
+            for (Country *country : inWar) {
+                if(country->occupiedRegion.contains(region))
+                {
+                    for (int i = 0; i <country->occupiedRegion.size();i++ ) \
+                    {
+                        if (country->occupiedRegion[i] == region)
+                        { // 检查是否是需要删除的元素
+                            if(country->occupiedRegion.size()==1)country->occupiedRegion.clear();
+                            else
+                            {
+                                // 替换目标元素为最后一个元素
+                                Region *temp=country->occupiedRegion[i];
+                                country->occupiedRegion[i]=country->occupiedRegion.back();
+                                country->occupiedRegion.back()=temp;
+
+                                // 缩小数组大小
+                                country->occupiedRegion.pop_back();
+                                break;
+                            }
+
+                        }
+                    }
+                }
+            }
+            qDebug()<<region->regionname<<"iii";
+            region->occupied=false;
+            region->population*=0.95;
+            region->economy*=0.95;
+            region->army=num-region->army*pow(1+0.05,region->cattlenum);
+        }
+        else
+        {
+            region->army-=num*pow(1-0.05,region->cattlenum);
+        }
     }
-    else
+    else if(occupiedRegion.contains(region)&&currentRegion!=region)
     {
         currentRegion->army-=num;
+        region->army+=num;
+        qDebug()<<region->regionname<<region->army<<"qqq";
+    }
+    else if(currentRegion==region)
+    {
+        qDebug()<<region->regionname<<region->army<<"hhh";
+    }
+
+    else
+    {
+        if(region->army<num)
+        {
+            qDebug()<<"77"<<region->regionname;
+
+            region->setStripeVisibility(true);
+            occupiedRegion.append(region);
+            region->occupied=true;
+            region->population*=0.95;
+            region->economy*=0.95;
+            region->army=num-region->army*(1+region->cattlenum*0.05);
+        }
+        else
+        {
+            region->army-=num*pow(1-0.05,region->cattlenum);
+        }
     }
 }
+
+void Country::updateDipRelation(int num,Country*country)
+{
+    for (int i = 0; i < countries.size(); ++i)
+    {
+        if(countries[i]==country&&dipRelation[i]+num<100)
+            dipRelation[i]+=num;
+        else if(countries[i]==country)
+            dipRelation[i]=100;
+    }
+
+}
+void Country::paintOccupiedRegion(QGraphicsScene *scene)
+{
+    for (Region *region : occupiedRegion) {
+        region->setStripeColor(color); // 设置条纹颜色
+        region->setStripeVisibility(true); // 显示条纹
+    }
+
+}
+
+
 

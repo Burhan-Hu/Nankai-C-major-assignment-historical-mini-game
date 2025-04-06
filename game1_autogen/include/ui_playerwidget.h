@@ -13,6 +13,7 @@
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QComboBox>
+#include <QtWidgets/QCommandLinkButton>
 #include <QtWidgets/QFrame>
 #include <QtWidgets/QGraphicsView>
 #include <QtWidgets/QGridLayout>
@@ -21,6 +22,7 @@
 #include <QtWidgets/QLabel>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QScrollArea>
+#include <QtWidgets/QSpinBox>
 #include <QtWidgets/QWidget>
 #include <unislider.h>
 
@@ -91,7 +93,7 @@ public:
     QLabel *label_7;
     QLabel *label_8;
     QLabel *economypercentLabel;
-    QPushButton *techWidgetButton;
+    QCommandLinkButton *techWidgetLinkButton;
     QWidget *armyWidget;
     QPushButton *addarmyButton;
     QPushButton *reducearmyButton;
@@ -116,6 +118,30 @@ public:
     QPushButton *peaceButton;
     QPushButton *endAllyButton;
     QPushButton *countryInfoQuitButton;
+    QGraphicsView *graphicsView_3;
+    QWidget *peaceWidget;
+    QLabel *label_10;
+    QLabel *warPointLabel;
+    QPushButton *peaceWidgetQuitButton;
+    QPushButton *requestButton;
+    QGraphicsView *graphicsView_2;
+    QWidget *techWidget;
+    QGraphicsView *graphicsView_4;
+    QLabel *label_12;
+    QLabel *techLabel_2;
+    QLabel *label_16;
+    QLabel *unusedtechLabel;
+    QLabel *label_19;
+    QLabel *label_20;
+    QLabel *label_21;
+    QLabel *label_22;
+    QLabel *label_23;
+    QSpinBox *populationSpinBox;
+    QSpinBox *economySpinBox;
+    QSpinBox *admSpinBox;
+    QSpinBox *armySpinBox;
+    QSpinBox *techSpinBox;
+    QPushButton *techWidgetQuitButton;
 
     void setupUi(QWidget *playerwidget)
     {
@@ -136,7 +162,7 @@ public:
         regionInfo->setWidgetResizable(true);
         scrollAreaWidgetContents = new QWidget();
         scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
-        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 288, 293));
+        scrollAreaWidgetContents->setGeometry(QRect(-76, 0, 288, 293));
         gridLayout = new QGridLayout(scrollAreaWidgetContents);
         gridLayout->setObjectName("gridLayout");
         line_3 = new QFrame(scrollAreaWidgetContents);
@@ -363,22 +389,22 @@ public:
         techSlider->setGeometry(QRect(370, 350, 411, 41));
         label1 = new QLabel(InfoWidget);
         label1->setObjectName("label1");
-        label1->setGeometry(QRect(10, 260, 81, 19));
+        label1->setGeometry(QRect(10, 250, 81, 19));
         techLabel = new QLabel(InfoWidget);
         techLabel->setObjectName("techLabel");
-        techLabel->setGeometry(QRect(110, 260, 69, 19));
+        techLabel->setGeometry(QRect(110, 250, 69, 19));
         label_3 = new QLabel(InfoWidget);
         label_3->setObjectName("label_3");
-        label_3->setGeometry(QRect(10, 290, 91, 19));
+        label_3->setGeometry(QRect(10, 280, 91, 19));
         hateWarLabel = new QLabel(InfoWidget);
         hateWarLabel->setObjectName("hateWarLabel");
-        hateWarLabel->setGeometry(QRect(110, 290, 69, 19));
+        hateWarLabel->setGeometry(QRect(110, 280, 69, 19));
         label_4 = new QLabel(InfoWidget);
         label_4->setObjectName("label_4");
-        label_4->setGeometry(QRect(10, 320, 69, 19));
+        label_4->setGeometry(QRect(10, 310, 69, 19));
         populationpercentLabel = new QLabel(InfoWidget);
         populationpercentLabel->setObjectName("populationpercentLabel");
-        populationpercentLabel->setGeometry(QRect(110, 320, 69, 19));
+        populationpercentLabel->setGeometry(QRect(110, 310, 69, 19));
         label_5 = new QLabel(InfoWidget);
         label_5->setObjectName("label_5");
         label_5->setGeometry(QRect(258, 260, 91, 20));
@@ -390,13 +416,13 @@ public:
         label_7->setGeometry(QRect(260, 360, 69, 19));
         label_8 = new QLabel(InfoWidget);
         label_8->setObjectName("label_8");
-        label_8->setGeometry(QRect(10, 350, 69, 19));
+        label_8->setGeometry(QRect(10, 340, 69, 19));
         economypercentLabel = new QLabel(InfoWidget);
         economypercentLabel->setObjectName("economypercentLabel");
-        economypercentLabel->setGeometry(QRect(110, 350, 69, 19));
-        techWidgetButton = new QPushButton(InfoWidget);
-        techWidgetButton->setObjectName("techWidgetButton");
-        techWidgetButton->setGeometry(QRect(10, 370, 93, 28));
+        economypercentLabel->setGeometry(QRect(110, 340, 69, 19));
+        techWidgetLinkButton = new QCommandLinkButton(InfoWidget);
+        techWidgetLinkButton->setObjectName("techWidgetLinkButton");
+        techWidgetLinkButton->setGeometry(QRect(10, 360, 171, 41));
         armyWidget = new QWidget(playerwidget);
         armyWidget->setObjectName("armyWidget");
         armyWidget->setGeometry(QRect(230, 570, 401, 31));
@@ -435,7 +461,7 @@ public:
         dipRelation->setGeometry(QRect(180, 150, 69, 19));
         label_13 = new QLabel(countryInfo);
         label_13->setObjectName("label_13");
-        label_13->setGeometry(QRect(30, 190, 69, 19));
+        label_13->setGeometry(QRect(30, 190, 111, 19));
         dipState = new QLabel(countryInfo);
         dipState->setObjectName("dipState");
         dipState->setGeometry(QRect(180, 190, 69, 19));
@@ -468,7 +494,101 @@ public:
         endAllyButton->setGeometry(QRect(160, 370, 93, 28));
         countryInfoQuitButton = new QPushButton(countryInfo);
         countryInfoQuitButton->setObjectName("countryInfoQuitButton");
-        countryInfoQuitButton->setGeometry(QRect(252, 20, 31, 28));
+        countryInfoQuitButton->setGeometry(QRect(260, 0, 31, 28));
+        graphicsView_3 = new QGraphicsView(countryInfo);
+        graphicsView_3->setObjectName("graphicsView_3");
+        graphicsView_3->setGeometry(QRect(0, 0, 301, 471));
+        graphicsView_3->raise();
+        label_9->raise();
+        countryName->raise();
+        label_11->raise();
+        dipRelation->raise();
+        label_13->raise();
+        dipState->raise();
+        label_15->raise();
+        regionNum->raise();
+        label_17->raise();
+        warButton->raise();
+        improveButton->raise();
+        allyButton->raise();
+        insultButton->raise();
+        peaceButton->raise();
+        endAllyButton->raise();
+        countryInfoQuitButton->raise();
+        peaceWidget = new QWidget(playerwidget);
+        peaceWidget->setObjectName("peaceWidget");
+        peaceWidget->setGeometry(QRect(230, 60, 281, 471));
+        label_10 = new QLabel(peaceWidget);
+        label_10->setObjectName("label_10");
+        label_10->setGeometry(QRect(30, 10, 69, 19));
+        warPointLabel = new QLabel(peaceWidget);
+        warPointLabel->setObjectName("warPointLabel");
+        warPointLabel->setGeometry(QRect(160, 10, 69, 19));
+        peaceWidgetQuitButton = new QPushButton(peaceWidget);
+        peaceWidgetQuitButton->setObjectName("peaceWidgetQuitButton");
+        peaceWidgetQuitButton->setGeometry(QRect(250, 0, 31, 28));
+        requestButton = new QPushButton(peaceWidget);
+        requestButton->setObjectName("requestButton");
+        requestButton->setGeometry(QRect(180, 430, 93, 28));
+        graphicsView_2 = new QGraphicsView(peaceWidget);
+        graphicsView_2->setObjectName("graphicsView_2");
+        graphicsView_2->setGeometry(QRect(0, 0, 281, 471));
+        graphicsView_2->raise();
+        label_10->raise();
+        warPointLabel->raise();
+        peaceWidgetQuitButton->raise();
+        requestButton->raise();
+        techWidget = new QWidget(playerwidget);
+        techWidget->setObjectName("techWidget");
+        techWidget->setGeometry(QRect(0, 300, 231, 161));
+        graphicsView_4 = new QGraphicsView(techWidget);
+        graphicsView_4->setObjectName("graphicsView_4");
+        graphicsView_4->setGeometry(QRect(0, 0, 231, 161));
+        label_12 = new QLabel(techWidget);
+        label_12->setObjectName("label_12");
+        label_12->setGeometry(QRect(20, 10, 69, 19));
+        techLabel_2 = new QLabel(techWidget);
+        techLabel_2->setObjectName("techLabel_2");
+        techLabel_2->setGeometry(QRect(140, 10, 69, 19));
+        label_16 = new QLabel(techWidget);
+        label_16->setObjectName("label_16");
+        label_16->setGeometry(QRect(20, 30, 69, 19));
+        unusedtechLabel = new QLabel(techWidget);
+        unusedtechLabel->setObjectName("unusedtechLabel");
+        unusedtechLabel->setGeometry(QRect(140, 30, 69, 19));
+        label_19 = new QLabel(techWidget);
+        label_19->setObjectName("label_19");
+        label_19->setGeometry(QRect(20, 50, 69, 19));
+        label_20 = new QLabel(techWidget);
+        label_20->setObjectName("label_20");
+        label_20->setGeometry(QRect(20, 70, 69, 19));
+        label_21 = new QLabel(techWidget);
+        label_21->setObjectName("label_21");
+        label_21->setGeometry(QRect(20, 90, 69, 19));
+        label_22 = new QLabel(techWidget);
+        label_22->setObjectName("label_22");
+        label_22->setGeometry(QRect(20, 110, 69, 19));
+        label_23 = new QLabel(techWidget);
+        label_23->setObjectName("label_23");
+        label_23->setGeometry(QRect(20, 130, 69, 19));
+        populationSpinBox = new QSpinBox(techWidget);
+        populationSpinBox->setObjectName("populationSpinBox");
+        populationSpinBox->setGeometry(QRect(130, 50, 31, 20));
+        economySpinBox = new QSpinBox(techWidget);
+        economySpinBox->setObjectName("economySpinBox");
+        economySpinBox->setGeometry(QRect(130, 70, 31, 21));
+        admSpinBox = new QSpinBox(techWidget);
+        admSpinBox->setObjectName("admSpinBox");
+        admSpinBox->setGeometry(QRect(130, 90, 31, 21));
+        armySpinBox = new QSpinBox(techWidget);
+        armySpinBox->setObjectName("armySpinBox");
+        armySpinBox->setGeometry(QRect(130, 110, 31, 21));
+        techSpinBox = new QSpinBox(techWidget);
+        techSpinBox->setObjectName("techSpinBox");
+        techSpinBox->setGeometry(QRect(130, 130, 31, 21));
+        techWidgetQuitButton = new QPushButton(techWidget);
+        techWidgetQuitButton->setObjectName("techWidgetQuitButton");
+        techWidgetQuitButton->setGeometry(QRect(200, 0, 31, 31));
 
         retranslateUi(playerwidget);
 
@@ -524,7 +644,7 @@ public:
         label_7->setText(QCoreApplication::translate("playerwidget", "\347\247\221\347\240\224\347\273\217\350\264\271", nullptr));
         label_8->setText(QCoreApplication::translate("playerwidget", "\346\200\273\347\273\217\346\265\216\345\242\236\351\225\277\347\216\207", nullptr));
         economypercentLabel->setText(QCoreApplication::translate("playerwidget", "TextLabel", nullptr));
-        techWidgetButton->setText(QCoreApplication::translate("playerwidget", "\346\211\223\345\274\200\347\247\221\346\212\200\347\202\271\347\225\214\351\235\242", nullptr));
+        techWidgetLinkButton->setText(QCoreApplication::translate("playerwidget", "\345\210\206\351\205\215\347\247\221\346\212\200\347\202\271\346\225\260", nullptr));
         addarmyButton->setText(QCoreApplication::translate("playerwidget", "\345\276\201\345\205\265", nullptr));
         reducearmyButton->setText(QCoreApplication::translate("playerwidget", "\350\247\243\346\225\243\351\203\250\351\230\237", nullptr));
         moveButton->setText(QCoreApplication::translate("playerwidget", "\347\247\273\345\212\250/\350\277\233\346\224\273", nullptr));
@@ -546,6 +666,20 @@ public:
         peaceButton->setText(QCoreApplication::translate("playerwidget", "\350\256\256\345\222\214", nullptr));
         endAllyButton->setText(QCoreApplication::translate("playerwidget", "\346\226\255\347\273\235\345\220\214\347\233\237", nullptr));
         countryInfoQuitButton->setText(QCoreApplication::translate("playerwidget", "\303\227", nullptr));
+        label_10->setText(QCoreApplication::translate("playerwidget", "\346\210\230\344\272\211\345\210\206\346\225\260:", nullptr));
+        warPointLabel->setText(QCoreApplication::translate("playerwidget", "TextLabel", nullptr));
+        peaceWidgetQuitButton->setText(QCoreApplication::translate("playerwidget", "\303\227", nullptr));
+        requestButton->setText(QCoreApplication::translate("playerwidget", "\346\217\220\344\272\244\345\222\214\350\260\210\346\235\241\344\273\266", nullptr));
+        label_12->setText(QCoreApplication::translate("playerwidget", "\346\200\273\347\247\221\346\212\200\347\202\271\346\225\260\357\274\232", nullptr));
+        techLabel_2->setText(QCoreApplication::translate("playerwidget", "TextLabel", nullptr));
+        label_16->setText(QCoreApplication::translate("playerwidget", "\346\234\252\344\275\277\347\224\250\347\247\221\346\212\200\347\202\271\346\225\260\357\274\232", nullptr));
+        unusedtechLabel->setText(QCoreApplication::translate("playerwidget", "TextLabel", nullptr));
+        label_19->setText(QCoreApplication::translate("playerwidget", "\344\272\272\345\217\243\357\274\232", nullptr));
+        label_20->setText(QCoreApplication::translate("playerwidget", "\347\273\217\346\265\216\357\274\232", nullptr));
+        label_21->setText(QCoreApplication::translate("playerwidget", "\350\241\214\346\224\277\357\274\232", nullptr));
+        label_22->setText(QCoreApplication::translate("playerwidget", "\345\206\233\344\272\213\357\274\232", nullptr));
+        label_23->setText(QCoreApplication::translate("playerwidget", "\347\247\221\346\212\200\347\240\224\347\251\266\357\274\232", nullptr));
+        techWidgetQuitButton->setText(QCoreApplication::translate("playerwidget", "<-", nullptr));
     } // retranslateUi
 
 };

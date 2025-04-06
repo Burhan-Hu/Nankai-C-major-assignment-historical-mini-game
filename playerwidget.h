@@ -10,7 +10,7 @@
 #include <QtCharts/QBarSet>
 #include <QtCharts/QBarCategoryAxis>
 #include <QtCharts/QValueAxis>
-#include <QTimer>
+#include <QCheckBox>
 namespace Ui {
 class playerwidget;
 }
@@ -27,10 +27,17 @@ public:
     void populationView();
     void economyView();
     void regionView();
+    void updateconnect();
     Country *playcountry;
     int turnNum=1;
+    int tempTurn=1;
+    int warpoint=0;
     bool isMovingArmy=false;
     Region * currentRegion;
+    Country *currentCountry;
+    QList<QCheckBox*> checkBoxList; // 用于存储动态创建的QCheckBox
+    QList<QLabel*> labelList; // 用于存储动态创建的QCheckBox
+
     QList<Region *> sourceRegion;
     QList<Region *> targetRegion;
     QList<int > moveArmyNum;

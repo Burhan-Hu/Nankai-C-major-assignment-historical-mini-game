@@ -15,6 +15,7 @@ class Country : public QObject{
 public:
     Country(QString name, const QColor &color,int techpoint);
     void addRegion(Region *region);
+    void addNewRegion(Region *region);
     void removeRegion(Region *region);
     void setColor(const QColor &color);
     QColor getColor() const;
@@ -24,10 +25,11 @@ public:
     void updateTech();
     void updateArmy();
     void updateMoney();
-    void updateInvest();
+    void updateAdm();
+    void updateDipRelation(int num,Country*country);
     void addRegionsToScene(QGraphicsScene* scene);  // 添加view
-    int allpopulation();
-    int alleconomy();
+    long long allpopulation();
+    long long alleconomy();
     double economyPercent();
     double populationPercent();
     double techPercent();
@@ -35,9 +37,11 @@ public:
     void populationSliderValueChanged(double value);
     void economySliderValueChanged(double value);
     void techSliderValueChanged(double value);
+    void paintOccupiedRegion(QGraphicsScene *scene);
 
 
-    void AIplayer();
+
+    void AIplayer(int turnNum,Country*playcountry);
     void war(Region*currentRegion,Region*region,int num);
 
 
@@ -47,16 +51,25 @@ public:
     int regionNum=0;
     QString name;
     QColor color;
+    QPainter *painter;
     int  tech;
-    int  money=10000;
-    int  army;
+    int  unusedTech;
+
+    long long  money=10000;
+    double  armycost=2;
     int  adm=100;
     float tech_percent=0.02;
     float tech_process=0;
-    float army_percent;
-    int  add_adm;
+    int  add_adm=50;
+    QList<int> recorderNum;
+    int tempdipIndex=0;
     QList<Country *>inWar;
+    QList<Country *>ally;
+    QList<int> dipRelation;
+    QList<QString> dipState;
     QList<Region *>occupiedRegion;
+    QList<int>techDistribution;
+
 signals:
     void hideChooseCountryWindow(Country* country); // 定义信号
 

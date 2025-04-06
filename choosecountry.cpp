@@ -1449,11 +1449,14 @@ chooseCountry::chooseCountry(QWidget *parent)
         QPointF(262.352,461.165),
         QPointF(261.213,462.304),
         QPointF(262.124,464.126),
-        QPointF(268.273,462.987),
-        QPointF(273.966,459.343),
+        QPointF(264.213,468.204),
+        QPointF(270.998,466.507),
+        QPointF(285.745,453.188),
         QPointF(285.809,450.234),
         QPointF(298.562,450.006),
         QPointF(307.899,453.195),
+        QPointF(314.604,454.393),
+        QPointF(316.497,448.397),
         QPointF(311.543,445.907),
         QPointF(304.938,442.719),
         QPointF(297.651,432.243),
@@ -2841,7 +2844,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_jinzhou->adjacentRegions<<R_shenyang<<R_huludao<<R_tongliao<<R_chifeng;
     R_huludao->adjacentRegions<<R_jinzhou<<R_chifeng<<R_chengde<<R_tangshan;
     R_tianjin->adjacentRegions<<R_beijing<<R_tangshan<<R_cangzhou;
-    R_beijing->adjacentRegions<<R_tianjin<<R_tangshan<<R_chengde<<R_zhangjiakou<<R_shijazhuang;
+    R_beijing->adjacentRegions<<R_tianjin<<R_tangshan<<R_chengde<<R_zhangjiakou<<R_shijazhuang<<R_cangzhou;
     R_tangshan->adjacentRegions<<R_chengde<<R_huludao<<R_tianjin<<R_beijing;
     R_chengde->adjacentRegions<<R_beijing<<R_tangshan<<R_huludao<<R_chifeng<<R_zhangjiakou;
     R_zhangjiakou->adjacentRegions<<R_huhehaote<<R_duolun<<R_chengde<<R_shijazhuang<<R_beijing;
@@ -2932,13 +2935,14 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_suzhou->adjacentRegions<<R_xuancheng<<R_hangzhou<<R_shanghai<<R_nantong<<R_yangzhou<<R_nanjing;
     R_shanghai->adjacentRegions<<R_nantong<<R_suzhou<<R_hangzhou;
     R_shennongjia->adjacentRegions<<R_nanyang<<R_xian<<R_wanzhou<<R_wanzhou<<R_xiangyang<<R_yichang;
-    R_xiangyang->adjacentRegions<<R_nanyang<<R_xinyang<<R_wuhan<<R_jinzhou<<R_shennongjia;
-    R_wuhan->adjacentRegions<<R_xinyang<<R_xiangyang<<R_jinzhou<<R_jiujiang<<R_anqing<<R_yueyang<<R_changsha;
+    R_xiangyang->adjacentRegions<<R_nanyang<<R_xinyang<<R_wuhan<<R_shennongjia<<R_jingzhou;
+    R_wuhan->adjacentRegions<<R_xinyang<<R_xiangyang<<R_jiujiang<<R_anqing<<R_yueyang<<R_changsha<<R_jingzhou;
     R_jingzhou->adjacentRegions<<R_yueyang<<R_wuhan<<R_xiangyang<<R_yichang;
-    R_yichang->adjacentRegions<<R_wanzhou<<R_chongqing<<R_yueyang<<R_jinzhou<<R_shennongjia;
+    R_yichang->adjacentRegions<<R_wanzhou<<R_chongqing<<R_yueyang<<R_shennongjia<<R_jingzhou;
     R_hangzhou->adjacentRegions<<R_shanghai<<R_suzhou<<R_xuancheng<<R_ningbo<<R_jinghua;
     R_ningbo->adjacentRegions<<R_hangzhou<<R_wenzhou;
     R_jinghua->adjacentRegions<<R_hangzhou<<R_wenzhou<<R_nanping<<R_nanchang<<R_fuzhou;
+    R_wenzhou->adjacentRegions<<R_fuzhou<<R_jinghua<<R_ningbo;
     R_wanzhou->adjacentRegions<<R_chongqing<<R_dazhou<<R_hanzhong<<R_shennongjia<<R_yichang;
     R_chongqing->adjacentRegions<<R_chengdu<<R_dazhou<<R_wanzhou<<R_yichang<<R_zunyi<<R_luzhou<<R_zhangjiajie;
     R_taibei->adjacentRegions<<R_fuzhou<<R_hualina<<R_taizhong;
@@ -2955,7 +2959,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_longyan->adjacentRegions<<R_ganzhou<<R_shantou<<R_xaimen<<R_fuzhou<<R_nanping;
     R_fuzhou->adjacentRegions<<R_jinghua<<R_wenzhou<<R_nanping<<R_longyan<<R_xaimen<<R_taibei;
     R_xaimen->adjacentRegions<<R_gaoxiong<<R_shantou<<R_longyan<<R_fuzhou;
-    R_yueyang->adjacentRegions<<R_wuhan<<R_jinzhou<<R_yichang<<R_zhangjiajie<<R_changsha;
+    R_yueyang->adjacentRegions<<R_wuhan<<R_jingzhou<<R_yichang<<R_zhangjiajie<<R_changsha;
     R_changsha->adjacentRegions<<R_wuhan<<R_jiujiang<<R_jian<<R_hengyang<<R_zhangjiajie<<R_yueyang;
     R_zhangjiajie->adjacentRegions<<R_yueyang<<R_changsha<<R_hengyang<<R_chongqing<<R_zunyi<<R_guiyang<<R_guilin;
     R_hengyang->adjacentRegions<<R_zhangjiajie<<R_changsha<<R_shaoguan<<R_guilin<<R_jian<<R_ganzhou;
@@ -2963,6 +2967,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_shaoguan->adjacentRegions<<R_hengyang<<R_shenzhen<<R_guangzhou<<R_ganzhou<<R_guilin<<R_maoming;
     R_shenzhen->adjacentRegions<<R_ganzhou<<R_guangzhou<<R_shaoguan<<R_shantou<<R_xianggang;
     R_guangzhou->adjacentRegions<<R_shenzhen<<R_shaoguan<<R_maoming<<R_aomen;
+    R_maoming->adjacentRegions<<R_zhanjiang<<R_guangzhou<<R_shaoguan<<R_qinzhou<<R_guilin;
     R_zhanjiang->adjacentRegions<<R_maoming<<R_haikou<<R_qinzhou;
     R_xianggang->adjacentRegions<<R_shenzhen;
     R_aomen->adjacentRegions<<R_guangzhou;

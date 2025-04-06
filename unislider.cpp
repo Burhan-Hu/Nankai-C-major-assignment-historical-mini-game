@@ -29,7 +29,7 @@ void unislider::setMaxNum(int num)
 }
 void unislider::populationvalueChange()
 {
-    double add=ui->slider->value()*0.01/ui->slider->maximum();
+    double add=ui->slider->value()*0.001/ui->slider->maximum();
     emit sliderValueChanged(add);
 }
 void unislider::economyvalueChange()
