@@ -7,7 +7,7 @@
 				{
 					"build" : ".",
 					"hasInstallRule" : true,
-					"jsonFile" : "directory-.-Debug-349c873625d93759d846.json",
+					"jsonFile" : "directory-.-Debug-46293f2e2ba07be1e9bc.json",
 					"minimumCMakeVersion" : 
 					{
 						"string" : "3.16"
@@ -44,7 +44,7 @@
 				{
 					"directoryIndex" : 0,
 					"id" : "game1::@6890427a1f51a3e7e1df",
-					"jsonFile" : "target-game1-Debug-b7001965ce7863870720.json",
+					"jsonFile" : "target-game1-Debug-1960b5603e6ab3ceca3c.json",
 					"name" : "game1",
 					"projectIndex" : 0
 				},

@@ -43,7 +43,7 @@ public:
     int cattlenum=0;
     int needpoint=0;
     double population_percent=0.001;
-    double economy_percent=0.004;
+    double economy_percent=0.002;
     bool added = false; //标志变量
     bool stripeVisible; // 条纹是否可见
     bool occupied=false;

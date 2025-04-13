@@ -26,6 +26,7 @@ public:
     void updateArmy();
     void updateMoney();
     void updateAdm();
+    void updateHateWarLevel(int turnNum);
     void updateDipRelation(int num,Country*country);
     void addRegionsToScene(QGraphicsScene* scene);  // 添加view
     long long allpopulation();
@@ -61,6 +62,7 @@ public:
     float tech_percent=0.02;
     float tech_process=0;
     int  add_adm=50;
+    int hateWar_level=0;
     QList<int> recorderNum;
     int tempdipIndex=0;
     QList<Country *>inWar;

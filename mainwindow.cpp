@@ -23,6 +23,33 @@ MainWindow::MainWindow(QWidget *parent)
         chooseScene->show();
 
     });
+    ui->menuEndButton->setStyleSheet(
+        "QPushButton {"
+         "  border: none;"          // 去掉边框
+         "  background-image: url(IconBase/button1.png);"
+         "  color: white;"
+         "  background-repeat: no-repeat;"  // 图像不重复
+         "  background-position: center center;"  // 图像居中
+         "  background-attachment: fixed;"  // 图像固定
+         "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+     );
+
+    ui->menuStartButton->setStyleSheet(
+        "QPushButton {"
+         "  border: none;"          // 去掉边框
+         "  background-image: url(IconBase/button1.png);"
+         "  color: white;"
+         "  background-repeat: no-repeat;"  // 图像不重复
+         "  background-position: center center;"  // 图像居中
+         "  background-attachment: fixed;"  // 图像固定
+         "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+    );
 
 
 }

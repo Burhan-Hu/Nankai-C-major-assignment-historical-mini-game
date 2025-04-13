@@ -2,13 +2,47 @@
     <qresource prefix="/">
         <file>IconBase/Aisa_map.png</file>
         <file>IconBase/archeologist.png</file>
+        <file>IconBase/army_button.png</file>
+        <file>IconBase/button1.png</file>
+        <file>IconBase/button2.jpg</file>
+        <file>IconBase/button2.png</file>
         <file>IconBase/capitalcity.png</file>
         <file>IconBase/commoncity.png</file>
+        <file>IconBase/countryWidget_bg.png</file>
         <file>IconBase/enlagecity.png</file>
         <file>IconBase/imp4.png</file>
-        <file>IconBase/modernworld.png</file>
-        <file>IconBase/vil1.png</file>
         <file>IconBase/menuGameTitle.png</file>
-        <file>IconBase/provinces_map.jpg</file>
+        <file>IconBase/modernworld.png</file>
+        <file>IconBase/money.png</file>
+        <file>IconBase/nextTurn_button.png</file>
+        <file>IconBase/provinces_map .jpg</file>
+        <file>IconBase/quitbutton.png</file>
+        <file>IconBase/tech_commandLinkButton.png</file>
+        <file>IconBase/turnNumLabel.png</file>
+        <file>IconBase/vil1.png</file>
+        <file>IconBase/techWidget_bg.png</file>
+        <file>IconBase/army_button_2.png</file>
+        <file>IconBase/regionInfo_bg.png</file>
+        <file>IconBase/unisliderOKbutton.png</file>
+        <file>IconBase/unislider_bg.png</file>
+        <file>IconBase/adm.png</file>
+        <file>IconBase/InfoWidget_bg.png</file>
+        <file>IconBase/city.png</file>
+        <file>IconBase/population.png</file>
+        <file>IconBase/factory.png</file>
+        <file>IconBase/fort.png</file>
+        <file>IconBase/school.png</file>
+        <file>musicBase/click_close.wav</file>
+        <file>musicBase/click_research.wav</file>
+        <file>musicBase/hoi4mainthemeallies.ogg</file>
+        <file>musicBase/MD_maintheme.ogg</file>
+        <file>musicBase/peace_conference_01.wav</file>
+        <file>musicBase/Silicon Dreams.ogg</file>
+        <file>musicBase/start_game_02.wav</file>
+        <file>musicBase/TFR_mu_tfr_the_dragons_roar.ogg</file>
+        <file>musicBase/tno_se_great_asian_war_2.ogg</file>
+        <file>musicBase/ui_doctrine_tab_special_forces_02.wav</file>
+        <file>musicBase/ui_production_line_ship_start.wav</file>
+        <file>IconBase/playmusic.png</file>
     </qresource>
 </RCC>

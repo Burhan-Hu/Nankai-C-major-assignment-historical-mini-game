@@ -6,7 +6,7 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>369</width>
+    <width>446</width>
     <height>60</height>
    </rect>
   </property>
@@ -16,9 +16,9 @@
   <widget class="QSlider" name="slider">
    <property name="geometry">
     <rect>
-     <x>100</x>
+     <x>140</x>
      <y>19</y>
-     <width>221</width>
+     <width>191</width>
      <height>22</height>
     </rect>
    </property>
@@ -29,10 +29,10 @@
   <widget class="QPushButton" name="OKButton">
    <property name="geometry">
     <rect>
-     <x>320</x>
-     <y>13</y>
-     <width>41</width>
-     <height>31</height>
+     <x>336</x>
+     <y>12</y>
+     <width>35</width>
+     <height>35</height>
     </rect>
    </property>
    <property name="text">
@@ -42,13 +42,27 @@
   <widget class="QSpinBox" name="spinBox">
    <property name="geometry">
     <rect>
-     <x>10</x>
+     <x>47</x>
      <y>17</y>
      <width>40</width>
      <height>25</height>
     </rect>
    </property>
   </widget>
+  <widget class="QGraphicsView" name="unislider_bg">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>446</width>
+     <height>60</height>
+    </rect>
+   </property>
+  </widget>
+  <zorder>unislider_bg</zorder>
+  <zorder>slider</zorder>
+  <zorder>OKButton</zorder>
+  <zorder>spinBox</zorder>
  </widget>
  <resources/>
  <connections/>

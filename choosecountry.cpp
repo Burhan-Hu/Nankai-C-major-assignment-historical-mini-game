@@ -40,8 +40,11 @@ chooseCountry::chooseCountry(QWidget *parent)
     loadMap();
 
     // 创建透明度效果
+    ui->scrollArea->setStyleSheet("QScrollArea { background-color:  rgba(120, 120, 120, 70); }");
+    ui->scrollAreaWidgetContents->setStyleSheet("QWidget { background-color:  rgba(120, 120, 120, 70); }");
     QGraphicsOpacityEffect *opacityEffect = new QGraphicsOpacityEffect(ui->scrollAreaWidgetContents);
     opacityEffect->setOpacity(0.5);  // 设置透明度为 50%
+    //ui->scrollAreaWidgetContents->setGraphicsEffect(opacityEffect);
 
     //控制滚轮
     connect(ui->controlscroll,&QPushButton::clicked,this,[=](){
@@ -54,9 +57,16 @@ chooseCountry::chooseCountry(QWidget *parent)
             ui->scrollArea->hide();
         }
     });
-
-    // 将效果应用到 QScrollArea
-    ui->scrollAreaWidgetContents->setGraphicsEffect(opacityEffect);
+    ui->controlscroll->setStyleSheet(
+        "QPushButton {"
+         "  border: none;"          // 去掉边框
+         "  background-image: url(IconBase/button2.png);"
+         "  color: white;"
+         "  background-repeat: no-repeat;"  // 图像不重复
+         "  background-position: center center;"  // 图像居中
+         "  background-attachment: fixed;"  // 图像固定
+         "}"
+        );
 
 
     //创建地块
@@ -796,6 +806,7 @@ chooseCountry::chooseCountry(QWidget *parent)
         QPointF(611.549,28.4145),
         QPointF(618.334,27.5663),
         QPointF(620.879,39.8652),
+        QPointF(615.454,42.595),
         QPointF(600.946,72.0966),
         QPointF(600.946,78.4581),
         QPointF(582.71,89.0605),
@@ -2032,9 +2043,9 @@ chooseCountry::chooseCountry(QWidget *parent)
     });
     QPolygonF  A_taibei= QPolygonF({
 
-        QPointF(632.713,496.26),
-        QPointF(625.771,500.09),
-        QPointF(620.983,509.187),
+        QPointF(630.713,496.26),
+        QPointF(623.771,500.09),
+        QPointF(618.983,509.187),
         QPointF(625.531,510.863),
         QPointF(628.883,506.554),
         QPointF(635.586,505.357),
@@ -2042,17 +2053,17 @@ chooseCountry::chooseCountry(QWidget *parent)
     });
     QPolygonF  A_taizhong= QPolygonF({
 
-        QPointF(621.369,509.223),
-        QPointF(616.661,515.038),
-        QPointF(613.338,524.453),
+        QPointF(619.369,509.223),
+        QPointF(614.661,515.038),
+        QPointF(611.338,524.453),
         QPointF(620.261,525.837),
         QPointF(624.415,520.022),
         QPointF(625.245,510.608),
     });
     QPolygonF  A_gaoxiong= QPolygonF({
 
-        QPointF(613.707,524.635),
-        QPointF(612.554,526.941),
+        QPointF(611.707,524.635),
+        QPointF(611.554,526.941),
         QPointF(617.166,535.877),
         QPointF(618.608,536.165),
         QPointF(620.337,543.083),
@@ -2897,6 +2908,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_akesu->adjacentRegions<<R_kashi<<R_hetian<<R_wulumuqi<<R_kelamayi;
     R_kashi->adjacentRegions<<R_akesu<<R_hetian<<R_dila;
     R_xining->adjacentRegions<<R_dunhuang<<R_jiuquan<<R_lanzhou<<R_maqu<<R_guoluo<<R_dulan;
+    R_dulan->adjacentRegions<<R_xining<<R_yushu<<R_duomula<<R_kumutage<<R_dunhuang;
     R_guoluo->adjacentRegions<<R_xining<<R_yushu<<R_dulan<<R_aba<<R_maqu;
     R_yushu->adjacentRegions<<R_kumutage<<R_dulan<<R_guoluo<<R_aba<<R_naqu<<R_changdu<<R_duomula;
     R_duomula->adjacentRegions<<R_kumutage<<R_hetian<<R_dila<<R_ali<<R_bange<<R_yushu;
@@ -3022,40 +3034,495 @@ chooseCountry::chooseCountry(QWidget *parent)
     countries[33]->addRegion(R_zhaotong);countries[33]->addRegion(R_kunming);countries[33]->addRegion(R_lijiang);countries[33]->addRegion(R_dali);countries[33]->addRegion(R_puer);countries[33]->addRegion(R_honghe);
 
     //按键选择游玩势力
-    connect(ui->chooseHei,&QPushButton::clicked,[=](){countries[0]->chooseToPlay(R_haerbin);});
-    connect(ui->chooseJi,&QPushButton::clicked,[=](){countries[1]->chooseToPlay(R_jilin);});
-    connect(ui->chooseLiao,&QPushButton::clicked,[=](){countries[2]->chooseToPlay(R_shenyang);});
-    connect(ui->chooseMeng,&QPushButton::clicked,[=](){countries[11]->chooseToPlay(R_huhehaote);});
-    connect(ui->chooseJing,&QPushButton::clicked,[=](){countries[4]->chooseToPlay(R_beijing);});
-    connect(ui->chooseJin,&QPushButton::clicked,[=](){countries[3]->chooseToPlay(R_tianjin);});
-    connect(ui->chooseHeBei,&QPushButton::clicked,[=](){countries[5]->chooseToPlay(R_shijazhuang);});
-    connect(ui->chooseShanXi,&QPushButton::clicked,[=](){countries[7]->chooseToPlay(R_taiyuan);});
-    connect(ui->chooseLu,&QPushButton::clicked,[=](){countries[6]->chooseToPlay(R_jinan);});
-    connect(ui->chooseShan,&QPushButton::clicked,[=](){countries[8]->chooseToPlay(R_xian);});
-    connect(ui->chooseNing,&QPushButton::clicked,[=](){countries[9]->chooseToPlay(R_yingchuan);});
-    connect(ui->chooseLong,&QPushButton::clicked,[=](){countries[10]->chooseToPlay(R_lanzhou);});
-    connect(ui->chooseQing,&QPushButton::clicked,[=](){countries[13]->chooseToPlay(R_xining);});
-    connect(ui->chooseXin,&QPushButton::clicked,[=](){countries[12]->chooseToPlay(R_wulumuqi);});
-    connect(ui->chooseZang,&QPushButton::clicked,[=](){countries[14]->chooseToPlay(R_lasa);});
-    connect(ui->chooseShu,&QPushButton::clicked,[=](){countries[15]->chooseToPlay(R_chengdu);});
-    connect(ui->chooseYu,&QPushButton::clicked,[=](){countries[16]->chooseToPlay(R_zhengzhou);});
-    connect(ui->chooseChongQing,&QPushButton::clicked,[=](){countries[22]->chooseToPlay(R_chongqing);});
-    connect(ui->chooseE,&QPushButton::clicked,[=](){countries[20]->chooseToPlay(R_wuhan);});
-    connect(ui->chooseWan,&QPushButton::clicked,[=](){countries[17]->chooseToPlay(R_hefei);});
-    connect(ui->chooseSu,&QPushButton::clicked,[=](){countries[18]->chooseToPlay(R_nanjing);});
-    connect(ui->chooseHu,&QPushButton::clicked,[=](){countries[19]->chooseToPlay(R_shanghai);});
-    connect(ui->chooseZhe,&QPushButton::clicked,[=](){countries[21]->chooseToPlay(R_hangzhou);});
-    connect(ui->chooseMin,&QPushButton::clicked,[=](){countries[26]->chooseToPlay(R_fuzhou);});
-    connect(ui->chooseGan,&QPushButton::clicked,[=](){countries[25]->chooseToPlay(R_nanchang);});
-    connect(ui->chooseXiang,&QPushButton::clicked,[=](){countries[27]->chooseToPlay(R_changsha);});
-    connect(ui->chooseYue,&QPushButton::clicked,[=](){countries[28]->chooseToPlay(R_guangzhou);});
-    connect(ui->chooseGang,&QPushButton::clicked,[=](){countries[29]->chooseToPlay(R_xianggang);});
-    connect(ui->chooseAo,&QPushButton::clicked,[=](){countries[30]->chooseToPlay(R_aomen);});
-    connect(ui->chooseQian,&QPushButton::clicked,[=](){countries[31]->chooseToPlay(R_guiyang);});
-    connect(ui->chooseGui,&QPushButton::clicked,[=](){countries[32]->chooseToPlay(R_nanning);});
-    connect(ui->chooseYun,&QPushButton::clicked,[=](){countries[33]->chooseToPlay(R_kunming);});
-    connect(ui->chooseQiong,&QPushButton::clicked,[=](){countries[24]->chooseToPlay(R_haikou);});
-    connect(ui->chooseTai,&QPushButton::clicked,[=](){countries[23]->chooseToPlay(R_taibei);});
+    connect(ui->chooseHei,&QPushButton::clicked,this,[=](){countries[0]->chooseToPlay(R_haerbin);});
+    connect(ui->chooseJi,&QPushButton::clicked,this,[=](){countries[1]->chooseToPlay(R_jilin);});
+    connect(ui->chooseLiao,&QPushButton::clicked,this,[=](){countries[2]->chooseToPlay(R_shenyang);});
+    connect(ui->chooseMeng,&QPushButton::clicked,this,[=](){countries[11]->chooseToPlay(R_huhehaote);});
+    connect(ui->chooseJing,&QPushButton::clicked,this,[=](){countries[4]->chooseToPlay(R_beijing);});
+    connect(ui->chooseJin,&QPushButton::clicked,this,[=](){countries[3]->chooseToPlay(R_tianjin);});
+    connect(ui->chooseHeBei,&QPushButton::clicked,this,[=](){countries[5]->chooseToPlay(R_shijazhuang);});
+    connect(ui->chooseShanXi,&QPushButton::clicked,this,[=](){countries[7]->chooseToPlay(R_taiyuan);});
+    connect(ui->chooseLu,&QPushButton::clicked,this,[=](){countries[6]->chooseToPlay(R_jinan);});
+    connect(ui->chooseShan,&QPushButton::clicked,this,[=](){countries[8]->chooseToPlay(R_xian);});
+    connect(ui->chooseNing,&QPushButton::clicked,this,[=](){countries[9]->chooseToPlay(R_yingchuan);});
+    connect(ui->chooseLong,&QPushButton::clicked,this,[=](){countries[10]->chooseToPlay(R_lanzhou);});
+    connect(ui->chooseQing,&QPushButton::clicked,this,[=](){countries[13]->chooseToPlay(R_xining);});
+    connect(ui->chooseXin,&QPushButton::clicked,this,[=](){countries[12]->chooseToPlay(R_wulumuqi);});
+    connect(ui->chooseZang,&QPushButton::clicked,this,[=](){countries[14]->chooseToPlay(R_lasa);});
+    connect(ui->chooseShu,&QPushButton::clicked,this,[=](){countries[15]->chooseToPlay(R_chengdu);});
+    connect(ui->chooseYu,&QPushButton::clicked,this,[=](){countries[16]->chooseToPlay(R_zhengzhou);});
+    connect(ui->chooseChongQing,&QPushButton::clicked,this,[=](){countries[22]->chooseToPlay(R_chongqing);});
+    connect(ui->chooseE,&QPushButton::clicked,this,[=](){countries[20]->chooseToPlay(R_wuhan);});
+    connect(ui->chooseWan,&QPushButton::clicked,this,[=](){countries[17]->chooseToPlay(R_hefei);});
+    connect(ui->chooseSu,&QPushButton::clicked,this,[=](){countries[18]->chooseToPlay(R_nanjing);});
+    connect(ui->chooseHu,&QPushButton::clicked,this,[=](){countries[19]->chooseToPlay(R_shanghai);});
+    connect(ui->chooseZhe,&QPushButton::clicked,this,[=](){countries[21]->chooseToPlay(R_hangzhou);});
+    connect(ui->chooseMin,&QPushButton::clicked,this,[=](){countries[26]->chooseToPlay(R_fuzhou);});
+    connect(ui->chooseGan,&QPushButton::clicked,this,[=](){countries[25]->chooseToPlay(R_nanchang);});
+    connect(ui->chooseXiang,&QPushButton::clicked,this,[=](){countries[27]->chooseToPlay(R_changsha);});
+    connect(ui->chooseYue,&QPushButton::clicked,this,[=](){countries[28]->chooseToPlay(R_guangzhou);});
+    connect(ui->chooseGang,&QPushButton::clicked,this,[=](){countries[29]->chooseToPlay(R_xianggang);});
+    connect(ui->chooseAo,&QPushButton::clicked,this,[=](){countries[30]->chooseToPlay(R_aomen);});
+    connect(ui->chooseQian,&QPushButton::clicked,this,[=](){countries[31]->chooseToPlay(R_guiyang);});
+    connect(ui->chooseGui,&QPushButton::clicked,this,[=](){countries[32]->chooseToPlay(R_nanning);});
+    connect(ui->chooseYun,&QPushButton::clicked,this,[=](){countries[33]->chooseToPlay(R_kunming);});
+    connect(ui->chooseQiong,&QPushButton::clicked,this,[=](){countries[24]->chooseToPlay(R_haikou);});
+    connect(ui->chooseTai,&QPushButton::clicked,this,[=](){countries[23]->chooseToPlay(R_taibei);});
+    ui->chooseHei->setStyleSheet("QPushButton {"
+     "  border: none;"          // 去掉边框
+     "  background-image: url(IconBase/button2.png);"
+     "  color: white;"
+     "  background-repeat: no-repeat;"  // 图像不重复
+     "  background-position: center center;"  // 图像居中
+     "  background-attachment: fixed;"  // 图像固定
+     "}"
+     "QPushButton:hover {"
+     "  background-image: url(:);"  // 鼠标悬停时的背景图像
+     "}"
+     );
+    ui->chooseHei->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseJi->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseLiao->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseMeng->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseJing->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseJin->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseHeBei->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseShanXi->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseLu->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseShan->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseChongQing->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseNing->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseLong->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseQing->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseZang->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseShu->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseYu->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseE->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseWan->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseSu->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseHu->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseZhe->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseMin->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseGan->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseXiang->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                               );
+    ui->chooseYue->setStyleSheet(
+        "QPushButton {"
+           "  border: none;"          // 去掉边框
+           "  background-image: url(IconBase/button2.png);"
+           "  color: white;"
+           "  background-repeat: no-repeat;"  // 图像不重复
+           "  background-position: center center;"  // 图像居中
+           "  background-attachment: fixed;"  // 图像固定
+           "}"
+         "QPushButton:hover {"
+         "    color: red;"
+         "}"
+                                   );
+    ui->chooseGang->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                   );
+    ui->chooseAo->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                   );
+    ui->chooseTai->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                   );
+    ui->chooseQiong->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                   );
+    ui->chooseGui->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                   );
+    ui->chooseQian->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseYun->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+    ui->chooseXin->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"          // 去掉边框
+        "  background-image: url(IconBase/button2.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"  // 图像不重复
+        "  background-position: center center;"  // 图像居中
+        "  background-attachment: fixed;"  // 图像固定
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+                                 );
+
 
 
 
@@ -3117,7 +3584,7 @@ bool chooseCountry::eventFilter(QObject *obj, QEvent *event)
 void chooseCountry::loadMap()
 {
 
-    QPixmap pixmap(":IconBase/provinces_map.jpg");
+    QPixmap pixmap(":IconBase/provinces_map .jpg");
     QGraphicsPixmapItem *item = new QGraphicsPixmapItem(pixmap);
     this->scene->addItem(item);
 }

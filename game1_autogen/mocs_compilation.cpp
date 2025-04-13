@@ -2,6 +2,7 @@
 #include "EWIEGA46WW/moc_choosecountry.cpp"
 #include "EWIEGA46WW/moc_country.cpp"
 #include "EWIEGA46WW/moc_mainwindow.cpp"
+#include "EWIEGA46WW/moc_musicplayer.cpp"
 #include "EWIEGA46WW/moc_playerwidget.cpp"
 #include "EWIEGA46WW/moc_region.cpp"
 #include "EWIEGA46WW/moc_unislider.cpp"

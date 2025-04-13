@@ -11,6 +11,7 @@
 
 #include <QtCore/QVariant>
 #include <QtWidgets/QApplication>
+#include <QtWidgets/QGraphicsView>
 #include <QtWidgets/QPushButton>
 #include <QtWidgets/QSlider>
 #include <QtWidgets/QSpinBox>
@@ -24,22 +25,30 @@ public:
     QSlider *slider;
     QPushButton *OKButton;
     QSpinBox *spinBox;
+    QGraphicsView *unislider_bg;
 
     void setupUi(QWidget *unislider)
     {
         if (unislider->objectName().isEmpty())
             unislider->setObjectName("unislider");
-        unislider->resize(369, 60);
+        unislider->resize(446, 60);
         slider = new QSlider(unislider);
         slider->setObjectName("slider");
-        slider->setGeometry(QRect(100, 19, 221, 22));
+        slider->setGeometry(QRect(140, 19, 191, 22));
         slider->setOrientation(Qt::Orientation::Horizontal);
         OKButton = new QPushButton(unislider);
         OKButton->setObjectName("OKButton");
-        OKButton->setGeometry(QRect(320, 13, 41, 31));
+        OKButton->setGeometry(QRect(336, 12, 35, 35));
         spinBox = new QSpinBox(unislider);
         spinBox->setObjectName("spinBox");
-        spinBox->setGeometry(QRect(10, 17, 40, 25));
+        spinBox->setGeometry(QRect(47, 17, 40, 25));
+        unislider_bg = new QGraphicsView(unislider);
+        unislider_bg->setObjectName("unislider_bg");
+        unislider_bg->setGeometry(QRect(0, 0, 446, 60));
+        unislider_bg->raise();
+        slider->raise();
+        OKButton->raise();
+        spinBox->raise();
 
         retranslateUi(unislider);
 

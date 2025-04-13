@@ -16,6 +16,7 @@
 #include <QtWidgets/QScrollArea>
 #include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include <musicplayer.h>
 
 QT_BEGIN_NAMESPACE
 
@@ -61,6 +62,7 @@ public:
     QPushButton *chooseQiong;
     QPushButton *chooseTai;
     QPushButton *controlscroll;
+    MusicPlayer *playmusicWidegt;
 
     void setupUi(QWidget *chooseCountry)
     {
@@ -74,12 +76,12 @@ public:
         graphicsView->setGeometry(QRect(0, 0, 801, 601));
         scrollArea = new QScrollArea(chooseCountry);
         scrollArea->setObjectName("scrollArea");
-        scrollArea->setGeometry(QRect(650, 10, 141, 551));
+        scrollArea->setGeometry(QRect(610, 10, 191, 551));
         scrollArea->setVerticalScrollBarPolicy(Qt::ScrollBarPolicy::ScrollBarAlwaysOn);
         scrollArea->setWidgetResizable(true);
         scrollAreaWidgetContents = new QWidget();
         scrollAreaWidgetContents->setObjectName("scrollAreaWidgetContents");
-        scrollAreaWidgetContents->setGeometry(QRect(0, -656, 122, 1205));
+        scrollAreaWidgetContents->setGeometry(QRect(0, 0, 172, 1205));
         verticalLayout = new QVBoxLayout(scrollAreaWidgetContents);
         verticalLayout->setObjectName("verticalLayout");
         chooseHei = new QPushButton(scrollAreaWidgetContents);
@@ -256,6 +258,13 @@ public:
         controlscroll = new QPushButton(chooseCountry);
         controlscroll->setObjectName("controlscroll");
         controlscroll->setGeometry(QRect(610, 560, 181, 31));
+        playmusicWidegt = new MusicPlayer(chooseCountry);
+        playmusicWidegt->setObjectName("playmusicWidegt");
+        playmusicWidegt->setGeometry(QRect(760, 0, 40, 40));
+        graphicsView->raise();
+        controlscroll->raise();
+        playmusicWidegt->raise();
+        scrollArea->raise();
 
         retranslateUi(chooseCountry);
 

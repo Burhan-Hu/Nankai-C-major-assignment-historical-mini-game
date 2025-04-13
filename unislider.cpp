@@ -1,11 +1,30 @@
 #include "unislider.h"
 #include "ui_unislider.h"
+#include <QGraphicsItem>
 
 unislider::unislider(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::unislider)
 {
     ui->setupUi(this);
+    ui->OKButton->setStyleSheet(
+        "QPushButton {"
+        "  border: none;"
+        "  background-image: url(:IconBase/unisliderOKbutton.png);"
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
+        "}"
+        "QPushButton:hover {"
+        "    color: red;"
+        "}"
+        );
+    QGraphicsScene *unisliderScene = new QGraphicsScene();
+    QPixmap unisliderpip(":IconBase/unislider_bg.png");
+    QGraphicsPixmapItem *item1 = new QGraphicsPixmapItem(unisliderpip);
+    unisliderScene->addItem(item1);
+    ui->unislider_bg->setScene(unisliderScene);
+
     //spinbox
     void(QSpinBox::* spsignal)(int)=&QSpinBox::valueChanged;
     connect(ui->spinBox,spsignal,ui->slider,&QSlider::setValue);

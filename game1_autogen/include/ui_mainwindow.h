@@ -13,8 +13,8 @@
 #include <QtWidgets/QApplication>
 #include <QtWidgets/QMainWindow>
 #include <QtWidgets/QPushButton>
-#include <QtWidgets/QVBoxLayout>
 #include <QtWidgets/QWidget>
+#include <musicplayer.h>
 
 QT_BEGIN_NAMESPACE
 
@@ -23,9 +23,9 @@ class Ui_MainWindow
 public:
     QWidget *centralwidget;
     QWidget *menuButtonWidge;
-    QVBoxLayout *verticalLayout;
     QPushButton *menuStartButton;
     QPushButton *menuEndButton;
+    MusicPlayer *playmusicWidegt;
 
     void setupUi(QMainWindow *MainWindow)
     {
@@ -38,22 +38,23 @@ public:
         centralwidget->setObjectName("centralwidget");
         menuButtonWidge = new QWidget(centralwidget);
         menuButtonWidge->setObjectName("menuButtonWidge");
-        menuButtonWidge->setGeometry(QRect(270, 360, 241, 87));
-        verticalLayout = new QVBoxLayout(menuButtonWidge);
-        verticalLayout->setObjectName("verticalLayout");
+        menuButtonWidge->setGeometry(QRect(270, 360, 241, 91));
         menuStartButton = new QPushButton(menuButtonWidge);
         menuStartButton->setObjectName("menuStartButton");
-
-        verticalLayout->addWidget(menuStartButton);
-
+        menuStartButton->setGeometry(QRect(11, -2, 221, 41));
         menuEndButton = new QPushButton(menuButtonWidge);
         menuEndButton->setObjectName("menuEndButton");
-
-        verticalLayout->addWidget(menuEndButton);
-
+        menuEndButton->setGeometry(QRect(11, 43, 221, 41));
+        menuEndButton->setAutoRepeatDelay(300);
+        playmusicWidegt = new MusicPlayer(centralwidget);
+        playmusicWidegt->setObjectName("playmusicWidegt");
+        playmusicWidegt->setGeometry(QRect(760, 0, 40, 40));
         MainWindow->setCentralWidget(centralwidget);
 
         retranslateUi(MainWindow);
+
+        menuEndButton->setDefault(true);
+
 
         QMetaObject::connectSlotsByName(MainWindow);
     } // setupUi

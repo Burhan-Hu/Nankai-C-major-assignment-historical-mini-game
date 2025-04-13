@@ -152,8 +152,8 @@ void Country::updateTech()
 }
 void Country::updateAdm()
 {
-    if(adm>=500)return;
-    adm+=add_adm;
+    if(adm+add_adm>500)adm=500;
+    else adm+=add_adm;
 }
 
 long long Country::allpopulation()
@@ -324,8 +324,17 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     int dipIndex2 = countries.indexOf(warcountry); // 使用 indexOf 查找索引
 
                     if(warcountry->regions.isEmpty())continue;
-                    else if(this!=warcountry&&warcountry->regions.contains(adjacentregion)&&warcountry->inWar.isEmpty()&&warcountry!=playcountry&&recorderNum[dipIndex2]<=turnNum)
+                    else if(this!=warcountry&&warcountry->regions.contains(adjacentregion)&&warcountry->inWar.isEmpty()&&recorderNum[dipIndex2]<=turnNum)
                     {
+                        if(warcountry==playcountry)
+                        {
+                            QMediaPlayer *player = new QMediaPlayer(this);
+                            QAudioOutput *audioOutput = new QAudioOutput(this);
+                            player->setAudioOutput(audioOutput);
+                            audioOutput->setVolume(1.0);
+                            player->setSource(QUrl("qrc:/musicBase/start_game_02.wav"));
+                            player->play();
+                        }
                         this->inWar.append(warcountry);
                         warcountry->inWar.append(this);
                         qDebug()<<this->name<<"宣战"<<warcountry->name<<inWar.size()<<warcountry->inWar.size();
@@ -355,7 +364,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     {
                         if(inWar[i]->regions.contains(occupiedRegion[j]))
                         {
-                            this->addNewRegion(playcountry->occupiedRegion[j]);
+                            this->addNewRegion(inWar[i]->occupiedRegion[j]);
                             inWar[i]->removeRegion(occupiedRegion[j]);
                             inWar[i]->regionNum--;
                             this->occupiedRegion.removeAll(occupiedRegion[j]);
@@ -543,20 +552,20 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     for (Region *adjacentregion : region->adjacentRegions) {
                         if(country->giveRegions().contains(adjacentregion)||country->occupiedRegion.contains(adjacentregion))
                         {
-                            if(money>=region->population*0.0002*2)
+                            if(money>=(region->population*0.0002*(1-(double)hateWar_level/100)*4))
                             {
-                                money-=region->population*0.0002*2;
-                                region->army+=region->population*0.0002;
-                                region->population-=region->population*0.0005;
+                                money-=region->population*0.0002*(1-(double)hateWar_level/100)*4;
+                                region->army+=region->population*0.0002*(1-(double)hateWar_level/100);
+                                region->population-=region->population*0.001;
                                 region->economy-=region->economy*0.01;
                             }
                             else
                             {
                                 if(money>0)
                                 {
-                                    region->army+=money/2;
-                                    region->population-=(money/2);
-                                    region->economy-=(money/(2*region->population*0.0002))*region->economy*0.01;
+                                    region->army+=money/4;
+                                    region->population-=(money/4);
+                                    region->economy-=(money/(4*region->population*0.0002))*region->economy*0.01;
                                     money=0;
                                 }
 
@@ -658,6 +667,21 @@ void Country::updateDipRelation(int num,Country*country)
     }
 
 }
+void Country::updateHateWarLevel(int turnNum)
+{
+    if(this->inWar.isEmpty()&&this->hateWar_level>0)
+    {
+        if(hateWar_level-2<100)hateWar_level=0;
+        else hateWar_level-=2;
+    }
+    else if(!this->inWar.isEmpty())
+    {
+        if(hateWar_level+5>100)hateWar_level=100;
+        else hateWar_level+=5;
+    }
+
+}
+
 void Country::paintOccupiedRegion(QGraphicsScene *scene)
 {
     for (Region *region : occupiedRegion) {

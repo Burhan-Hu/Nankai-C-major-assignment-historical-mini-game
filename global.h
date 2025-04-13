@@ -3,6 +3,11 @@
 #include <QList>
 #include "Country.h"
 #include<QGraphicsScene>
-extern QList<Country*> countries;  // 声明全局变量
+#include<QAudioOutput>
+#include<QMediaPlayer>
+
+extern QList<Country*> countries;  // 全局国家
+extern QList<QMediaPlayer*> musicList; // 全局播放器列表
+extern QList<QAudioOutput*> audioOutputs; // 全局音频输出列表
 
 #endif // GLOBAL_H
