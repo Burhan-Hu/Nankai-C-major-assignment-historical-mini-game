@@ -2842,14 +2842,14 @@ chooseCountry::chooseCountry(QWidget *parent)
     Region *R_honghe=new Region( A_honghe,7500000,4000,"红河");
 
     R_heihe ->adjacentRegions<<R_qiqihaer<<R_arongqi<<R_hulunbeier;
-    R_qiqihaer ->adjacentRegions<<R_heihe<<R_haerbin<<R_arongqi<<R_xinganmeng;
-    R_haerbin ->adjacentRegions<<R_jilin<<R_shuangyashan<<R_midanjiang<<R_wulanhaote;
+    R_qiqihaer ->adjacentRegions<<R_heihe<<R_haerbin<<R_arongqi<<R_xinganmeng<<R_wulanhaote;
+    R_haerbin ->adjacentRegions<<R_jilin<<R_shuangyashan<<R_midanjiang<<R_wulanhaote<<R_qiqihaer;
     R_shuangyashan ->adjacentRegions<<R_haerbin<<R_midanjiang;
     R_midanjiang ->adjacentRegions<<R_haerbin<<R_shuangyashan<<R_liaoyuan<<R_yanbian;
     R_yanbian ->adjacentRegions<<R_midanjiang<<R_liaoyuan<<R_dandong;
     R_liaoyuan ->adjacentRegions<<R_midanjiang<<R_shenyang<<R_dandong<<R_jilin<<R_yanbian;
     R_jilin ->adjacentRegions<<R_liaoyuan<<R_haerbin<<R_shenyang<<R_tongliao<<R_wulanhaote;
-    R_dandong ->adjacentRegions<<R_shenyang<<R_dandong<<R_dalian<<R_liaoyuan;
+    R_dandong ->adjacentRegions<<R_shenyang<<R_yanbian<<R_dalian<<R_liaoyuan;
     R_dalian ->adjacentRegions<<R_shenyang<<R_dandong<<R_yantai;
     R_shenyang->adjacentRegions<<R_dandong<<R_dalian<<R_jinzhou<<R_liaoyuan<<R_jilin<<R_tongliao;
     R_jinzhou->adjacentRegions<<R_shenyang<<R_huludao<<R_tongliao<<R_chifeng;
@@ -2890,7 +2890,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_hulunbeier ->adjacentRegions<<R_heihe<<R_arongqi<<R_xinganmeng;
     R_arongqi ->adjacentRegions<<R_hulunbeier<<R_heihe<<R_qiqihaer<<R_xinganmeng;
     R_xinganmeng->adjacentRegions<<R_hulunbeier<<R_arongqi<<R_qiqihaer<<R_wulanhaote;
-    R_wulanhaote ->adjacentRegions<<R_xinganmeng<<R_xilinguole<<R_tongliao<<R_chifeng<<R_jilin<<R_haerbin;
+    R_wulanhaote ->adjacentRegions<<R_xinganmeng<<R_xilinguole<<R_tongliao<<R_chifeng<<R_jilin<<R_haerbin<<R_qiqihaer;
     R_chifeng ->adjacentRegions<<R_wulanhaote<<R_xilinguole<<R_tongliao<<R_duolun<<R_chengde<<R_huludao;
     R_tongliao ->adjacentRegions<<R_chifeng<<R_wulanhaote<<R_jilin<<R_shenyang<<R_jinzhou;
     R_duolun->adjacentRegions<<R_chifeng<<R_xilinguole<<R_zhangjiakou<<R_huhehaote;
@@ -2975,7 +2975,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     R_changsha->adjacentRegions<<R_wuhan<<R_jiujiang<<R_jian<<R_hengyang<<R_zhangjiajie<<R_yueyang;
     R_zhangjiajie->adjacentRegions<<R_yueyang<<R_changsha<<R_hengyang<<R_chongqing<<R_zunyi<<R_guiyang<<R_guilin;
     R_hengyang->adjacentRegions<<R_zhangjiajie<<R_changsha<<R_shaoguan<<R_guilin<<R_jian<<R_ganzhou;
-    R_shantou->adjacentRegions<<R_xaimen<<R_ganzhou<<R_nanping<<R_shenzhen;
+    R_shantou->adjacentRegions<<R_xaimen<<R_ganzhou<<R_longyan<<R_shenzhen;
     R_shaoguan->adjacentRegions<<R_hengyang<<R_shenzhen<<R_guangzhou<<R_ganzhou<<R_guilin<<R_maoming;
     R_shenzhen->adjacentRegions<<R_ganzhou<<R_guangzhou<<R_shaoguan<<R_shantou<<R_xianggang;
     R_guangzhou->adjacentRegions<<R_shenzhen<<R_shaoguan<<R_maoming<<R_aomen;

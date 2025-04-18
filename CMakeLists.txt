@@ -38,6 +38,7 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         global.h
         unislider.h unislider.cpp unislider.ui
         musicplayer.h musicplayer.cpp musicplayer.ui
+        endevent.h endevent.cpp endevent.ui
 
 
 

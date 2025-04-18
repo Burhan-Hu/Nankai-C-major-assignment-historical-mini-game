@@ -36,16 +36,13 @@ bool MusicPlayer::eventFilter(QObject *obj, QEvent *event)
         QMouseEvent *mouseEvent = static_cast<QMouseEvent *>(event);
         if (mouseEvent->button() == Qt::LeftButton) {
 
-            QMediaPlayer *currentPlayer = nullptr;
             for (int i = 0; i < musicList.size(); ++i) {
                 if (musicList[i]->playbackState() == QMediaPlayer::PlayingState) {
-                    currentPlayer = musicList[i];
-                    currentPlayer->pause();
+                    musicList[i]->pause();
                     break;
                 }
                 if (musicList[i]->playbackState() == QMediaPlayer::PausedState) {
-                    currentPlayer = musicList[i];
-                    currentPlayer->play();
+                    musicList[i]->play();
                     break;
                 }
             }

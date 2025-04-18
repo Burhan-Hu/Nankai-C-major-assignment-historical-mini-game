@@ -11,8 +11,8 @@ class Region : public QObject,public QGraphicsPolygonItem {
     Q_OBJECT
 public:
     Region(QPolygonF polygon, int population, int economy, QString regionname=nullptr,QGraphicsItem *parent = nullptr);
+    QString getName();
     void setColor(const QColor &color);
-    void showInfoWidget();
     void updatePopulation();
     void updateEconomy();
     void updateRevenue();
@@ -26,12 +26,6 @@ public:
     void setStripeVisibility(bool visible);
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget) override;
 
-
-    QString regionname;
-    QColor color;
-    QWidget *infoWidget;
-    QPainter *painter;
-    QColor stripeColor;
     long long population;
     long long economy;
     int citynum=0;
@@ -47,17 +41,21 @@ public:
     bool added = false; //标志变量
     bool stripeVisible; // 条纹是否可见
     bool occupied=false;
-    QPolygonF polygon;
-    QGraphicsTextItem *armyLabel;
     QList<Region *> adjacentRegions;
-    QList<QGraphicsLineItem*> stripeItems;
+    QGraphicsTextItem *armyLabel;
 
 protected:
     void mousePressEvent(QGraphicsSceneMouseEvent *event) override;
 signals:
     void leftClicked(Region *region);
     void rightClicked(Region *region);
-
+private:
+    QString regionname;
+    QColor color;
+    QPainter *painter;
+    QColor stripeColor;
+    QPolygonF polygon;
+    QList<QGraphicsLineItem*> stripeItems;
 
 };
 

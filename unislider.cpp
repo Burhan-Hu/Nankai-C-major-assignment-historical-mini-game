@@ -30,6 +30,8 @@ unislider::unislider(QWidget *parent)
     connect(ui->spinBox,spsignal,ui->slider,&QSlider::setValue);
     //slider
     connect(ui->slider,&QSlider::valueChanged,ui->spinBox,&QSpinBox::setValue);
+    ui->spinBox->setMinimum(0);
+    ui->slider->setMinimum(0);
 
     //ok按钮获取当前值
     connect(ui->OKButton,&QPushButton::clicked,[=](){

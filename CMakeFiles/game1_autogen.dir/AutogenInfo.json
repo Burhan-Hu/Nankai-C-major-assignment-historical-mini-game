@@ -514,6 +514,12 @@
 			null
 		],
 		[
+			"C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.h",
+			"MU",
+			"EWIEGA46WW/moc_endevent.cpp",
+			null
+		],
+		[
 			"C:/Users/lenovo/nku-cppproject-age-of-history-game/global.h",
 			"MU",
 			"EWIEGA46WW/moc_global.cpp",
@@ -639,6 +645,11 @@
 		],
 		[
 			"C:/Users/lenovo/nku-cppproject-age-of-history-game/country.cpp",
+			"MU",
+			null
+		],
+		[
+			"C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.cpp",
 			"MU",
 			null
 		],

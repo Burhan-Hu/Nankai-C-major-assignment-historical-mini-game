@@ -55,8 +55,10 @@ set(OLD_GLOB
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/game1_autogen/mocs_compilation.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/choosecountry.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/country.cpp"
+  "C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/EWIEGA46WW/moc_choosecountry.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/EWIEGA46WW/moc_country.cpp"
+  "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/EWIEGA46WW/moc_endevent.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/EWIEGA46WW/moc_mainwindow.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/EWIEGA46WW/moc_musicplayer.cpp"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/EWIEGA46WW/moc_playerwidget.cpp"
@@ -96,7 +98,9 @@ set(OLD_GLOB
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/build/Desktop_Qt_6_8_2_MinGW_64_bit-Debug/game1_autogen/moc_predefs.h"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/choosecountry.h"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/country.h"
+  "C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.h"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/include/ui_choosecountry.h"
+  "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/include/ui_endevent.h"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/include/ui_mainwindow.h"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/include/ui_musicplayer.h"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/include/ui_playerwidget.h"
@@ -209,6 +213,7 @@ endif()
 file(GLOB_RECURSE NEW_GLOB LIST_DIRECTORIES false "C:/Users/lenovo/nku-cppproject-age-of-history-game/*.ui")
 set(OLD_GLOB
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/choosecountry.ui"
+  "C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.ui"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/mainwindow.ui"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/musicplayer.ui"
   "C:/Users/lenovo/nku-cppproject-age-of-history-game/player.ui"

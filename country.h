@@ -14,6 +14,8 @@ class Country : public QObject{
     Q_OBJECT
 public:
     Country(QString name, const QColor &color,int techpoint);
+    QString getName();
+    QColor getColor() ;
     void addRegion(Region *region);
     void addNewRegion(Region *region);
     void removeRegion(Region *region);
@@ -40,22 +42,15 @@ public:
     void techSliderValueChanged(double value);
     void paintOccupiedRegion(QGraphicsScene *scene);
 
-
-
     void AIplayer(int turnNum,Country*playcountry);
     void war(Region*currentRegion,Region*region,int num);
 
 
     QList<Region *> giveRegions();
-
     int allincome=0;
     int regionNum=0;
-    QString name;
-    QColor color;
-    QPainter *painter;
     int  tech;
     int  unusedTech;
-
     long long  money=10000;
     double  armycost=2;
     int  adm=100;
@@ -64,7 +59,6 @@ public:
     int  add_adm=50;
     int hateWar_level=0;
     QList<int> recorderNum;
-    int tempdipIndex=0;
     QList<Country *>inWar;
     QList<Country *>ally;
     QList<int> dipRelation;
@@ -76,9 +70,10 @@ signals:
     void hideChooseCountryWindow(Country* country); // 定义信号
 
 private:
-
-
-
+    QString name;
+    QColor color;
     QList<Region *> regions;
+    QPainter *painter;
+    int tempdipIndex=0;
 };
 #endif // COUNTRY_H

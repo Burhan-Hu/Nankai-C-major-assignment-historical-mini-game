@@ -8,6 +8,8 @@ game1_autogen/timestamp: \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/choosecountry.h \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/country.cpp \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/country.h \
+	C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.cpp \
+	C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.h \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/game1_autogen/moc_predefs.h \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/global.h \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/main.cpp \
@@ -761,6 +763,7 @@ game1_autogen/timestamp: \
 	D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/vadefs.h \
 	D:/Qt/Tools/mingw1310_64/x86_64-w64-mingw32/include/wchar.h \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/choosecountry.ui \
+	C:/Users/lenovo/nku-cppproject-age-of-history-game/endevent.ui \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/mainwindow.ui \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/musicplayer.ui \
 	C:/Users/lenovo/nku-cppproject-age-of-history-game/playerwidget.ui \

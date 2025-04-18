@@ -18,7 +18,10 @@ Region::Region(QPolygonF polygon,int population, int economy,QString regionname,
     setStripeVisibility(false);
 
 }
-
+QString Region::getName()
+{
+    return regionname;
+}
 void Region::setColor(const QColor &newColor) {
     color = newColor;
     setBrush(newColor);

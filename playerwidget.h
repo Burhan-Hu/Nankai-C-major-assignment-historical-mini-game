@@ -28,20 +28,6 @@ public:
     void economyView();
     void regionView();
     void updateconnect();
-    Country *playcountry;
-    int turnNum=1;
-    int tempTurn=1;
-    int warpoint=0;
-    bool isMovingArmy=false;
-    Region * currentRegion;
-    Country *currentCountry;
-    QList<QCheckBox*> checkBoxList; // 用于存储动态创建的QCheckBox
-    QList<QLabel*> labelList; // 用于存储动态创建的QCheckBox
-
-    QList<Region *> sourceRegion;
-    QList<Region *> targetRegion;
-    QList<int > moveArmyNum;
-
     ~playerwidget();
 
     void comboIndexChanged(int index);
@@ -49,8 +35,20 @@ public:
 private:
     Ui::playerwidget *ui;
     QGraphicsScene *scene;
-    QChartView* chartView; // 提升后的 QChartView
-    QBarSeries* series;    // 柱状图系列
+    QChartView* chartView;
+    QBarSeries* series;
+    int turnNum=1;
+    int tempTurn=1;
+    int warpoint=0;
+    bool isMovingArmy=false;
+    Country *playcountry;
+    QList<Region *> sourceRegion;
+    QList<Region *> targetRegion;
+    QList<int > moveArmyNum;
+    Region * currentRegion;
+    Country *currentCountry;
+    QList<QCheckBox*> checkBoxList; // 用于存储动态创建的QCheckBox
+    QList<QLabel*> labelList; // 用于存储动态创建的QCheckBox
 
 
 };

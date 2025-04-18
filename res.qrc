@@ -44,5 +44,8 @@
         <file>musicBase/ui_doctrine_tab_special_forces_02.wav</file>
         <file>musicBase/ui_production_line_ship_start.wav</file>
         <file>IconBase/playmusic.png</file>
+        <file>musicBase/closingSong_NewWorld.mp3</file>
+        <file>IconBase/endEvent_bg.png</file>
+        <file>IconBase/groupBox_bg.png</file>
     </qresource>
 </RCC>

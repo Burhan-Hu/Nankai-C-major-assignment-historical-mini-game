@@ -45,8 +45,8 @@ void initializeCountries() {
     countries.append(new Country("贵州",QColor(211,162,100),10));
     countries.append(new Country("广西",QColor(255,100,120),12));
     countries.append(new Country("云南", QColor(255, 193, 0),10));
-
 }
+
 void initializeMusics() {
     // 初始化音乐列表和音频输出
     for (int i = 0; i < 4; ++i) {

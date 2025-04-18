@@ -18,7 +18,7 @@
 #include <QtMultimedia/QMediaPlayer>
 #include<musicplayer.h>
 #include <QAudioOutput>
-
+#include<endevent.h>
 playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playcountry)
     : QWidget(parent),scene(scene),playcountry(playcountry),
      ui(new Ui::playerwidget)
@@ -42,7 +42,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
     ui->graphicsView->viewport()->setFocusPolicy(Qt::StrongFocus);
     ui->graphicsView->installEventFilter(this);//安装事件过滤器
 
-    ui->groupBox->setTitle(playcountry->name+"基本情况：");
+    ui->groupBox->setTitle(playcountry->getName()+"基本情况：");
     ui->money->setText(QString::number(playcountry->money)+"+"+QString::number(playcountry->allincome));
     ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
 
@@ -251,6 +251,19 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         "    color: red;"
         "}"
         );
+    ui->groupBox->setStyleSheet(
+        "QGroupBox {"
+        "  border: none;"
+        "  background-image: url(:IconBase/groupBox_bg.png);"
+        "  color: white;"
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
+        "}"
+        "QLabel{"
+        "    color: white;"
+        "}"
+        );
     ui->label->setText("<img src=':/IconBase/money.png' width='20' height='20'> 财政");
     ui->label_2->setText("<img src=':/IconBase/adm.png' width='20' height='20'> 行政力");
     ui->economyNumLabel->setText("<img src=':/IconBase/money.png' width='20' height='20'> 经济总量");
@@ -329,7 +342,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         });
         for (const auto& country : sortedCountries) {
             populationSet->append(country->allpopulation()); // 添加数据
-            axisX->append(country->name);           // 添加分类轴标签
+            axisX->append(country->getName());           // 添加分类轴标签
         }
         axisY->setRange(0,sortedCountries[0]->allpopulation());
 
@@ -364,7 +377,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         });
         for (const auto& country : sortedCountries) {
             economySet->append(country->alleconomy()); // 添加数据
-            axisX->append(country->name);           // 添加分类轴标签
+            axisX->append(country->getName());           // 添加分类轴标签
         }
         axisY->setRange(0,sortedCountries[0]->alleconomy());
 
@@ -398,7 +411,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         });
         for (const auto& country : sortedCountries) {
             techSet->append(country->tech); // 添加数据
-            axisX->append(country->name);           // 添加分类轴标签
+            axisX->append(country->getName());           // 添加分类轴标签
         }
         axisY->setRange(0,sortedCountries[0]->tech);
 
@@ -430,7 +443,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         });
         for (const auto& country : sortedCountries) {
             comprehensionSet->append(country->comprehension()); // 添加数据
-            axisX->append(country->name);           // 添加分类轴标签
+            axisX->append(country->getName());           // 添加分类轴标签
         }
         axisY->setRange(0,sortedCountries[0]->comprehension());
 
@@ -452,19 +465,17 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
     ui->countryInfo->hide();
     //地块信息窗口
     ui->regionInfo->hide();
-    for (Country* country : countries) {
-
-        QList<Region *> regions=country->giveRegions();
-        for(Region *region:regions)
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+        for(Region *region:country->giveRegions())
         {
             connect(region,&Region::leftClicked,this,[=](){
                 if(isMovingArmy==true&&region!=currentRegion&&currentRegion->adjacentRegions.contains(region))
                 {
                     ui->armySlider->show();
                     ui->armySlider->setMaxNum(currentRegion->army);
-                    //进攻情况
                     if(isMovingArmy==true&&((this->playcountry->inWar.contains(country)&&region->occupied==false)||(country==this->playcountry&&region->occupied==true))&&!this->playcountry->occupiedRegion.contains(region))
-                    {connect(ui->armySlider, &unislider::sliderValueChanged,currentRegion, [this,playcountry,country,region](int num){
+                    {connect(ui->armySlider, &unislider::sliderValueChanged,currentRegion, [this,country,region](int num){
                             QMediaPlayer *player = new QMediaPlayer(this);
                             QAudioOutput *audioOutput = new QAudioOutput(this);
                             player->setAudioOutput(audioOutput);
@@ -482,14 +493,14 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             if(ui->armySlider->isHidden())
                             {
                                 disconnect(ui->armySlider, &unislider::sliderValueChanged, nullptr, nullptr);
+                                disconnect(ui->moveButton, &QPushButton::clicked,nullptr, nullptr);
                             }
 
                             ui->armyWidget->hide();
                         });
                     }
-                    //移动情况
                     else if(isMovingArmy==true&&((country==this->playcountry&&region->occupied==false)||this->playcountry->occupiedRegion.contains(region)))
-                    {connect(ui->armySlider, &unislider::sliderValueChanged,currentRegion, [this,playcountry,country,region](int num){
+                    {connect(ui->armySlider, &unislider::sliderValueChanged,currentRegion, [this,country,region](int num){
                             QMediaPlayer *player = new QMediaPlayer(this);
                             QAudioOutput *audioOutput = new QAudioOutput(this);
                             player->setAudioOutput(audioOutput);
@@ -505,6 +516,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             if(ui->armySlider->isHidden())
                             {
                                 disconnect(ui->armySlider, &unislider::sliderValueChanged, nullptr, nullptr);
+                                disconnect(ui->moveButton, &QPushButton::clicked,nullptr, nullptr);
                             }
                             ui->armyWidget->hide();
                         });
@@ -548,8 +560,9 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
 
                     connect(ui->addarmyButton,&QPushButton::clicked,region,[=](){
                         ui->armySlider->show();
-                        ui->armySlider->setMaxNum(region->population*0.0002*(1-(double)playcountry->hateWar_level/100));
-                        connect(ui->ESCButton,&QPushButton::clicked,[=](){
+                        ui->armySlider->setMaxNum(region->population*0.0002*(1-(double)playcountry->hateWar_level/200));
+
+                        connect(ui->ESCButton,&QPushButton::clicked,this,[=](){
                             ui->armySlider->hide();
                             disconnect(ui->armySlider, &unislider::sliderValueChanged,region,nullptr);
                         });
@@ -559,6 +572,8 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             {
                                 playcountry->adm-=10;
                                 ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+
+                                ui->countryInfo->hide();
                                 QMediaPlayer *player = new QMediaPlayer(this);
                                 QAudioOutput *audioOutput = new QAudioOutput(this);
                                 player->setAudioOutput(audioOutput);
@@ -574,14 +589,11 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                                 ui->money->setText(QString::number(playcountry->money)+"+"+QString::number(playcountry->allincome));
                                 region->added=true;
                             }
-
                             ui->armySlider->hide();
-
                             if(ui->armySlider->isHidden())
                             {
                                 disconnect(ui->armySlider, &unislider::sliderValueChanged,region,nullptr);
                             }
-
 
                         });
                         ui->armyWidget->hide();
@@ -594,9 +606,10 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
 
                     });
                     connect(ui->reducearmyButton,&QPushButton::clicked,region,[=](){
+
                         ui->armySlider->show();
                         ui->armySlider->setMaxNum(region->army);
-                        connect(ui->ESCButton,&QPushButton::clicked,[=](){
+                        connect(ui->ESCButton,&QPushButton::clicked,this,[=](){
                             ui->armySlider->hide();
                             disconnect(ui->armySlider, &unislider::sliderValueChanged,region,nullptr);
                         });
@@ -605,6 +618,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             {
                                 playcountry->adm-=10;
                                 ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+
                                 QMediaPlayer *player = new QMediaPlayer(this);
                                 QAudioOutput *audioOutput = new QAudioOutput(this);
                                 player->setAudioOutput(audioOutput);
@@ -615,15 +629,11 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                                 region->addArmy(-num);
                                 region->showArmy();
                             }
-
                             ui->armySlider->hide();
-
                             if(ui->armySlider->isHidden())
                             {
                                 disconnect(ui->armySlider, &unislider::sliderValueChanged,region,nullptr);
                             }
-
-
                         });
                         ui->armyWidget->hide();
                         if(ui->armyWidget->isHidden())
@@ -634,15 +644,15 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                         }
                     });
                     connect(ui->moveButton, &QPushButton::clicked, this, [=](){
-                        if(playcountry->adm<5)
+                        if(playcountry->adm>=10)
                         {
-                            playcountry->adm-=5;
+                            playcountry->adm-=10;
                             ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+
                             isMovingArmy = true;
                             ui->armyWidget->hide();
                             currentRegion=region;
                         }
-
                         disconnect(ui->addarmyButton, &QPushButton::clicked, currentRegion, nullptr);
                         disconnect(ui->reducearmyButton, &QPushButton::clicked, currentRegion, nullptr);
                     });
@@ -655,7 +665,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                     disconnect(ui->armySlider, &unislider::sliderValueChanged,currentRegion,nullptr);
                     disconnect(ui->reducearmyButton,&QPushButton::clicked,currentRegion,nullptr);
                 }
-
             });
 
             connect(region,&Region::rightClicked, this,[=]()
@@ -669,7 +678,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             player->setSource(QUrl("qrc:/musicBase/click_close.wav"));
                             player->play();
 
-                            ui->regionName->setText(region->regionname);
+                            ui->regionName->setText(region->getName());
                             ui->populationNum->setText(QString::number(region->population));
                             ui->economyNum->setText(QString::number(region->economy));
                             ui->cityNum->setText(QString::number(region->citynum));
@@ -800,7 +809,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             ui->countryInfo->show();
                             qDebug()<<playcountry->recorderNum[dipIndex];
 
-                            ui->countryName->setText(country->name);
+                            ui->countryName->setText(country->getName());
                             ui->regionNum->setText(QString::number(country->regionNum));
                             if(playcountry->ally.contains(country))ui->warButton->hide();
                             else if(playcountry->recorderNum[dipIndex]>turnNum&&!playcountry->inWar.contains(country))
@@ -850,7 +859,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                                 ui->dipRelation->setText(QString::number(playcountry->dipRelation[dipIndex]));
                                 playcountry->dipState[dipIndex]="交战";
                                 ui->dipState->setText(playcountry->dipState[dipIndex]);
-                                qDebug()<<country->name;
+                                qDebug()<<country->getName();
 
                             });
 
@@ -1131,6 +1140,22 @@ void playerwidget::nextTurn()
         }
         if(region->occupied==false)break;
     }
+    for(int i=0 ; i<34 ;i++)
+    {
+        if(!countries[i]->giveRegions().isEmpty()&&countries[i]!=playcountry)break;
+        else if(i==34)
+        {
+            endEvent* end = new endEvent(this);
+            end->move(50,50);
+            end->show();
+            for (int i = 0; i < musicList.size(); ++i) {
+                if (musicList[i]->playbackState() == QMediaPlayer::PlayingState) {
+                    musicList[i]->pause();
+                    break;
+                }
+            }
+        }
+    }
     ui->populationSlider->populationvalueChange();
     ui->economySlider->economyvalueChange();
     ui->techSlider->techvalueChange();
@@ -1170,7 +1195,9 @@ void playerwidget::nextTurn()
     }
 
 
-    for (Country* country : countries) {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
         country->updateRegions();
         country->updateAllIncome();
         country->updateMoney();
@@ -1240,8 +1267,9 @@ void playerwidget::nextTurn()
 
     }
 
-    for(Country *country:countries)
-    {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
         for(Region *region : country->occupiedRegion)
         {
             if(playcountry!=country&&playcountry->giveRegions().contains(region))
@@ -1250,22 +1278,31 @@ void playerwidget::nextTurn()
             }
             if(country->giveRegions().contains(region))
             {
-                qDebug()<<country->occupiedRegion[0]->regionname;
                 country->occupiedRegion.removeAll(region);
                 region->occupied=false;
-                qDebug()<<region->regionname<<"重载";
+                qDebug()<<region->getName()<<"重载";
                 region->setStripeVisibility(false);
             }
-
         }
 
-        if(country!=nullptr&&playcountry->ally.contains(country))
+        if(playcountry->ally.contains(country))
         {
             for (Region* region : country->giveRegions()) {
                 region->armyLabel->setDefaultTextColor(Qt::green);
             }
         }
-        country->updateArmy();
+        if(playcountry->inWar.contains(country))
+        {
+            for (Region* region : country->giveRegions()) {
+                if(!playcountry->occupiedRegion.contains(region))
+                {
+                    region->armyLabel->setDefaultTextColor(Qt::red);
+                    region->showArmy();
+                }
+            }
+            country->updateArmy();
+        }
+
     }
     for(Region *region:playcountry->giveRegions())
     {
@@ -1284,8 +1321,9 @@ void playerwidget::populationView()
     long long maxpopulation=0;
     long long minpopulation=0;
 
-    for (Country* country : countries)
-    {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
         QList<Region *> regions=country->giveRegions();
         for(Region *region:regions)
         {
@@ -1301,8 +1339,9 @@ void playerwidget::populationView()
         }
 
     }
-    for (Country* country : countries)
-    {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
         QList<Region *> regions=country->giveRegions();
         for(Region *region:regions)
         {
@@ -1327,8 +1366,9 @@ void playerwidget::economyView()
     int maxeconomy=0;
     int mineconomy=0;
 
-    for (Country* country : countries)
-    {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
         QList<Region *> regions=country->giveRegions();
         for(Region *region:regions)
         {
@@ -1344,8 +1384,9 @@ void playerwidget::economyView()
         }
 
     }
-    for (Country* country : countries)
-    {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
         QList<Region *> regions=country->giveRegions();
         for(Region *region:regions)
         {
@@ -1368,9 +1409,10 @@ void playerwidget::economyView()
 }
 void playerwidget::regionView()
 {
-    for (Country* country : countries)
-    {
-        country->setColor(country->color);
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
+        country->setColor(country->getColor() );
     }
     QMediaPlayer *player = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
@@ -1398,7 +1440,10 @@ void  playerwidget::comboIndexChanged(int index)
 }
 void playerwidget::updateconnect()
 {
-    for (Country* country : countries) {
+    disconnect(ui->peaceButton, &QPushButton::clicked, nullptr, nullptr);
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
+
 
         QList<Region *> regions=country->giveRegions();
 
@@ -1410,7 +1455,8 @@ void playerwidget::updateconnect()
         }
     }
 
-    for (Country* country : countries) {
+    for (int n = 0; n < countries.size(); ++n) {
+        Country* country = countries[n];
 
         QList<Region *> regions=country->giveRegions();
         for(Region *region:regions)
@@ -1422,6 +1468,9 @@ void playerwidget::updateconnect()
                     ui->armySlider->setMaxNum(currentRegion->army);
                     if(isMovingArmy==true&&((this->playcountry->inWar.contains(country)&&region->occupied==false)||(country==this->playcountry&&region->occupied==true))&&!this->playcountry->occupiedRegion.contains(region))
                     {connect(ui->armySlider, &unislider::sliderValueChanged,currentRegion, [this,country,region](int num){
+                            playcountry->adm-=10;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+
                             QMediaPlayer *player = new QMediaPlayer(this);
                             QAudioOutput *audioOutput = new QAudioOutput(this);
                             player->setAudioOutput(audioOutput);
@@ -1447,6 +1496,9 @@ void playerwidget::updateconnect()
                     }
                     else if(isMovingArmy==true&&((country==this->playcountry&&region->occupied==false)||this->playcountry->occupiedRegion.contains(region)))
                     {connect(ui->armySlider, &unislider::sliderValueChanged,currentRegion, [this,country,region](int num){
+                            playcountry->adm-=10;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+
                             QMediaPlayer *player = new QMediaPlayer(this);
                             QAudioOutput *audioOutput = new QAudioOutput(this);
                             player->setAudioOutput(audioOutput);
@@ -1506,7 +1558,7 @@ void playerwidget::updateconnect()
 
                     connect(ui->addarmyButton,&QPushButton::clicked,region,[=](){
                         ui->armySlider->show();
-                        ui->armySlider->setMaxNum(region->population*0.0002*(1-(double)playcountry->hateWar_level/100));
+                        ui->armySlider->setMaxNum(region->population*0.0002*(1-(double)playcountry->hateWar_level/200));
 
                         connect(ui->ESCButton,&QPushButton::clicked,this,[=](){
                             ui->armySlider->hide();
@@ -1555,7 +1607,7 @@ void playerwidget::updateconnect()
 
                         ui->armySlider->show();
                         ui->armySlider->setMaxNum(region->army);
-                        connect(ui->ESCButton,&QPushButton::clicked,[=](){
+                        connect(ui->ESCButton,&QPushButton::clicked,this,[=](){
                             ui->armySlider->hide();
                             disconnect(ui->armySlider, &unislider::sliderValueChanged,region,nullptr);
                         });
@@ -1592,9 +1644,6 @@ void playerwidget::updateconnect()
                     connect(ui->moveButton, &QPushButton::clicked, this, [=](){
                         if(playcountry->adm>=10)
                         {
-                            playcountry->adm-=10;
-                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-
                             isMovingArmy = true;
                             ui->armyWidget->hide();
                             currentRegion=region;
@@ -1625,7 +1674,7 @@ void playerwidget::updateconnect()
                     player->setSource(QUrl("qrc:/musicBase/click_close.wav"));
                     player->play();
 
-                    ui->regionName->setText(region->regionname);
+                    ui->regionName->setText(region->getName());
                     ui->populationNum->setText(QString::number(region->population));
                     ui->economyNum->setText(QString::number(region->economy));
                     ui->cityNum->setText(QString::number(region->citynum));
@@ -1751,7 +1800,7 @@ void playerwidget::updateconnect()
                 {
                     int dipIndex = countries.indexOf(country); // 使用 indexOf 查找索引
                     ui->countryInfo->show();
-                    ui->countryName->setText(country->name);
+                    ui->countryName->setText(country->getName());
                     ui->regionNum->setText(QString::number(country->regionNum));
                     if(playcountry->ally.contains(country))ui->warButton->hide();
                     else if(playcountry->recorderNum[dipIndex]>turnNum&&!playcountry->inWar.contains(country))
@@ -1777,67 +1826,74 @@ void playerwidget::updateconnect()
                     ui->dipState->setText(playcountry->dipState[dipIndex]);
 
                     connect(ui->warButton,&QPushButton::clicked, this,[=](){
-                        if(playcountry->adm<10)return;
-                        playcountry->adm-=10;
-                        ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-
-                        ui->countryInfo->hide();
-                        QMediaPlayer *player = new QMediaPlayer(this);
-                        QAudioOutput *audioOutput = new QAudioOutput(this);
-                        player->setAudioOutput(audioOutput);
-                        audioOutput->setVolume(1.0);
-                        player->setSource(QUrl("qrc:/musicBase/start_game_02.wav"));
-                        player->play();
-
-                        if(!playcountry->inWar.contains(country))
+                        if(playcountry->adm>=10)
                         {
-                            playcountry->dipRelation[dipIndex]-=100;
+                            playcountry->adm-=10;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
 
+                            ui->countryInfo->hide();
+                            QMediaPlayer *player = new QMediaPlayer(this);
+                            QAudioOutput *audioOutput = new QAudioOutput(this);
+                            player->setAudioOutput(audioOutput);
+                            audioOutput->setVolume(1.0);
+                            player->setSource(QUrl("qrc:/musicBase/start_game_02.wav"));
+                            player->play();
+
+                            if(!playcountry->inWar.contains(country))
+                            {
+                                playcountry->dipRelation[dipIndex]-=100;
+
+                            }
+                            ui->peaceButton->hide();
+                            playcountry->recorderNum[dipIndex]=this->turnNum+10;
+
+                            playcountry->inWar.append(country);
+                            country->inWar.append(playcountry);
+                            ui->dipRelation->setText(QString::number(playcountry->dipRelation[dipIndex]));
+                            playcountry->dipState[dipIndex]="交战";
+                            ui->dipState->setText(playcountry->dipState[dipIndex]);
                         }
-                        ui->peaceButton->hide();
-                        playcountry->recorderNum[dipIndex]=this->turnNum+10;
-
-                        playcountry->inWar.append(country);
-                        country->inWar.append(playcountry);
-                        ui->dipRelation->setText(QString::number(playcountry->dipRelation[dipIndex]));
-                        playcountry->dipState[dipIndex]="交战";
-                        ui->dipState->setText(playcountry->dipState[dipIndex]);
                     });
 
                     connect(ui->improveButton,&QPushButton::clicked, this,[=](){
-                        if(playcountry->adm<25)return;
-                        playcountry->adm-=25;
-                        ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-                        tempTurn=turnNum+5;
-                        currentCountry=country;
+                        if(playcountry->adm>=25)
+                        {
+                            playcountry->adm-=25;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+                            tempTurn=turnNum+5;
+                            currentCountry=country;
+                        }
+
                     });
                     connect(ui->insultButton,&QPushButton::clicked, this,[=](){
-                        if(playcountry->adm<10)return;
-                        playcountry->adm-=10;
-                        ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-                        playcountry->updateDipRelation(-20,country);
-                        ui->dipRelation->setText(QString::number(playcountry->dipRelation[dipIndex]));
-                        if(playcountry->ally.contains(country))
+                        if(playcountry->adm>=10)
                         {
-                            for (int i = 0; i < playcountry->ally.size();i++ ) \
-                                {
-                                    if (playcountry->ally[i] == country)
+                            playcountry->adm-=10;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+                            playcountry->updateDipRelation(-20,country);
+                            ui->dipRelation->setText(QString::number(playcountry->dipRelation[dipIndex]));
+                            if(playcountry->ally.contains(country))
+                            {
+                                for (int i = 0; i < playcountry->ally.size();i++ ) \
                                     {
-                                        if(playcountry->ally.size()==1)playcountry->ally.clear();
-                                        else
+                                        if (playcountry->ally[i] == country)
                                         {
-                                            // 替换目标元素为最后一个元素
-                                            Country *temp=playcountry->ally[i];
-                                            playcountry->ally[i]=playcountry->ally.back();
-                                            playcountry->ally.back()=temp;
+                                            if(playcountry->ally.size()==1)playcountry->ally.clear();
+                                            else
+                                            {
+                                                // 替换目标元素为最后一个元素
+                                                Country *temp=playcountry->ally[i];
+                                                playcountry->ally[i]=playcountry->ally.back();
+                                                playcountry->ally.back()=temp;
 
-                                            // 缩小数组大小
-                                            playcountry->ally.pop_back();
-                                            break;
+                                                // 缩小数组大小
+                                                playcountry->ally.pop_back();
+                                                break;
+                                            }
+
                                         }
-
                                     }
-                                }
+                            }
                         }
                     });
                     connect(ui->peaceButton,&QPushButton::clicked, this,[=](){
@@ -1871,9 +1927,13 @@ void playerwidget::updateconnect()
 
                         for(Region *region:playcountry->occupiedRegion)
                         {
-                            warpoint+=region->needpoint;
-                            if(region->army!=0)warpoint+=region->army/50;
-                            else warpoint-=10;
+                            if(country->giveRegions().contains(region))
+                            {
+                                warpoint+=region->needpoint;
+                                if(region->army!=0)warpoint+=region->army/50;
+                                else warpoint-=10;
+                            }
+
                         }
                         for(Region *region:playcountry->giveRegions())
                         {
@@ -1887,36 +1947,46 @@ void playerwidget::updateconnect()
                         ui->warPointLabel->setText(QString::number(warpoint));
                         // 遍历occupiedRegion列表
                         QVBoxLayout *vLayout = new QVBoxLayout(ui->checkBoxGroupWidget);
+                        QList<int> tempIndex;
+                        int tempSize=0;
+                        for (int i = 0; i < playcountry->occupiedRegion.size(); ++i)
+                        {
+                            if(country->giveRegions().contains(playcountry->occupiedRegion[i]))
+                            {
+                                tempIndex.append(i);
+                                QHBoxLayout *hLayout = new QHBoxLayout();
+                                // 创建QLabel
+                                QLabel *label = new QLabel("占领 " + playcountry->occupiedRegion[i]->getName(), ui->checkBoxGroupWidget);
+                                hLayout->addWidget(label);
 
-                        for (int i = 0; i < playcountry->occupiedRegion.size(); ++i) {
+                                // 创建QRadioButton
+                                QCheckBox *checkBox = new QCheckBox(QString::number(playcountry->occupiedRegion[i]->needpoint), ui->checkBoxGroupWidget);
+                                hLayout->addWidget(checkBox);
+                                vLayout->addLayout(hLayout);
 
-                            QHBoxLayout *hLayout = new QHBoxLayout();
-                            // 创建QLabel
-                            QLabel *label = new QLabel("占领 " + playcountry->occupiedRegion[i]->regionname, ui->checkBoxGroupWidget);
-                            hLayout->addWidget(label);
+                                checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
+                                labelList.append(label);
+                            }
 
-                            // 创建QRadioButton
-                            QCheckBox *checkBox = new QCheckBox(QString::number(playcountry->occupiedRegion[i]->needpoint), ui->checkBoxGroupWidget);
-                            hLayout->addWidget(checkBox);
-                            vLayout->addLayout(hLayout);
-
-                            checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
-                            labelList.append(label);
                         }
+                        tempSize=tempIndex.size();
                         for (int i = 0; i < country->occupiedRegion.size(); ++i) {
+                            if(playcountry->giveRegions().contains(country->occupiedRegion[i]))
+                            {
+                                tempIndex.append(i);
+                                QHBoxLayout *hLayout = new QHBoxLayout();
+                                // 创建QLabel
+                                QLabel *label = new QLabel("割让 " + country->occupiedRegion[i]->getName(), ui->checkBoxGroupWidget);
+                                hLayout->addWidget(label);
 
-                            QHBoxLayout *hLayout = new QHBoxLayout();
-                            // 创建QLabel
-                            QLabel *label = new QLabel("割让 " + country->occupiedRegion[i]->regionname, ui->checkBoxGroupWidget);
-                            hLayout->addWidget(label);
+                                // 创建QRadioButton
+                                QCheckBox *checkBox = new QCheckBox(QString::number(country->occupiedRegion[i]->needpoint), ui->checkBoxGroupWidget);
+                                hLayout->addWidget(checkBox);
+                                vLayout->addLayout(hLayout);
 
-                            // 创建QRadioButton
-                            QCheckBox *checkBox = new QCheckBox(QString::number(country->occupiedRegion[i]->needpoint), ui->checkBoxGroupWidget);
-                            hLayout->addWidget(checkBox);
-                            vLayout->addLayout(hLayout);
-
-                            checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
-                            labelList.append(label);
+                                checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
+                                labelList.append(label);
+                            }
                         }
                         QHBoxLayout *hLayout = new QHBoxLayout();
                         QLabel *label = new QLabel("要求战争赔款", ui->checkBoxGroupWidget);
@@ -1938,9 +2008,8 @@ void playerwidget::updateconnect()
                         // 设置和平小部件的布局
                         ui->checkBoxGroupWidget->setLayout(vLayout);
                         // 遍历存储的QCheckBox，获取勾选状态
-                        qDebug()<<checkBoxList.size();
                         for (int i = 0; i < checkBoxList.size(); ++i) {
-                            connect(checkBoxList[i], &QCheckBox::checkStateChanged, this, [this, i,country](Qt::CheckState state){
+                            connect(checkBoxList[i], &QCheckBox::checkStateChanged, this, [this, i,country,tempIndex,tempSize](Qt::CheckState state){
                                 if(i==checkBoxList.size()-2)
                                 {
                                     if (state == Qt::Checked){
@@ -1971,16 +2040,16 @@ void playerwidget::updateconnect()
                                         else ui->requestButton->show();
                                     }
                                 }
-                                else if(i < playcountry->occupiedRegion.size())
+                                else if(i < tempSize)
                                 {
                                     if (state == Qt::Checked){
-                                        warpoint-=playcountry->occupiedRegion[i]->needpoint;
+                                        warpoint-=playcountry->occupiedRegion[tempIndex[i]]->needpoint;
                                         ui->warPointLabel->setText(QString::number(warpoint));
                                         if(warpoint<0)ui->requestButton->hide();
                                         else ui->requestButton->show();
                                     }
                                     else if (state == Qt::Unchecked) {
-                                        warpoint+=playcountry->occupiedRegion[i]->needpoint;
+                                        warpoint+=playcountry->occupiedRegion[tempIndex[i]]->needpoint;
                                         ui->warPointLabel->setText(QString::number(warpoint));
                                         if(warpoint<0)ui->requestButton->hide();
                                         else ui->requestButton->show();
@@ -1989,13 +2058,13 @@ void playerwidget::updateconnect()
                                 else
                                 {
                                     if (state == Qt::Checked){
-                                        warpoint+=country->occupiedRegion[i-playcountry->occupiedRegion.size()]->needpoint;
+                                        warpoint+=country->occupiedRegion[tempIndex[i]]->needpoint;
                                         ui->warPointLabel->setText(QString::number(warpoint));
                                         if(warpoint<0)ui->requestButton->hide();
                                         else ui->requestButton->show();
                                     }
                                     else if (state == Qt::Unchecked) {
-                                        warpoint-=country->occupiedRegion[i-playcountry->occupiedRegion.size()]->needpoint;
+                                        warpoint-=country->occupiedRegion[tempIndex[i]]->needpoint;
                                         ui->warPointLabel->setText(QString::number(warpoint));
                                         if(warpoint<0)ui->requestButton->hide();
                                         else ui->requestButton->show();
@@ -2012,142 +2081,142 @@ void playerwidget::updateconnect()
 
                         });
                         connect(ui->requestButton,&QPushButton::clicked, this,[=](){
-                            if(playcountry->adm<10)return;
-                            playcountry->adm-=10;
-                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-                            playcountry->dipState[dipIndex]="和平对等";
-                            ui->dipState->setText(playcountry->dipState[dipIndex]);
-                            for (int i = 0; i < checkBoxList.size(); ++i) {
-                                if(i==checkBoxList.size()-2)
-                                {
-                                    if (checkBoxList[i]->isChecked())
-                                    {
-                                        playcountry+=country->alleconomy()/20;
-                                        playcountry-=country->alleconomy()/20;
-                                    }
-                                }
-                                else if(i==checkBoxList.size()-1)
-                                {
-                                    if (checkBoxList[i]->isChecked())
-                                    {
-                                        playcountry->dipState[dipIndex]="附庸";
-                                        ui->dipState->setText(playcountry->dipState[dipIndex]);
-
-
-                                    }
-                                }
-                                else if(i < playcountry->occupiedRegion.size())
-                                {
-                                    if (checkBoxList[i]->isChecked())
-                                    {
-                                        playcountry->addNewRegion(playcountry->occupiedRegion[i]);
-                                        country->removeRegion(playcountry->occupiedRegion[i]);
-                                        country->regionNum--;
-
-                                    }
-                                    else playcountry->occupiedRegion[i]->occupied=false;
-                                }
-                                else
-                                {
-                                    if (checkBoxList[i]->isChecked())
-                                    {
-                                        country->addNewRegion(country->occupiedRegion[i-playcountry->occupiedRegion.size()]);
-                                        playcountry->removeRegion(country->occupiedRegion[i-playcountry->occupiedRegion.size()]);
-                                        playcountry->regionNum--;
-
-                                    }
-                                    else country->occupiedRegion[i-playcountry->occupiedRegion.size()]->occupied=false;
-                                }
-
-                            }
-                            playcountry->inWar.removeAll(country);
-                            country->inWar.removeAll(playcountry);
-                            for (int i = 0; i < playcountry->occupiedRegion.size(); ++i)
+                            if(playcountry->adm>=10)
                             {
-                                if(country->giveRegions().contains(playcountry->occupiedRegion[i]))
-                                {
-                                    playcountry->occupiedRegion[i]->setStripeVisibility(false);
-                                    Region *temp=playcountry->occupiedRegion[i];
-                                    playcountry->occupiedRegion[i]=playcountry->occupiedRegion.back();
-                                    playcountry->occupiedRegion.back()=temp;
-                                    // 缩小数组大小
-                                    playcountry->occupiedRegion.pop_back();
-                                    i--;
+                                playcountry->adm-=10;
+                                ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+                                playcountry->dipState[dipIndex]="和平对等";
+                                ui->dipState->setText(playcountry->dipState[dipIndex]);
+                                for (int i = 0; i < checkBoxList.size(); ++i) {
+                                    if(i==checkBoxList.size()-2)
+                                    {
+                                        if (checkBoxList[i]->isChecked())
+                                        {
+                                            playcountry->money+=country->alleconomy()/200;
+                                            country->money-=country->alleconomy()/200;
+                                        }
+                                    }
+                                    else if(i==checkBoxList.size()-1)
+                                    {
+                                        if (checkBoxList[i]->isChecked())
+                                        {
+                                            playcountry->dipState[dipIndex]="附庸";
+                                            ui->dipState->setText(playcountry->dipState[dipIndex]);
+
+
+                                        }
+                                    }
+                                    else if(i < tempSize)
+                                    {
+                                        if (checkBoxList[i]->isChecked())
+                                        {
+                                            playcountry->addNewRegion(playcountry->occupiedRegion[tempIndex[i]]);
+                                            country->removeRegion(playcountry->occupiedRegion[tempIndex[i]]);
+                                            country->regionNum--;
+
+                                        }
+                                        else playcountry->occupiedRegion[tempIndex[i]]->occupied=false;
+                                    }
+                                    else
+                                    {
+                                        if (checkBoxList[i]->isChecked())
+                                        {
+                                            country->addNewRegion(country->occupiedRegion[tempIndex[i]]);
+                                            playcountry->removeRegion(country->occupiedRegion[tempIndex[i]]);
+                                            playcountry->regionNum--;
+
+                                        }
+                                        else country->occupiedRegion[tempIndex[i]]->occupied=false;
+                                    }
+
                                 }
-                            }
-                            for (int i = 0; i < country->occupiedRegion.size(); ++i)
-                            {
-                                if(playcountry->giveRegions().contains(country->occupiedRegion[i]))
+                                playcountry->inWar.removeAll(country);
+                                country->inWar.removeAll(playcountry);
+                                for (int i = 0; i < playcountry->occupiedRegion.size(); ++i)
                                 {
-                                    country->occupiedRegion[i]->setStripeVisibility(false);
-                                    Region *temp=country->occupiedRegion[i];
-                                    country->occupiedRegion[i]=country->occupiedRegion.back();
-                                    country->occupiedRegion.back()=temp;
-                                    // 缩小数组大小
-                                    country->occupiedRegion.pop_back();
-                                    i--;
+                                    if(country->giveRegions().contains(playcountry->occupiedRegion[i]))
+                                    {
+                                        playcountry->occupiedRegion[i]->setStripeVisibility(false);
+                                        Region *temp=playcountry->occupiedRegion[i];
+                                        playcountry->occupiedRegion[i]=playcountry->occupiedRegion.back();
+                                        playcountry->occupiedRegion.back()=temp;
+                                        playcountry->occupiedRegion.pop_back();
+                                        i--;
+                                    }
                                 }
+                                for (int i = 0; i < country->occupiedRegion.size(); ++i)
+                                {
+                                    if(playcountry->giveRegions().contains(country->occupiedRegion[i]))
+                                    {
+                                        country->occupiedRegion[i]->setStripeVisibility(false);
+                                        Region *temp=country->occupiedRegion[i];
+                                        country->occupiedRegion[i]=country->occupiedRegion.back();
+                                        country->occupiedRegion.back()=temp;
+                                        country->occupiedRegion.pop_back();
+                                        i--;
+                                    }
+                                }
+                                ui->peaceWidget->hide();
+                                // 重置 warpoint
+                                warpoint = 0;
+                                playcountry->recorderNum[dipIndex]=turnNum+10;
+
+                                disconnect(ui->peaceButton,&QPushButton::clicked,nullptr,nullptr);
+                                disconnect(ui->peaceWidgetQuitButton,&QPushButton::clicked,nullptr,nullptr);
+                                disconnect(ui->requestButton,&QPushButton::clicked,nullptr,nullptr);
                             }
-
-                            // 重置 warpoint
-                            warpoint = 0;
-
-                            // 隐藏和平小部件
-                            ui->peaceWidget->hide();
-                            // 重置 warpoint
-                            warpoint = 0;
-                            playcountry->recorderNum[dipIndex]=turnNum+10;
-
-                            disconnect(ui->peaceButton,&QPushButton::clicked,nullptr,nullptr);
-                            disconnect(ui->peaceWidgetQuitButton,&QPushButton::clicked,nullptr,nullptr);
-                            disconnect(ui->requestButton,&QPushButton::clicked,nullptr,nullptr);
                         });
 
                     });
                     connect(ui->allyButton,&QPushButton::clicked, this,[=](){
-                        if(playcountry->adm<10)return;
-                        playcountry->adm-=10;
-                        ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-
-                        if(playcountry->dipRelation[dipIndex]>=20)
+                        if(playcountry->adm<10)
                         {
-                            playcountry->ally.append(country);
-                            playcountry->dipState[dipIndex]="同盟";
+                            playcountry->adm-=10;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
+
+                            if(playcountry->dipRelation[dipIndex]>=50)
+                            {
+                                playcountry->ally.append(country);
+                                playcountry->dipState[dipIndex]="同盟";
+                            }
                         }
+
                     });
                     connect(ui->endAllyButton,&QPushButton::clicked, this,[=](){
-                        if(playcountry->adm<10)return;
-                        playcountry->adm-=10;
-                        ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
-
-                        if(playcountry->ally.contains(country))
+                        if(playcountry->adm>=10)
                         {
-                            for (int i = 0; i < playcountry->ally.size();i++ ) \
-                                {
-                                    if (playcountry->ally[i] == country)
-                                    { // 检查是否是需要删除的元素
-                                        if(playcountry->ally.size()==1)playcountry->ally.clear();
-                                        else
-                                        {
-                                            // 替换目标元素为最后一个元素
-                                            Country *temp=playcountry->ally[i];
-                                            playcountry->ally[i]=playcountry->ally.back();
-                                            playcountry->ally.back()=temp;
+                            playcountry->adm-=10;
+                            ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
 
-                                            // 缩小数组大小
-                                            playcountry->ally.pop_back();
-                                            break;
+                            if(playcountry->ally.contains(country))
+                            {
+                                for (int i = 0; i < playcountry->ally.size();i++ ) \
+                                    {
+                                        if (playcountry->ally[i] == country)
+                                        { // 检查是否是需要删除的元素
+                                            if(playcountry->ally.size()==1)playcountry->ally.clear();
+                                            else
+                                            {
+                                                // 替换目标元素为最后一个元素
+                                                Country *temp=playcountry->ally[i];
+                                                playcountry->ally[i]=playcountry->ally.back();
+                                                playcountry->ally.back()=temp;
+
+                                                // 缩小数组大小
+                                                playcountry->ally.pop_back();
+                                                break;
+                                            }
+
                                         }
-
                                     }
-                                }
-                            playcountry->dipState[dipIndex]="和平对等";
-                        }
-                        for(Region *region:country->giveRegions())
-                        {
-                            region->armyLabel->hide();
+                                playcountry->dipState[dipIndex]="和平对等";
+                            }
+                            for(Region *region:country->giveRegions())
+                            {
+                                region->armyLabel->hide();
 
-                        }  
+                            }
+                        }
 
                     });
                     connect(ui->countryInfoQuitButton,&QPushButton::clicked, this,[=](){
