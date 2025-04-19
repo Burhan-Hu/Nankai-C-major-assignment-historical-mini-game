@@ -11,6 +11,7 @@ QList<QAudioOutput*> audioOutputs; // 全局音频输出列表
 
 
 void initializeCountries() {
+    //初始化全局国家变量
     countries.append(new Country("黑龙江", QColor(136, 85, 17),12));
     countries.append(new Country("吉林", QColor(160, 0, 0),12));
     countries.append(new Country("辽宁", QColor(40, 190, 245),15));
@@ -57,14 +58,12 @@ void initializeMusics() {
         musicList.append(player);
         audioOutputs.append(audioOutput);
     }
-
-    // 设置音乐文件路径
     musicList[0]->setSource(QUrl("qrc:/musicBase/hoi4mainthemeallies.ogg"));
     musicList[1]->setSource(QUrl("qrc:/musicBase/Silicon Dreams.ogg"));
     musicList[2]->setSource(QUrl("qrc:/musicBase/MD_maintheme.ogg"));
     musicList[3]->setSource(QUrl("qrc:/musicBase/TFR_mu_tfr_the_dragons_roar.ogg"));
 
-    // 连接信号和槽，用于循环播放
+    //循环播放
     for (int i = 0; i < musicList.size(); ++i) {
         QObject::connect(musicList[i], &QMediaPlayer::mediaStatusChanged, [i]() {
             if (musicList[i]->mediaStatus() == QMediaPlayer::EndOfMedia) {
@@ -74,14 +73,12 @@ void initializeMusics() {
             }
         });
     }
-
-    // 开始播放第一首音乐
     musicList[0]->play();
 }
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
-    initializeCountries();  // 初始化全局变量
+    initializeCountries();
     initializeMusics();
     QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();

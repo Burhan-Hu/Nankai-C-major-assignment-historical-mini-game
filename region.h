@@ -36,11 +36,11 @@ public:
     int regioncost=0;
     int cattlenum=0;
     int needpoint=0;
-    double population_percent=0.001;
-    double economy_percent=0.002;
+    double population_percent=0.0008;
+    double economy_percent=0.001;
     bool added = false; //标志变量
-    bool stripeVisible; // 条纹是否可见
-    bool occupied=false;
+    bool stripeVisible;
+    bool occupied=false;//标志变量
     QList<Region *> adjacentRegions;
     QGraphicsTextItem *armyLabel;
 

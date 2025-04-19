@@ -21,8 +21,8 @@ public:
     void removeRegion(Region *region);
     void setColor(const QColor &color);
     QColor getColor() const;
-    void chooseToPlay(Region *region); //用于显示区域信息
-    void updateRegions();  // 更新所有 Region 的状态
+    void chooseToPlay(Region *region);
+    void updateRegions();
     void updateAllIncome();
     void updateTech();
     void updateArmy();
@@ -30,7 +30,7 @@ public:
     void updateAdm();
     void updateHateWarLevel(int turnNum);
     void updateDipRelation(int num,Country*country);
-    void addRegionsToScene(QGraphicsScene* scene);  // 添加view
+    void addRegionsToScene(QGraphicsScene* scene);
     long long allpopulation();
     long long alleconomy();
     double economyPercent();
@@ -67,7 +67,7 @@ public:
     QList<int>techDistribution;
 
 signals:
-    void hideChooseCountryWindow(Country* country); // 定义信号
+    void hideChooseCountryWindow(Country* country);
 
 private:
     QString name;

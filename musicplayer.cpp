@@ -17,11 +17,8 @@ MusicPlayer::MusicPlayer(QWidget *parent)
     ui->label->installEventFilter(this);
     rotationTimer.setInterval(50); // 设置定时器间隔
     connect(&rotationTimer, &QTimer::timeout, this, &MusicPlayer::updateIconRotation);
-
-    // 为QLabel安装事件过滤器
     ui->label->installEventFilter(this);
-
-    rotationAngle = 0; // 初始化旋转角度
+    rotationAngle = 0;
 
 }
 
@@ -29,7 +26,7 @@ MusicPlayer::~MusicPlayer()
 {
     delete ui;
 }
-// 事件过滤器，处理QLabel的点击事件
+//处理QLabel的点击事件
 bool MusicPlayer::eventFilter(QObject *obj, QEvent *event)
 {
     if (obj == ui->label && event->type() == QEvent::MouseButtonPress) {
@@ -57,17 +54,14 @@ void MusicPlayer::updateIconRotation()
     QTransform transform;
     transform.rotate(rotationAngle);
     QPixmap rotatedPixmap = pixmap.transformed(transform);
-
-    // 获取原始图像的大小
+    //获取原始图像的大小
     QSize originalSize = pixmap.size();
-    // 调整旋转后的图像大小，使其保持原始大小
+    //保持原始大小
     rotatedPixmap = rotatedPixmap.scaled(originalSize, Qt::KeepAspectRatio, Qt::SmoothTransformation);
-
     ui->label->setFixedSize(rotatedPixmap.size());
-    // 设置居中
     ui->label->setAlignment(Qt::AlignCenter);
     ui->label->setPixmap(rotatedPixmap);
-    // 更新旋转角度
+    //更新旋转角度
     rotationAngle += 5;
     if (rotationAngle >= 360) {
         rotationAngle = 0;
@@ -77,11 +71,9 @@ void MusicPlayer::updateIconRotation()
 void MusicPlayer::onStateChanged(QMediaPlayer::PlaybackState state)
 {
     if (state == QMediaPlayer::PlayingState) {
-        // 如果播放器处于播放状态，启动定时器
         rotationTimer.start();
     }
     else if (state == QMediaPlayer::PausedState || state == QMediaPlayer::StoppedState) {
-        // 如果播放器处于暂停或停止状态，停止定时器
         rotationTimer.stop();
     }
 }

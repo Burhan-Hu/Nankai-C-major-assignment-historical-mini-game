@@ -2587,7 +2587,6 @@ chooseCountry::chooseCountry(QWidget *parent)
         QPointF(410.797,496.739),
         QPointF(404.333,490.993),
 
-
     });
     QPolygonF  A_lijiang= QPolygonF({
         QPointF(358.849,457.478),
@@ -2603,7 +2602,6 @@ chooseCountry::chooseCountry(QWidget *parent)
         QPointF(345.682,483.093),
         QPointF(358.92,489.006),
         QPointF(370.507,482.686),
-
 
     });
     QPolygonF  A_dali= QPolygonF({
@@ -2677,13 +2675,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     });
 
 
-
-
-
-
-
-
-
+    //初始化region
     Region *R_heihe = new Region( A_heihe,1230000,711,"黑河");
     Region *R_qiqihaer = new Region( A_qiqihaer, 6500000,4353,"齐齐哈尔");
     Region *R_haerbin = new Region( A_haerbin, 14000000,7200,"哈尔滨");
@@ -2840,7 +2832,7 @@ chooseCountry::chooseCountry(QWidget *parent)
     Region *R_dali=new Region( A_dali,9000000,4500,"大理");
     Region *R_puer=new Region( A_puer,4000000,1700,"普洱");
     Region *R_honghe=new Region( A_honghe,7500000,4000,"红河");
-
+    //设置每个region的毗陵region
     R_heihe ->adjacentRegions<<R_qiqihaer<<R_arongqi<<R_hulunbeier;
     R_qiqihaer ->adjacentRegions<<R_heihe<<R_haerbin<<R_arongqi<<R_xinganmeng<<R_wulanhaote;
     R_haerbin ->adjacentRegions<<R_jilin<<R_shuangyashan<<R_midanjiang<<R_wulanhaote<<R_qiqihaer;
@@ -3264,12 +3256,12 @@ chooseCountry::chooseCountry(QWidget *parent)
                                  );
     ui->chooseZang->setStyleSheet(
         "QPushButton {"
-        "  border: none;"          // 去掉边框
+        "  border: none;"
         "  background-image: url(IconBase/button2.png);"
         "  color: white;"
-        "  background-repeat: no-repeat;"  // 图像不重复
-        "  background-position: center center;"  // 图像居中
-        "  background-attachment: fixed;"  // 图像固定
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
         "}"
         "QPushButton:hover {"
         "    color: red;"
@@ -3277,12 +3269,12 @@ chooseCountry::chooseCountry(QWidget *parent)
                                  );
     ui->chooseShu->setStyleSheet(
         "QPushButton {"
-        "  border: none;"          // 去掉边框
+        "  border: none;"
         "  background-image: url(IconBase/button2.png);"
         "  color: white;"
-        "  background-repeat: no-repeat;"  // 图像不重复
-        "  background-position: center center;"  // 图像居中
-        "  background-attachment: fixed;"  // 图像固定
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
         "}"
         "QPushButton:hover {"
         "    color: red;"
@@ -3290,12 +3282,12 @@ chooseCountry::chooseCountry(QWidget *parent)
                                  );
     ui->chooseYu->setStyleSheet(
         "QPushButton {"
-        "  border: none;"          // 去掉边框
+        "  border: none;"
         "  background-image: url(IconBase/button2.png);"
         "  color: white;"
-        "  background-repeat: no-repeat;"  // 图像不重复
-        "  background-position: center center;"  // 图像居中
-        "  background-attachment: fixed;"  // 图像固定
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
         "}"
         "QPushButton:hover {"
         "    color: red;"
@@ -3303,12 +3295,12 @@ chooseCountry::chooseCountry(QWidget *parent)
                                  );
     ui->chooseE->setStyleSheet(
         "QPushButton {"
-        "  border: none;"          // 去掉边框
+        "  border: none;"
         "  background-image: url(IconBase/button2.png);"
         "  color: white;"
-        "  background-repeat: no-repeat;"  // 图像不重复
-        "  background-position: center center;"  // 图像居中
-        "  background-attachment: fixed;"  // 图像固定
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
         "}"
         "QPushButton:hover {"
         "    color: red;"
@@ -3511,12 +3503,12 @@ chooseCountry::chooseCountry(QWidget *parent)
                                  );
     ui->chooseXin->setStyleSheet(
         "QPushButton {"
-        "  border: none;"          // 去掉边框
+        "  border: none;"
         "  background-image: url(IconBase/button2.png);"
         "  color: white;"
-        "  background-repeat: no-repeat;"  // 图像不重复
-        "  background-position: center center;"  // 图像居中
-        "  background-attachment: fixed;"  // 图像固定
+        "  background-repeat: no-repeat;"
+        "  background-position: center center;"
+        "  background-attachment: fixed;"
         "}"
         "QPushButton:hover {"
         "    color: red;"
@@ -3535,7 +3527,6 @@ chooseCountry::chooseCountry(QWidget *parent)
             player->hide();
             player->show();this->hide();
             });
-
     }
 
 }
@@ -3548,16 +3539,13 @@ bool chooseCountry::eventFilter(QObject *obj, QEvent *event)
     {
         QWheelEvent *wheelEvent = static_cast<QWheelEvent *>(event);
 
-        // 定义最大和最小缩放比例
         const qreal maxScaleFactor = 4.0;  // 最大放大倍数
         const qreal minScaleFactor = 1.0;  // 最小缩小倍数
-
         // 获取当前的缩放比例（水平方向）
         qreal currentScaleFactor = ui->graphicsView->transform().m11();
 
         if (wheelEvent->angleDelta().y() > 0)
         {
-            // 向上滚动，放大
             if (currentScaleFactor < maxScaleFactor)
             {
                 ui->graphicsView->scale(1.1, 1.1);
@@ -3565,7 +3553,6 @@ bool chooseCountry::eventFilter(QObject *obj, QEvent *event)
         }
         else
         {
-            // 向下滚动，缩小
             if (currentScaleFactor > minScaleFactor)
             {
                 ui->graphicsView->scale(0.9, 0.9);
@@ -3578,8 +3565,6 @@ bool chooseCountry::eventFilter(QObject *obj, QEvent *event)
 
     return QWidget::eventFilter(obj, event);  // 调用基类的事件过滤器
 }
-
-
 
 void chooseCountry::loadMap()
 {

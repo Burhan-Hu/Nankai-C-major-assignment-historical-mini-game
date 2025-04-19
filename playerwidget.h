@@ -47,8 +47,8 @@ private:
     QList<int > moveArmyNum;
     Region * currentRegion;
     Country *currentCountry;
-    QList<QCheckBox*> checkBoxList; // 用于存储动态创建的QCheckBox
-    QList<QLabel*> labelList; // 用于存储动态创建的QCheckBox
+    QList<QCheckBox*> checkBoxList;
+    QList<QLabel*> labelList;
 
 
 };

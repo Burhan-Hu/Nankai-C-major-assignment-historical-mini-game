@@ -1,13 +1,13 @@
 #include "playerwidget.h"
 #include "ui_playerwidget.h"
 #include "global.h"
-#include <QPixmap>
-#include <QGraphicsPixmapItem>
-#include <QGraphicsScene>
-#include <QPolygonF>
-#include <QMouseEvent>
+#include<QPixmap>
+#include<QGraphicsPixmapItem>
+#include<QGraphicsScene>
+#include<QPolygonF>
+#include<QMouseEvent>
 #include<QDebug>
-#include <QGraphicsView>
+#include<QGraphicsView>
 #include<QGraphicsOpacityEffect>
 #include<QWheelEvent>
 #include"region.h"
@@ -15,9 +15,9 @@
 #include<QSlider.h>
 #include<QCheckBox.h>
 #include<QMessageBox.h>
-#include <QtMultimedia/QMediaPlayer>
+#include<QtMultimedia/QMediaPlayer>
 #include<musicplayer.h>
-#include <QAudioOutput>
+#include<QAudioOutput>
 #include<endevent.h>
 playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playcountry)
     : QWidget(parent),scene(scene),playcountry(playcountry),
@@ -27,7 +27,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
     this->setWindowTitle("游玩界面");
     // 设置 playerwidget 为独立窗口
     this->setWindowFlags(Qt::Window);
-
     ui->graphicsView->setScene(scene);
 
     // 禁用滚动条
@@ -286,11 +285,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
     connect(ui->techSlider, &unislider::sliderValueChanged, playcountry, &Country::techSliderValueChanged);
     playcountry->updateArmy();
 
-
-    // 获取提升后的 QChartView
     chartView = ui->chart;
-
-    // 创建 QChart 对象
     QChart* chart = new QChart();
     chart->setBackgroundBrush(QBrush(QColor(120, 120, 120, 70)));
     chart->setAnimationOptions(QChart::SeriesAnimations);
@@ -314,8 +309,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
     // 添加 X 轴和 Y 轴
     QBarCategoryAxis* axisX = new QBarCategoryAxis();
     QValueAxis* axisY = new QValueAxis();
-
-    // 将轴添加到图表
     chart->addAxis(axisX, Qt::AlignBottom);
     chart->addAxis(axisY, Qt::AlignLeft);
 
@@ -323,8 +316,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
     chartView->setChart(chart);
     chartView->setRenderHint(QPainter::Antialiasing);
 
-
-    // 连接按钮信号
     connect(ui->chartButton1, &QPushButton::clicked,this,[=](){
         // 移除旧的 QBarSeries
         chart->removeSeries(populationSeries);
@@ -346,7 +337,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         }
         axisY->setRange(0,sortedCountries[0]->allpopulation());
 
-        // 添加人口总量排名数据
         populationSeries->append(populationSet);
         chart->addSeries(populationSeries);
         populationSeries->attachAxis(axisX);
@@ -381,7 +371,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         }
         axisY->setRange(0,sortedCountries[0]->alleconomy());
 
-        // 添加经济总量排名数据
         economySeries->append(economySet);
         chart->addSeries(economySeries);
         populationSeries->attachAxis(axisX);
@@ -415,7 +404,7 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         }
         axisY->setRange(0,sortedCountries[0]->tech);
 
-        // 添加经济总量排名数据
+
         techSeries->append(techSet);
         chart->addSeries(techSeries);
         populationSeries->attachAxis(axisX);
@@ -447,7 +436,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
         }
         axisY->setRange(0,sortedCountries[0]->comprehension());
 
-        // 添加经济总量排名数据
         comprehensionSeries->append(comprehensionSet);
         chart->addSeries(comprehensionSeries);
         populationSeries->attachAxis(axisX);
@@ -696,7 +684,6 @@ playerwidget::playerwidget(QWidget *parent,QGraphicsScene *scene,Country *playco
                             disconnect(ui->addFactoryButton, &QPushButton::clicked, this, nullptr);
                             disconnect(ui->addCattleButton, &QPushButton::clicked, this, nullptr);
 
-                            // 连接信号和槽
                             connect(ui->addSchoolButton, &QPushButton::clicked, this, [=](){
                                 if(playcountry->adm>=5)
                                 {
@@ -1069,7 +1056,6 @@ bool playerwidget::eventFilter(QObject *obj, QEvent *event)
     {
         QWheelEvent *wheelEvent = static_cast<QWheelEvent *>(event);
 
-        // 定义最大和最小缩放比例
         const qreal maxScaleFactor = 4.0;  // 最大放大倍数
         const qreal minScaleFactor = 1.0;  // 最小缩小倍数
 
@@ -1093,7 +1079,6 @@ bool playerwidget::eventFilter(QObject *obj, QEvent *event)
             }
         }
 
-        // 阻止事件进一步传递
         return true;
     }
 
@@ -1224,8 +1209,6 @@ void playerwidget::nextTurn()
             }
 
         }
-
-
     }
     ui->adm->setText(QString::number(playcountry->adm)+"+"+QString::number(playcountry->add_adm));
     ui->populationpercentLabel->setText(QString::number(playcountry->populationPercent()));
@@ -1238,7 +1221,8 @@ void playerwidget::nextTurn()
     ui->hateWarLabel->setText(QString::number(playcountry->hateWar_level));
 
     int size = std::min({sourceRegion.size(), targetRegion.size(), moveArmyNum.size()});
-    for (int i = 0; i < size; ++i) {
+    for (int i = 0; i < size; ++i)
+    {
         if(!playcountry->occupiedRegion.contains(targetRegion[i])&&!playcountry->giveRegions().contains(targetRegion[i])||(playcountry->giveRegions().contains(targetRegion[i])&&targetRegion[i]->occupied==true))
         {
             //已被其他占领的，退回军队
@@ -1280,7 +1264,6 @@ void playerwidget::nextTurn()
             {
                 country->occupiedRegion.removeAll(region);
                 region->occupied=false;
-                qDebug()<<region->getName()<<"重载";
                 region->setStripeVisibility(false);
             }
         }
@@ -1348,16 +1331,16 @@ void playerwidget::populationView()
             double green = 255.0 - (region->population * (255.0 - 90.0)) / maxpopulation;
             double red = 200.0 - (region->population * (200.0 - 0.0)) / maxpopulation;
             double blue = 200.0 - (region->population * (200.0 - 0.0)) / maxpopulation;
-            green = qBound(0.0, green, 255.0); // 确保 green 在 [0, 255] 范围内
-            red = qBound(0.0, red, 255.0); // 确保 green 在 [0, 255] 范围内
-            blue = qBound(0.0, blue, 255.0); // 确保 green 在 [0, 255] 范围内
+            green = qBound(0.0, green, 255.0);
+            red = qBound(0.0, red, 255.0);
+            blue = qBound(0.0, blue, 255.0);
             region->setColor(QColor(red,green,blue));
         }
     }
     QMediaPlayer *player = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
-    audioOutput->setVolume(1.0); // 设置音量为100%
+    audioOutput->setVolume(1.0);
     player->setSource(QUrl("qrc:/musicBase/click_close.wav"));
     player->play();
 }
@@ -1393,9 +1376,9 @@ void playerwidget::economyView()
             double red = 255.0 - (region->economy * (255.0 - 90.0)) / maxeconomy;
             double green = 200.0 - (region->economy * (200.0 - 0.0)) / maxeconomy;
             double blue = 200.0 - (region->economy * (200.0 - 0.0)) / maxeconomy;
-            green = qBound(0.0, green, 255.0); // 确保 green 在 [0, 255] 范围内
-            red = qBound(0.0, red, 255.0); // 确保 green 在 [0, 255] 范围内
-            blue = qBound(0.0, blue, 255.0); // 确保 green 在 [0, 255] 范围内
+            green = qBound(0.0, green, 255.0);
+            red = qBound(0.0, red, 255.0);
+            blue = qBound(0.0, blue, 255.0);
             region->setColor(QColor(red,green,blue));
         }
 
@@ -1403,7 +1386,7 @@ void playerwidget::economyView()
     QMediaPlayer *player = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
-    audioOutput->setVolume(1.0); // 设置音量为100%
+    audioOutput->setVolume(1.0);
     player->setSource(QUrl("qrc:/musicBase/click_close.wav"));
     player->play();
 }
@@ -1417,7 +1400,7 @@ void playerwidget::regionView()
     QMediaPlayer *player = new QMediaPlayer(this);
     QAudioOutput *audioOutput = new QAudioOutput(this);
     player->setAudioOutput(audioOutput);
-    audioOutput->setVolume(1.0); // 设置音量为100%
+    audioOutput->setVolume(1.0);
     player->setSource(QUrl("qrc:/musicBase/click_close.wav"));
     player->play();
 }
@@ -1438,15 +1421,14 @@ void  playerwidget::comboIndexChanged(int index)
         break;
     }
 }
+//大部分与开始时设定一致，只为更新鼠标点击与对应region的连接
 void playerwidget::updateconnect()
 {
     disconnect(ui->peaceButton, &QPushButton::clicked, nullptr, nullptr);
     for (int n = 0; n < countries.size(); ++n) {
         Country* country = countries[n];
 
-
         QList<Region *> regions=country->giveRegions();
-
         for(Region *region:regions)
         {
             disconnect(region,&Region::leftClicked,nullptr,nullptr);
@@ -1692,7 +1674,6 @@ void playerwidget::updateconnect()
                     disconnect(ui->addFactoryButton, &QPushButton::clicked, this, nullptr);
                     disconnect(ui->addCattleButton, &QPushButton::clicked, this, nullptr);
 
-                    // 连接信号和槽
                     connect(ui->addSchoolButton, &QPushButton::clicked, this, [=](){
                         if(playcountry->adm>=5)
                         {
@@ -1798,7 +1779,7 @@ void playerwidget::updateconnect()
                 }
                 if(country!=this->playcountry)
                 {
-                    int dipIndex = countries.indexOf(country); // 使用 indexOf 查找索引
+                    int dipIndex = countries.indexOf(country);
                     ui->countryInfo->show();
                     ui->countryName->setText(country->getName());
                     ui->regionNum->setText(QString::number(country->regionNum));
@@ -1921,7 +1902,6 @@ void playerwidget::updateconnect()
                             }
                             delete oldLayout;          // 删除旧布局
                         }
-                        // 清理 checkBoxList
                         checkBoxList.clear();
                         labelList.clear();
 
@@ -1945,7 +1925,6 @@ void playerwidget::updateconnect()
                             }
                         }
                         ui->warPointLabel->setText(QString::number(warpoint));
-                        // 遍历occupiedRegion列表
                         QVBoxLayout *vLayout = new QVBoxLayout(ui->checkBoxGroupWidget);
                         QList<int> tempIndex;
                         int tempSize=0;
@@ -1964,7 +1943,7 @@ void playerwidget::updateconnect()
                                 hLayout->addWidget(checkBox);
                                 vLayout->addLayout(hLayout);
 
-                                checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
+                                checkBoxList.append(checkBox);
                                 labelList.append(label);
                             }
 
@@ -1984,7 +1963,7 @@ void playerwidget::updateconnect()
                                 hLayout->addWidget(checkBox);
                                 vLayout->addLayout(hLayout);
 
-                                checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
+                                checkBoxList.append(checkBox);
                                 labelList.append(label);
                             }
                         }
@@ -1993,7 +1972,7 @@ void playerwidget::updateconnect()
                         QCheckBox *checkBox = new QCheckBox(QString::number(country->allincome/50), ui->checkBoxGroupWidget);
                         hLayout->addWidget(label);
                         labelList.append(label);
-                        checkBoxList.append(checkBox); // 将QCheckBox添加到列表中
+                        checkBoxList.append(checkBox);
                         hLayout->addWidget(checkBox);
                         vLayout->addLayout(hLayout);
                         QHBoxLayout *hLayout2 = new QHBoxLayout();
@@ -2001,11 +1980,10 @@ void playerwidget::updateconnect()
                         QCheckBox *checkBox2 = new QCheckBox(QString::number(country->allpopulation()/2000000+country->alleconomy()/500), ui->checkBoxGroupWidget);
                         hLayout2->addWidget(label2);
                         labelList.append(label2);
-                        checkBoxList.append(checkBox2); // 将QCheckBox添加到列表中
+                        checkBoxList.append(checkBox2);
                         hLayout2->addWidget(checkBox2);
                         vLayout->addLayout(hLayout2);
 
-                        // 设置和平小部件的布局
                         ui->checkBoxGroupWidget->setLayout(vLayout);
                         // 遍历存储的QCheckBox，获取勾选状态
                         for (int i = 0; i < checkBoxList.size(); ++i) {
@@ -2197,12 +2175,10 @@ void playerwidget::updateconnect()
                                             if(playcountry->ally.size()==1)playcountry->ally.clear();
                                             else
                                             {
-                                                // 替换目标元素为最后一个元素
                                                 Country *temp=playcountry->ally[i];
                                                 playcountry->ally[i]=playcountry->ally.back();
                                                 playcountry->ally.back()=temp;
 
-                                                // 缩小数组大小
                                                 playcountry->ally.pop_back();
                                                 break;
                                             }

@@ -33,7 +33,6 @@ unislider::unislider(QWidget *parent)
     ui->spinBox->setMinimum(0);
     ui->slider->setMinimum(0);
 
-    //ok按钮获取当前值
     connect(ui->OKButton,&QPushButton::clicked,[=](){
         int num=getnum();
         emit sliderValueChanged(num);
@@ -50,17 +49,17 @@ void unislider::setMaxNum(int num)
 }
 void unislider::populationvalueChange()
 {
-    double add=ui->slider->value()*0.001/ui->slider->maximum();
+    double add=ui->slider->value()*0.005/ui->slider->maximum();
     emit sliderValueChanged(add);
 }
 void unislider::economyvalueChange()
 {
-    double add=ui->slider->value()*0.01/ui->slider->maximum();
+    double add=ui->slider->value()*0.005/ui->slider->maximum();
     emit sliderValueChanged(add);
 }
 void unislider::techvalueChange()
 {
-    double add=ui->slider->value()*0.05/ui->slider->maximum();
+    double add=ui->slider->value()*0.01/ui->slider->maximum();
     emit sliderValueChanged(add);
 }
 int unislider::getnum()

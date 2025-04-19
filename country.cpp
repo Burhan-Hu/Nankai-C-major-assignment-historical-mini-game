@@ -2,18 +2,18 @@
 #include "region.h"
 #include<QMessageBox>
 #include<QAction>
-#include <QGraphicsView>
-#include <QGraphicsScene>
+#include<QGraphicsView>
+#include<QGraphicsScene>
 #include"global.h"
-#include <QApplication>
-#include <QRandomGenerator>
+#include<QApplication>
+#include<QRandomGenerator>
 
 Country::Country(QString name, const QColor &color,int techpoint)
     : QObject(nullptr),name(name), color(color),tech(techpoint)
 {
-    dipRelation.resize(34); // 调整列表大小为 33
+    dipRelation.resize(34);
     dipRelation.fill(10);
-    dipState.resize(34); // 调整列表大小为 33
+    dipState.resize(34);
     dipState.fill("和平对等");
     techDistribution.resize(5);
     recorderNum.resize(34);
@@ -69,8 +69,7 @@ QColor Country::getColor() const {
 
 void Country::updateMoney()
 {
-    money+=allincome;
-
+    if(money<5*alleconomy())money+=allincome;
 }
 
 void Country::chooseToPlay(Region *region)
@@ -144,7 +143,7 @@ double Country::techPercent()
     {
         schoolNum+=region->schoolnum;
     }
-    return tech_percent+schoolNum*0.01;
+    return tech_percent+schoolNum*0.002;
 }
 
 void Country::updateTech()
@@ -255,7 +254,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
 {
     if(regions.isEmpty())return;
     //科技点分配机制
-    if(this->unusedTech>0)
+    if(this->unusedTech>0&&tech<=80)
     {
         auto minIt = std::min_element(techDistribution.begin(), techDistribution.end());
         int minTech = *minIt;

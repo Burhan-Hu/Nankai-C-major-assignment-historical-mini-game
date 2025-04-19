@@ -1,7 +1,7 @@
 #include "region.h"
 #include <QApplication>
-#include <QColorDialog>
-#include <QMessageBox>
+#include<QColorDialog>
+#include<QMessageBox>
 #include<QVBoxLayout>
 #include<QLabel>
 #include<QPainter>
@@ -27,11 +27,11 @@ void Region::setColor(const QColor &newColor) {
     setBrush(newColor);
 }
 void Region::updatePopulation() {
-    population = (population * (1 +population_percent+citynum*0.0002));
+    population = (population * (1 +population_percent+citynum*0.00008));
 }
 
 void Region::updateEconomy() {
-    economy = (economy * (1 +economy_percent+factorynum*0.0002));
+    economy = (economy * (1 +economy_percent+factorynum*0.00015));
 }
 void  Region::updateRevenue()
 {
@@ -51,9 +51,7 @@ void Region::showArmy()
 {
     if(army!=0)
     {
-
         int n = polygon.size();
-
         double area = 0;
         double centroidX = 0;
         double centroidY = 0;
@@ -74,7 +72,7 @@ void Region::showArmy()
         centroidX /= (6 * area);
         centroidY /= (6 * area);
         // 更新文本
-        QFont font = QFont("Arial", 4); // 设置字体和字号
+        QFont font = QFont("Arial", 4);
         armyLabel->setFont(font);
         armyLabel->setPlainText(QString::number(army));
         armyLabel->setPos(centroidX - armyLabel->boundingRect().width() / 2, centroidY - armyLabel->boundingRect().height() / 2-3);
@@ -104,7 +102,7 @@ void Region::setStripeColor(const QColor &newStripeColor) {
 
 void Region::setStripeVisibility(bool visible) {
     stripeVisible = visible;
-    update(); // 触发重绘
+    update();
 }
 
 
@@ -115,8 +113,6 @@ void Region::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
     painter->setBrush(brush);
     painter->setPen(QPen(Qt::black, 1));
     painter->drawPolygon(polygon);
-
-    // 绘制条纹
     if (stripeVisible) {
         // 获取多边形的边界矩形
         QRectF boundingRect = polygon.boundingRect();
@@ -132,18 +128,17 @@ void Region::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
             for (int i = 0; i < polygon.size(); ++i) {
                 QPointF p1 = polygon[i];
                 QPointF p2 = polygon[(i + 1) % polygon.size()];
-                if ((p1.y() <= y && p2.y() > y) || (p2.y() <= y && p1.y() > y)) {
+                if ((p1.y()<=y && p2.y()>y)||(p2.y()<=y && p1.y()>y))
+                {
                     // 计算交点
                     qreal x = p1.x() + (y - p1.y()) * (p2.x() - p1.x()) / (p2.y() - p1.y());
                     intersections.append(QPointF(x, y));
                 }
             }
-
             // 对交点按 x 坐标排序
             std::sort(intersections.begin(), intersections.end(), [](const QPointF &a, const QPointF &b) {
-                return a.x() < b.x();
+                return a.x()<b.x();
             });
-
             // 绘制条纹线段
             QPen stripePen(stripeColor, stripeWidth);
             painter->setPen(stripePen);
@@ -157,11 +152,10 @@ void Region::paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QW
 void Region::mousePressEvent(QGraphicsSceneMouseEvent *event)
 {
     if (event->button() == Qt::LeftButton) {
-        emit leftClicked(this); // 发出信号，通知其他对象该 Region 被点击
-
+        emit leftClicked(this);
     }
     if (event->button() == Qt::RightButton) {
-        emit rightClicked(this); // 发出信号，通知其他对象该 Region 被点击
+        emit rightClicked(this);
     }
     QGraphicsItem::mousePressEvent(event);
 }
