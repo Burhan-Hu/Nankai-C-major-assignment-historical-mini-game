@@ -1128,7 +1128,7 @@ void playerwidget::nextTurn()
     for(int i=0 ; i<34 ;i++)
     {
         if(!countries[i]->giveRegions().isEmpty()&&countries[i]!=playcountry)break;
-        else if(i==34)
+        else if(i==33)
         {
             endEvent* end = new endEvent(this);
             end->move(50,50);
@@ -1259,6 +1259,7 @@ void playerwidget::nextTurn()
             if(playcountry!=country&&playcountry->giveRegions().contains(region))
             {
                 region->armyLabel->setDefaultTextColor(Qt::red);
+                region->showArmy();
             }
             if(country->giveRegions().contains(region))
             {

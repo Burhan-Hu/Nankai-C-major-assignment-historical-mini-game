@@ -360,7 +360,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                 {
                     for (int j=0;j< this->occupiedRegion.size();j++)
                     {
-                        if(inWar[i]->regions.contains(occupiedRegion[j]))
+                        if(inWar[i]->regions.contains(this->occupiedRegion[j]))
                         {
                             this->addNewRegion(this->occupiedRegion[j]);
                             inWar[i]->removeRegion(occupiedRegion[j]);
@@ -376,10 +376,10 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     }
                     for (int j=0;j< inWar[i]->occupiedRegion.size();j++)
                     {
-                        if(this->regions.contains(occupiedRegion[j]))
+                        if(this->regions.contains(inWar[i]->occupiedRegion[j]))
                         {
                             inWar[i]->addNewRegion(inWar[i]->occupiedRegion[j]);
-                            this->removeRegion(occupiedRegion[j]);
+                            this->removeRegion(inWar[i]->occupiedRegion[j]);
                             this->regionNum--;
                             // 替换目标元素为最后一个元素
                             Region *temp=inWar[i]->occupiedRegion[j];
@@ -401,98 +401,64 @@ void Country::AIplayer(int turnNum,Country * playcountry)
 
             }
         }
-        else if(this->inWar.size()==1&&inWar[0]->inWar.size()==1)
+        else if(this->inWar.size()==1)
         {
-            for(int i=0 ;i <this->occupiedRegion.size(); i++)
+            if(inWar[0]->inWar.size()==1)
             {
-                this->addNewRegion(occupiedRegion[i]);
-                inWar[0]->removeRegion(occupiedRegion[i]);
-                inWar[0]->regionNum--;
-            }
-            this->occupiedRegion.clear();
-            for(int i=0 ;i <inWar[0]->occupiedRegion.size(); i++)
-            {
-                inWar[0]->addNewRegion(inWar[0]->occupiedRegion[i]);
-                this->removeRegion(inWar[0]->occupiedRegion[i]);
-                this->regionNum--;
-            }
-            inWar[0]->occupiedRegion.clear();
-            inWar[0]->inWar.clear();
-            this->inWar.clear();
-        }
-        else if(this->inWar.size()==1&&inWar[0]->inWar.contains(playcountry))
-        {
-            for(int i=0 ;i <this->occupiedRegion.size(); i++)
-            {
-                this->addNewRegion(occupiedRegion[i]);
-                inWar[0]->removeRegion(occupiedRegion[i]);
-            }
-            this->occupiedRegion.clear();
-            for (int i=0;i< inWar[0]->inWar.size();i++)
-            {
-                if(inWar[0]->inWar[i]==this)
+                for(int i=0 ;i <this->occupiedRegion.size(); i++)
                 {
-                    for (int j=0;j< inWar[0]->occupiedRegion.size();j++)
-                    {
-                        if(this->regions.contains(inWar[0]->occupiedRegion[j]))
-                        {
-                            inWar[0]->addNewRegion(inWar[0]->occupiedRegion[j]);
-                            this->removeRegion(inWar[0]->occupiedRegion[j]);
-                            this->regionNum--;
-                            // 替换目标元素为最后一个元素
-                            Region *temp=inWar[0]->occupiedRegion[j];
-                            inWar[0]->occupiedRegion[j]=inWar[0]->occupiedRegion.back();
-                            inWar[0]->occupiedRegion.back()=temp;
-                            // 缩小数组大小
-                            inWar[0]->occupiedRegion.pop_back();
-                            j--;
-                        }
-                    }
-                    inWar[i]->inWar.removeAll(this);
-                    this->inWar.clear();
+                    this->addNewRegion(occupiedRegion[i]);
+                    inWar[0]->removeRegion(occupiedRegion[i]);
+                    inWar[0]->regionNum--;
                 }
+                this->occupiedRegion.clear();
+                for(int i=0 ;i <inWar[0]->occupiedRegion.size(); i++)
+                {
+                    inWar[0]->addNewRegion(inWar[0]->occupiedRegion[i]);
+                    this->removeRegion(inWar[0]->occupiedRegion[i]);
+                    this->regionNum--;
+                }
+                inWar[0]->occupiedRegion.clear();
+                inWar[0]->inWar.clear();
+                this->inWar.clear();
+
             }
 
-        }
-        else
-        {
-            for (int i=0;i< this->inWar.size();i++)
+            else if(inWar[0]->inWar.contains(playcountry))
             {
-                for (int j=0;j< this->occupiedRegion.size();j++)
+                for(int i=0 ;i <this->occupiedRegion.size(); i++)
                 {
-                    if(inWar[i]->regions.contains(occupiedRegion[j]))
+                    this->addNewRegion(occupiedRegion[i]);
+                    inWar[0]->removeRegion(occupiedRegion[i]);
+                }
+                this->occupiedRegion.clear();
+                for (int i=0;i< inWar[0]->inWar.size();i++)
+                {
+                    if(inWar[0]->inWar[i]==this)
                     {
-                        this->addNewRegion(this->occupiedRegion[j]);
-                        inWar[i]->removeRegion(occupiedRegion[j]);
-                        inWar[i]->regionNum--;
-                        // 替换目标元素为最后一个元素
-                        Region *temp=this->occupiedRegion[j];
-                        this->occupiedRegion[j]=this->occupiedRegion.back();
-                        this->occupiedRegion.back()=temp;
-                        // 缩小数组大小
-                        this->occupiedRegion.pop_back();
-                        j--;
+                        for (int j=0;j< inWar[0]->occupiedRegion.size();j++)
+                        {
+                            if(this->regions.contains(inWar[0]->occupiedRegion[j]))
+                            {
+                                inWar[0]->addNewRegion(inWar[0]->occupiedRegion[j]);
+                                this->removeRegion(inWar[0]->occupiedRegion[j]);
+                                this->regionNum--;
+                                // 替换目标元素为最后一个元素
+                                Region *temp=inWar[0]->occupiedRegion[j];
+                                inWar[0]->occupiedRegion[j]=inWar[0]->occupiedRegion.back();
+                                inWar[0]->occupiedRegion.back()=temp;
+                                // 缩小数组大小
+                                inWar[0]->occupiedRegion.pop_back();
+                                j--;
+                            }
+                        }
+                        inWar[i]->inWar.removeAll(this);
+                        this->inWar.clear();
                     }
                 }
-                for (int j=0;j< inWar[i]->occupiedRegion.size();j++)
-                {
-                    if(this->regions.contains(occupiedRegion[j]))
-                    {
-                        inWar[i]->addNewRegion(inWar[i]->occupiedRegion[j]);
-                        this->removeRegion(occupiedRegion[j]);
-                        this->regionNum--;
-                        // 替换目标元素为最后一个元素
-                        Region *temp=inWar[i]->occupiedRegion[j];
-                        inWar[i]->occupiedRegion[j]=inWar[i]->occupiedRegion.back();
-                        inWar[i]->occupiedRegion.back()=temp;
-                        // 缩小数组大小
-                        inWar[i]->occupiedRegion.pop_back();
-                        j--;
-                    }
-                }
-                this->inWar.removeAll(inWar[i]);
-                inWar[i]->inWar.removeAll(this);
+
             }
+
 
         }
 
