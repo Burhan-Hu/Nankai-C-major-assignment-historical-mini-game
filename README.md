@@ -13,10 +13,7 @@
 
 #### 安装教程
 
-1.  安装 Qt 6.x 和 Qt Creator。配置 CMake 构建系统。使用与 Qt 兼容的 C++ 编译器（例如，GCC、MSVC）。
-2. 克隆仓库： git clone <仓库网址>
-cd Age-Of-History-Game
-3. 在 Qt Creator 中打开项目。使用 CMake 配置和构建项目。在 Qt Creator 或构建目录中执行生成的可执行文件。
+下载zip压缩包解压保存，点击.eve即可
 
 #### 使用说明
 
