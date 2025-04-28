@@ -1826,11 +1826,12 @@ void playerwidget::updateconnect()
                                 playcountry->dipRelation[dipIndex]-=100;
 
                             }
+                            int thisindex= countries.indexOf(playcountry);
                             ui->peaceButton->hide();
                             playcountry->recorderNum[dipIndex]=this->turnNum+10;
+                            country->recorderNum[thisindex]=this->turnNum+10;
 
                             playcountry->inWar.append(country);
-                            country->inWar.append(playcountry);
                             ui->dipRelation->setText(QString::number(playcountry->dipRelation[dipIndex]));
                             playcountry->dipState[dipIndex]="交战";
                             ui->dipState->setText(playcountry->dipState[dipIndex]);

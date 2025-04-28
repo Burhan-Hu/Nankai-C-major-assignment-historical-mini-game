@@ -29,6 +29,7 @@ QString Country::getName()
     return name;
 }
 void Country::addRegion(Region *region) {
+    //chooseCountry内使用
     regions.append(region);
     region->setColor(color);
     regionNum++;
@@ -256,6 +257,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
     //科技点分配机制
     if(this->unusedTech>0&&tech<=80)
     {
+        //寻找已分配科技点最少的领域，添加科技点
         auto minIt = std::min_element(techDistribution.begin(), techDistribution.end());
         int minTech = *minIt;
         int minIndex = std::distance(techDistribution.begin(), minIt);
@@ -270,12 +272,12 @@ void Country::AIplayer(int turnNum,Country * playcountry)
         this->tech_percent=0.02+techDistribution[4]*0.002;
     }
     int dipIndex = countries.indexOf(this); // 使用 indexOf 查找索引
-
-
+    //由于AI无法操纵窗口的slider所以直接释放对应信号
     populationSliderValueChanged(double(allincome/5 *0.01 / (allpopulation()/10000)));
     economySliderValueChanged(double(allincome/5 *0.01 / (alleconomy()/20)));
     techSliderValueChanged(double(allincome/5 *0.01 / (techPercent()*alleconomy())));
     money-=(3*allincome/5);
+
     QList<Region *> attackRegionList;
     QList<int> attackList;
 
@@ -284,7 +286,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
     //随机添加建筑机制
     for(int i=0;i< regions.size();i++)
     {
-        if(random2==i)
+        if(random2==i)//random2选择地块，random选择添加的建筑类型
         {
             if(random==0&&money>=7000 *(1 + 0.4 * regions[i]->schoolnum))
             {
@@ -310,7 +312,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
         }
     }
     //随机宣战机制
-    if(random2==random&&random==0&&inWar.isEmpty()&&turnNum<500||random2==random&&inWar.isEmpty()&&turnNum>=500)
+    if(random2==random&&random==0&&inWar.isEmpty()&&turnNum<500||random2==random&&inWar.isEmpty()&&turnNum>=500)//500回合前后宣战概率变化
     {
         int randomIndex = QRandomGenerator::global()->bounded(giveRegions().size());
         for(Region *adjacentregion:regions[randomIndex]->adjacentRegions)
@@ -325,6 +327,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     {
                         if(warcountry==playcountry)
                         {
+                            //宣战音效
                             QMediaPlayer *player = new QMediaPlayer(this);
                             QAudioOutput *audioOutput = new QAudioOutput(this);
                             player->setAudioOutput(audioOutput);
@@ -336,7 +339,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                         warcountry->inWar.append(this);
                         qDebug()<<this->name<<"宣战"<<warcountry->name<<inWar.size()<<warcountry->inWar.size();
                         tempdipIndex=n;
-                        recorderNum[tempdipIndex]=turnNum+10;
+                        recorderNum[tempdipIndex]=turnNum+10;//记录回合数，后面超过十回合自动停战
                         break;
                     }
                 }
@@ -346,17 +349,16 @@ void Country::AIplayer(int turnNum,Country * playcountry)
 
     }
 
-
     //自动停战机制
     if(turnNum==recorderNum[tempdipIndex]&&turnNum!=1)
     {
         recorderNum[tempdipIndex]=turnNum+10;
-
-        if(this->inWar.contains(playcountry))
+        //应对不同情况，防止out of index导致崩溃
+        if(this->inWar.contains(playcountry))//情况一：存在与玩家交战
         {
             for (int i=0;i< this->inWar.size();i++)
             {
-                if(inWar[i]!=playcountry)
+                if(inWar[i]!=playcountry)//对于非玩家的交战对象
                 {
                     for (int j=0;j< this->occupiedRegion.size();j++)
                     {
@@ -394,16 +396,12 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     this->inWar.removeAll(inWar[i]);
 
                 }
-                else
-                {
-                    recorderNum[tempdipIndex]++;
-                }
 
             }
         }
-        else if(this->inWar.size()==1)
+        else if(this->inWar.size()==1)//情况二：自己没有与玩家交战
         {
-            if(inWar[0]->inWar.size()==1)
+            if(inWar[0]->inWar.size()==1)//对于交战双方都没有与玩家交战
             {
                 for(int i=0 ;i <this->occupiedRegion.size(); i++)
                 {
@@ -424,7 +422,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
 
             }
 
-            else if(inWar[0]->inWar.contains(playcountry))
+            else if(inWar[0]->inWar.contains(playcountry))//对于自己没有与玩家交战，而交战对方还与玩家交战
             {
                 for(int i=0 ;i <this->occupiedRegion.size(); i++)
                 {
@@ -452,7 +450,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                                 j--;
                             }
                         }
-                        inWar[i]->inWar.removeAll(this);
+                        inWar[0]->inWar.removeAll(this);
                         this->inWar.clear();
                     }
                 }
@@ -484,6 +482,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                 Region *attackRegion=region;
                 for (Region *adjacentregion : region->adjacentRegions)
                 {
+                    //自己的region被对方占领时，优先反攻
                     if(country->occupiedRegion.contains(adjacentregion)&&this->regions.contains(adjacentregion))
                     {
                         attackRegion=adjacentregion;
@@ -491,6 +490,7 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                         break;
 
                     }
+                    //在毗邻的对方地区中寻找对方军队最少的地区进攻
                     else if(country->regions.contains(adjacentregion)&&adjacentregion->occupied==false)
                     {
                         if(attack==-1)
@@ -520,7 +520,6 @@ void Country::AIplayer(int turnNum,Country * playcountry)
         }
 
         //从自己拥有的地区出发的作战机制
-
         for (Country *country : inWar) {
             QList<int>index;
             for (Region *region : this->regions)
@@ -532,13 +531,14 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     Region *attackRegion=region;
                     for (Region *adjacentregion : region->adjacentRegions)
                     {
+                        //自己的region被对方占领时，优先反攻
                         if(country->occupiedRegion.contains(adjacentregion)&&this->regions.contains(adjacentregion)&&region->occupied==false)
                         {
                             attackRegion=adjacentregion;
                             attack=adjacentregion->army;
                             break;
-
                         }
+                        //在毗邻的对方地区中寻找对方军队最少的地区进攻
                         else if(country->regions.contains(adjacentregion)&&adjacentregion->occupied==false&&region->occupied==false)
                         {
                             if(attack==-1)
@@ -550,9 +550,9 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                             {
                                 attackRegion=adjacentregion;
                                 attack=adjacentregion->army;
-
                             }
                         }
+                        //毗邻已经攻占的敌方地区，移动军队增员增援
                         else if(this->occupiedRegion.contains(adjacentregion)&&region->occupied==false)
                         {
                             attack=-1;
@@ -560,16 +560,12 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                             break;
                         }
                     }
-
                     attackRegionList.append(attackRegion);
                     attackList.append(attack);
                 }
-
             }
-
             for(int i = 0; i < attackRegionList.size(); ++i)
             {
-
                 war(regions[index[i]],attackRegionList[i],regions[index[i]]->army);
                 if(attackList[i]!=-1)regions[index[i]]->army-=regions[index[i]]->army;
             }
@@ -584,13 +580,15 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                     for (Region *adjacentregion : region->adjacentRegions) {
                         if(country->giveRegions().contains(adjacentregion)||country->occupiedRegion.contains(adjacentregion))
                         {
-                            if(money>=(region->population*0.0002*(1-(double)hateWar_level/200)*4))
+                            //钱够地方的征兵上限
+                            if(money>=(region->population*0.0002*(1-(double)hateWar_level/200)*4))//hateWar_level厌战度影响征兵上线
                             {
                                 money-=region->population*0.0002*(1-(double)hateWar_level/200)*4;
                                 region->army+=region->population*0.0002*(1-(double)hateWar_level/100);
                                 region->population-=region->population*0.001;
                                 region->economy-=region->economy*0.01;
                             }
+                            //钱不够上限，都花了
                             else
                             {
                                 if(money>0)
@@ -602,7 +600,6 @@ void Country::AIplayer(int turnNum,Country * playcountry)
                                 }
 
                             }
-
                             if(inWar.contains(playcountry))region->armyLabel->setDefaultTextColor(Qt::red);
                             break;
                         }
